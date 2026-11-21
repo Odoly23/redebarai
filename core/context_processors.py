@@ -1,9 +1,10 @@
 from . import content
+from .forms import CaseReportForm
 from .models import SiteProfile
 
 
 def site_info(request):
-    """Dadus ne'ebé navbar no footer presiza iha pájina hotu."""
+    """Dadus ne'ebé navbar, footer, bottom bar no modal kazu presiza iha pájina hotu."""
     return {
         "rbr": {
             "founded": content.FOUNDED,
@@ -13,4 +14,5 @@ def site_info(request):
             "external_links": content.EXTERNAL_LINKS,
         },
         "site": SiteProfile.load(),
+        "case_form": CaseReportForm(),
     }

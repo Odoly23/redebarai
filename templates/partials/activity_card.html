@@ -1,0 +1,52 @@
+{% load static %}
+{% comment %}
+Kartaun atividade: kolajen foto 5 + informasaun + fahe.
+Parámetru: a (Activity ka dict fallback), fallback (True/False).
+Desktop: foto prinsipál col-lg-6 + grid 2×2. Ponsel: foto prinsipál + thumbnail 4.
+{% endcomment %}
+{% if fallback %}{% url 'core:activities' as a_url %}{% else %}{% firstof a.get_absolute_url as a_url %}{% endif %}
+{% with group="act-"|add:a.slug %}
+<article class="rbr-act" data-aos="fade-up">
+  <div class="rbr-act__collage" data-lb-group="{{ group }}" data-lb-title="{{ a.title }}">
+    {% if fallback %}
+      {% for p in a.photos|slice:":5" %}
+        {% static p.0 as src %}
+        <button type="button" class="rbr-act__ph{% if forloop.first %} rbr-act__ph--main{% endif %}" data-lb-src="{{ src }}" data-lb-caption="{{ p.1 }}" data-lb-index="{{ forloop.counter0 }}" aria-label="{{ p.1 }}">
+          <img src="{{ src }}" alt="{{ p.1 }}" loading="lazy" decoding="async">
+          {% if forloop.first %}<span class="rbr-act__badge"><i class="bi bi-images" aria-hidden="true"></i> {{ a.photos|length }} <span data-i18n="photos">Fotografia</span></span>{% endif %}
+        </button>
+      {% endfor %}
+    {% else %}
+      {% for p in a.photos.all|slice:":5" %}
+        <button type="button" class="rbr-act__ph{% if forloop.first %} rbr-act__ph--main{% endif %}" data-lb-src="{{ p.image.url }}" data-lb-caption="{{ p.caption }}" data-lb-index="{{ forloop.counter0 }}" aria-label="{{ p.caption|default:a.title }}">
+          <img src="{{ p.image.url }}" alt="{{ p.caption|default:a.title }}" loading="lazy" decoding="async">
+          {% if forloop.first %}<span class="rbr-act__badge"><i class="bi bi-images" aria-hidden="true"></i> {{ a.photos.all|length }} <span data-i18n="photos">Fotografia</span></span>{% endif %}
+        </button>
+      {% endfor %}
+    {% endif %}
+  </div>
+
+  <div class="rbr-act__info">
+    <ul class="rbr-act__meta">
+      <li><i class="bi bi-calendar3" aria-hidden="true"></i>
+        {% if fallback %}<time datetime="{{ a.date }}">{{ a.date }}</time>{% else %}<time datetime="{{ a.date|date:'Y-m-d' }}">{{ a.date|date:"d/m/Y" }}</time>{% endif %}</li>
+      <li><i class="bi bi-geo-alt-fill" aria-hidden="true"></i> {% if a.suku %}{{ a.suku }}, {% endif %}{{ a.municipality }}</li>
+      <li><span class="rbr-tag rbr-tag--cat">{% if fallback %}{{ a.category }}{% else %}{{ a.get_category_display }}{% endif %}</span></li>
+      {% if fallback %}<li><span class="rbr-tag rbr-tag--sample" data-i18n="sample">Ezemplu</span></li>{% endif %}
+    </ul>
+    <h3 class="rbr-act__title">{% if fallback %}{{ a.title }}{% else %}<a href="{{ a_url }}">{{ a.title }}</a>{% endif %}</h3>
+    <dl class="rbr-act__facts">
+      <div>
+        <dt data-i18n="act_implementers">Organizasaun implementadór</dt>
+        <dd>{% if fallback %}{{ a.implementers|join:", " }}{% else %}{{ a.implementer_list|join:", "|default:"Rede ba Rai" }}{% endif %}</dd>
+      </div>
+      <div>
+        <dt data-i18n="act_findings">Rezultadu iha kampu</dt>
+        <dd>{{ a.findings|truncatewords:45 }}</dd>
+      </div>
+    </dl>
+    {% firstof request.scheme|add:"://"|add:request.get_host|add:a_url as share_url %}
+    {% include "partials/share.html" with share_url=share_url share_title=a.title %}
+  </div>
+</article>
+{% endwith %}

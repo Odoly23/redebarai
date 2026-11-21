@@ -1,9 +1,0 @@
-{# Kartaun álbun galeria. Parámetru: title, cat, place, img, url, date, count #}
-<a href="{{ url }}" class="rbr-tile">
-  <img src="{{ img }}" alt="" loading="lazy">
-  <span class="rbr-tile__body">
-    <span class="rbr-tile__cat">{{ cat }}{% if place %} — {{ place }}{% endif %}</span>
-    <span class="rbr-tile__title">{{ title }}</span>
-    {% if date or count %}<span class="rbr-tile__meta">{% if date %}{{ date|date:"d/m/Y" }}{% endif %}{% if count %}{% if date %}, {% endif %}foto {{ count }}{% endif %}</span>{% endif %}
-  </span>
-</a>

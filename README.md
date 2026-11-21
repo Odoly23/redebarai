@@ -1,10 +1,9 @@
-# Rede ba Rai — redebarai.org
+# Rede ba Rai — Land Network Timor-Leste (redebarai.org)
 
-Website ofisiál **Rede ba Rai (RbR)**, koligasaun sosiedade sivíl ba direitu rai no hela fatin iha Timor-Leste (hari'i 12 Marsu 2001).
+Portál informasaun & advokasia ofisiál Rede ba Rai. **Mobile-first**, HTML5, CSS3, Vanilla JS,
+**Bootstrap 5.3.9**, **AOS 2.3.1**, template **Django 5.2 LTS / 6.1**.
 
-Django (kompatível **5.2 LTS** no **6.1**) + **Bootstrap 5.3.9** + Bootstrap Icons 1.13.2 (CDN ho SRI). La uza library JavaScript seluk — `static/js/rbr.js` ki'ik liu 2 KB.
-
-## Hahú (development)
+## Hahú
 
 ```bash
 python -m venv .venv && source .venv/bin/activate
@@ -14,49 +13,56 @@ python manage.py createsuperuser
 python manage.py runserver
 ```
 
-Loke http://127.0.0.1:8000 (website) no http://127.0.0.1:8000/admin.
+Website: http://127.0.0.1:8000 · Admin: http://127.0.0.1:8000/admin · Testu: `python manage.py test`
 
-Website ne'e ba **informasaun instituisionál** de'it. Relatóriu kazu rai iha sub-sistema rasik.
+## Uma pájina (`templates/home.html`)
 
-Testu: `python manage.py test`
+| # | Seksaun | Âncora |
+|---|---------|--------|
+| 1 | Hero (vizaun) + slogan ticker 6 + fundu foto crossfade + orbit munisípiu 13 | `#uma` |
+| 2 | Stats: 24 membru, 13 munisípiu, 180+ kazu, 2001 (count-up) | — |
+| 3 | Kona-ba ami: simbolu Ai-to'os interativu, vizaun, misaun, valor 9 | `#kona-ba-ami` |
+| 4 | Programa prioridade 3 + koordenadór + organizasaun | `#programa` |
+| 5 | Diretóriu membru (filtru fokus & munisípiu), kategoria 3, kuota, Ekipa Tau Matan | `#membru` |
+| 6 | Atividade: kolajen foto 5, lightbox swipe `1 / 5`, fahe FB/WA/kopia link, média sosiál | `#atividade` |
+| 7 | Publikasaun PDF (filtru, lian TET/PT/EN) + Lei N.º 13/2017 | `#publikasaun` |
+| 8 | Sekretariadu 5 + sentru pengaduan (modal "Hato'o Kazu", WhatsApp, mapa) | `#sekretariadu` |
+
+Ponsel: menu **Offcanvas** (`offcanvas-end`, butaun ≥48px) no **bottom action bar** (`d-md-none fixed-bottom`):
+Uma · Atividade · Publikasaun · Hato'o Kazu.
 
 ## Estrutura
 
 ```
-config/                 settings, urls (i18n set_language iha /i18n/)
-core/
-  content.py            konteúdu estátiku: slogan, valor 9, programa 3, sekretariadu, ezemplu
-  models.py             SiteProfile (enderesu & mapa), HeroSlide, Partner, GalleryAlbum/Photo,
-                        Document, NewsPost, ContactMessage
-  forms.py              ContactForm (ho honeypot anti-spam)
-  views.py              home, about, partners, gallery, album, documents, news, contact
-  middleware.py         Tetum default; lian muda liuhusi cookie de'it
-  context_processors.py dadus ba navbar/footer/modal
-templates/
-  base.html             kerangka, SEO/OG meta, CDN Bootstrap
-  home.html             uma pájina: hero slider, vizaun, programa, galeria, informasaun, parseiru, lokasi
-  pages/                about, partners, gallery, album (lightbox), documents, news_list, news_detail, contact
-  partials/             navbar, footer, page_header, emblem, slogan_band, program_tabs,
-                        album_tile, partner_card/logo, location_band, pagination…
-static/
-  css/rbr-custom.css    tema tomak (tokens iha :root)
-  js/rbr.js             simbolu interativu, kontrolu slider, lightbox
-  img/logo-rbr*.png     logo ofisiál (512px, 96px, OG, apple-touch-icon)
-  img/placeholder-*.svg imajen ezemplu ba slider/galeria bainhira seidauk iha foto
-locale/tet/             katálogu Tetum (mamuk) para Django rekoñese "tet"
+templates/base.html               CDN Bootstrap/Icons/AOS (SRI), meta SEO/OG, fallback AOS
+templates/partials/navbar.html    top bar + header sticky + lian 4 + offcanvas
+templates/partials/footer.html
+templates/partials/               bottom_bar, case_modal, lightbox, activity_card, share,
+                                  social_hub, doc_card, land_law, focus_pill, page_header…
+templates/pages/                  activities, activity_detail, documents, news_*, partners, contact
+static/css/rbr-custom.css         tema mobile-first (tokens iha :root)
+static/js/rbr-app.js              i18n 4 lian, AOS, lightbox, filtru, count-up, share, embed
+core/models.py                    SiteProfile, HeroSlide, Activity(+ActivityPhoto), Member, Partner,
+                                  Document, NewsPost, CaseReport, ContactMessage
+core/content.py                   konteúdu fiksu (valor, programa, sekretariadu, Lei 13/2017) + ezemplu
 ```
 
-## Atu troka / kompleta
+## Lian 4 (TET default | ID | PT | EN)
 
-- **Enderesu & mapa sekretariadu:** admin → *Perfil instituisaun* (enderesu, latitude/longitude, oras servisu, Facebook).
-- **Hero slider:** admin → *Slide hero* (foto horizontál 1920×1080). Se mamuk, slide ezemplu mak mosu.
-- **Galeria:** admin → *Álbun galeria* (foto kapa + foto barak iha laran).
-- **Parseiru & doadór:** admin → *Parseiru no doadór* (tipu: doadór / parseiru / rede, logo, website).
+`static/js/rbr-app.js` troka testu `[data-i18n]` iha tempu reál (la reload), rai iha `localStorage`
+no mós cookie `django_language` (prontu ba `{% trans %}`). Testu Tetum mai husi template; diksionáriu
+ID/PT/EN iha `DICT` iha leten JS. Konteúdu husi admin (títulu atividade, dokumentu…) la tradús.
 
-- **Logo:** logo ofisiál iha `static/img/logo-rbr.png` (no versaun 96px/OG/ícone).
-- **Tradusaun PT / ID / EN:** butaun lian funsiona ona (cookie `django_language`). Atu konteúdu muda, falun testu ho `{% translate %}` no halo `makemessages` / `compilemessages`.
-- **Email formuláriu kontaktu:** define `RBR_CONTACT_EMAIL` no `DJANGO_EMAIL_BACKEND` (SMTP) iha produsaun.
+## Admin — atu kompleta
 
-## Produsaun (variavel ambiente)
+- **Perfil instituisaun:** enderesu, **koordenada mapa** (agora aproximadu ba Farol), WhatsApp, Facebook/YouTube/Instagram.
+- **Atividade:** upload foto 5 (foto orden 0 = foto boot). Bainhira mamuk, atividade *Ezemplu* mak mosu.
+- **Membru:** naran, kategoria, munisípiu, fokus (kazu / lei / edukasaun). Mamuk → lista membru husi ekipa servisu.
+- **Dokumentu:** kategoria + lian (`TET, PT, EN`) + PDF.
+- **Slide hero:** foto fundu hero.
+- **Pengaduan kazu:** simu husi modal; email ba `RBR_CASE_EMAIL`.
 
-`DJANGO_SECRET_KEY`, `DJANGO_DEBUG=0`, `DJANGO_ALLOWED_HOSTS`, `DJANGO_CSRF_TRUSTED_ORIGINS`, `RBR_CONTACT_EMAIL`, `DJANGO_EMAIL_BACKEND`, `DJANGO_DEFAULT_FROM_EMAIL`. Hala'o `python manage.py collectstatic`.
+## Produsaun
+
+`DJANGO_SECRET_KEY`, `DJANGO_DEBUG=0`, `DJANGO_ALLOWED_HOSTS`, `DJANGO_CSRF_TRUSTED_ORIGINS`,
+`RBR_CASE_EMAIL`, `RBR_CONTACT_EMAIL`, `DJANGO_EMAIL_BACKEND`, `DJANGO_DEFAULT_FROM_EMAIL`, depois `collectstatic`.

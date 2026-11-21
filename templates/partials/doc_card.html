@@ -1,0 +1,19 @@
+{# Kartaun publikasaun PDF. Parámetru: title, cat, cat_label, summary, langs (lista), url, date #}
+<article class="rbr-doc" data-cat="{{ cat }}">
+  <div class="rbr-doc__icon" aria-hidden="true"><i class="bi bi-file-earmark-pdf-fill"></i></div>
+  <div class="rbr-doc__body">
+    <p class="rbr-doc__cat">{{ cat_label }}{% if date %}, {{ date|date:"Y" }}{% endif %}</p>
+    <h3 class="rbr-doc__title">{{ title }}</h3>
+    {% if summary %}<p class="rbr-doc__sum">{{ summary|truncatewords:26 }}</p>{% endif %}
+    <div class="rbr-doc__foot">
+      <ul class="rbr-doc__langs" aria-label="Lian dokumentu">
+        {% for l in langs %}<li>{{ l }}</li>{% endfor %}
+      </ul>
+      {% if url %}
+        <a class="rbr-doc__dl" href="{{ url }}" download><i class="bi bi-download" aria-hidden="true"></i> <span data-i18n="download">Download PDF</span></a>
+      {% else %}
+        <span class="rbr-doc__soon" data-i18n="soon">Sei publika</span>
+      {% endif %}
+    </div>
+  </div>
+</article>

@@ -1,0 +1,38 @@
+{# Koneksaun média sosiál: link ofisiál, WhatsApp hotline, Facebook Page embed (karrega bainhira klik). #}
+<div class="rbr-social" aria-labelledby="social-title">
+  <div class="row g-3 g-lg-4 align-items-stretch">
+    <div class="col-lg-5">
+      <div class="rbr-social__card h-100">
+        <h3 id="social-title" data-i18n="social_title">Tuir ami no ko'alia ho ami</h3>
+        <p data-i18n="social_p">Atualizasaun husi kampu, vídeu advokasia no foto atividade.</p>
+        {% if site.socials %}
+          <ul class="rbr-social__links">
+            {% for label, icon, url in site.socials %}<li><a href="{{ url }}" target="_blank" rel="noopener"><i class="bi {{ icon }}" aria-hidden="true"></i> {{ label }}</a></li>{% endfor %}
+          </ul>
+        {% endif %}
+        <p class="rbr-social__hot" data-i18n="hotline">WhatsApp hotline sekretariadu</p>
+        <div class="d-grid gap-2">
+          <a class="btn rbr-btn-wa" href="https://wa.me/670{{ site.whatsapp_1 }}" target="_blank" rel="noopener"><i class="bi bi-whatsapp" aria-hidden="true"></i> +670 {{ site.whatsapp_1 }}</a>
+          {% if site.whatsapp_2 %}<a class="btn rbr-btn-wa rbr-btn-wa--outline" href="https://wa.me/670{{ site.whatsapp_2 }}" target="_blank" rel="noopener"><i class="bi bi-whatsapp" aria-hidden="true"></i> +670 {{ site.whatsapp_2 }}</a>{% endif %}
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-7">
+      <div class="rbr-fb" data-fb-embed="{{ site.facebook_url }}">
+        <div class="rbr-fb__fallback">
+          <i class="bi bi-facebook" aria-hidden="true"></i>
+          <p class="rbr-fb__title">Facebook Rede ba Rai</p>
+          <p data-i18n="fb_p">Feed Facebook la karrega automátiku atu poupa ita-nia kuota internet.</p>
+          {% if site.facebook_url %}
+            <div class="d-flex flex-wrap justify-content-center gap-2">
+              <button type="button" class="btn rbr-btn-light" data-fb-load><span data-i18n="fb_load">Hatudu feed</span></button>
+              <a class="btn rbr-btn-glass" href="{{ site.facebook_url }}" target="_blank" rel="noopener" data-i18n="fb_open">Loke iha Facebook</a>
+            </div>
+          {% else %}
+            <p class="small mb-0" data-i18n="fb_soon">Pájina Facebook sei liga iha ne'e.</p>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

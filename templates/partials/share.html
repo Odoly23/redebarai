@@ -1,0 +1,7 @@
+{# Butaun fahe: Facebook (sharer.php), WhatsApp (api.whatsapp.com), Kopia link. Presiza share_url, share_title. #}
+<div class="rbr-share" role="group" aria-label="Fahe">
+  <span class="rbr-share__label" data-i18n="share">Fahe:</span>
+  <a class="rbr-share__btn rbr-share__btn--fb" href="https://www.facebook.com/sharer/sharer.php?u={{ share_url|urlencode:'' }}" target="_blank" rel="noopener" aria-label="Fahe iha Facebook"><i class="bi bi-facebook" aria-hidden="true"></i><span class="d-none d-sm-inline">Facebook</span></a>
+  <a class="rbr-share__btn rbr-share__btn--wa" href="https://api.whatsapp.com/send?text={{ share_title|urlencode:'' }}%20{{ share_url|urlencode:'' }}" target="_blank" rel="noopener" aria-label="Fahe iha WhatsApp"><i class="bi bi-whatsapp" aria-hidden="true"></i><span class="d-none d-sm-inline">WhatsApp</span></a>
+  <button type="button" class="rbr-share__btn" data-copy-link="{{ share_url }}" aria-label="Kopia link"><i class="bi bi-link-45deg" aria-hidden="true"></i><span data-i18n="copy_link">Kopia link</span></button>
+</div>

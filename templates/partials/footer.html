@@ -1,59 +1,50 @@
 {% load static %}
+{% url 'core:home' as home_url %}
 <footer class="rbr-footer">
   <div class="rbr-footer__border" aria-hidden="true"></div>
   <div class="container">
     <div class="row g-4 g-lg-5">
       <div class="col-lg-4">
-        <a class="rbr-footer__brand" href="{% url 'core:home' %}">
+        <a class="rbr-footer__brand" href="{{ home_url }}">
           <img src="{% static 'img/logo-rbr-96.png' %}" alt="" width="56" height="56">
-          <span>Rede ba Rai</span>
+          <span>Rede ba Rai<small>Land Network Timor-Leste</small></span>
         </a>
-        <p class="rbr-footer__about">
-          Koligasaun sosiedade sivíl ba direitu rai no hela fatin iha Timor-Leste. Hari'i iha {{ rbr.founded }}.
-        </p>
-        <ul class="rbr-footer__slogans">
-          {% for s in rbr.slogans %}<li>{{ s }}</li>{% endfor %}
-        </ul>
+        <p class="rbr-footer__about" data-i18n="footer_about">Koligasaun sosiedade sivíl ba direitu rai no hela fatin iha Timor-Leste. Hari'i iha 12 Marsu 2001.</p>
+        <ul class="rbr-footer__slogans">{% for s in rbr.slogans %}<li>{{ s }}</li>{% endfor %}</ul>
       </div>
-
       <div class="col-6 col-lg-2 offset-lg-1">
-        <h2 class="rbr-footer__h">Rede ba Rai</h2>
+        <h2 class="rbr-footer__h" data-i18n="footer_network">Rede</h2>
         <ul class="rbr-footer__links">
-          <li><a href="{% url 'core:about' %}">Kona-ba ami</a></li>
-          <li><a href="{% url 'core:about' %}#vizaun-misaun">Vizaun &amp; misaun</a></li>
-          <li><a href="{% url 'core:partners' %}">Parseiru &amp; doadór</a></li>
-          <li><a href="{% url 'core:gallery' %}">Galeria</a></li>
-          <li><a href="{% url 'core:news' %}">Notísia</a></li>
-          <li><a href="{% url 'core:documents' %}">Dokumentus</a></li>
+          <li><a href="{{ home_url }}#kona-ba-ami" data-i18n="nav_about">Kona-ba Ami</a></li>
+          <li><a href="{{ home_url }}#programa" data-i18n="nav_programs">Programa</a></li>
+          <li><a href="{{ home_url }}#membru" data-i18n="nav_members">Membru</a></li>
+          <li><a href="{% url 'core:activities' %}" data-i18n="nav_activities">Atividade</a></li>
+          <li><a href="{% url 'core:documents' %}" data-i18n="nav_publications">Publikasaun</a></li>
+          <li><a href="{% url 'core:news' %}" data-i18n="nav_news">Notísia</a></li>
+          <li><a href="{% url 'core:partners' %}" data-i18n="nav_partners">Parseiru &amp; Doadór</a></li>
         </ul>
       </div>
-
       <div class="col-6 col-lg-2">
-        <h2 class="rbr-footer__h">Instituisaun</h2>
+        <h2 class="rbr-footer__h" data-i18n="footer_inst">Instituisaun</h2>
         <ul class="rbr-footer__links">
-          {% for label, url in rbr.external_links %}
-            <li><a href="{{ url }}" target="_blank" rel="noopener">{{ label }} <i class="bi bi-box-arrow-up-right small" aria-hidden="true"></i></a></li>
-          {% endfor %}
+          {% for label, url in rbr.external_links %}<li><a href="{{ url }}" target="_blank" rel="noopener">{{ label }} <i class="bi bi-box-arrow-up-right small" aria-hidden="true"></i></a></li>{% endfor %}
         </ul>
       </div>
-
       <div class="col-lg-3">
-        <h2 class="rbr-footer__h">Sekretariadu</h2>
+        <h2 class="rbr-footer__h" data-i18n="nav_secretariat">Sekretariadu</h2>
         <address class="rbr-footer__contact">
           {{ site.address|linebreaksbr }}<br>
-          <a href="tel:+670{{ site.phone }}">+670 {{ site.phone }}</a><br>
+          <a href="https://wa.me/670{{ site.whatsapp_1 }}" target="_blank" rel="noopener"><i class="bi bi-whatsapp" aria-hidden="true"></i> +670 {{ site.whatsapp_1 }}</a><br>
           <a href="mailto:{{ site.email }}">{{ site.email }}</a>
         </address>
-        <a class="btn rbr-btn-cta rbr-btn-cta--light mt-2" href="{% url 'core:contact' %}">Haree mapa no kontaktu</a>
-        {% if site.facebook_url %}
-          <a class="rbr-footer__social" href="{{ site.facebook_url }}" target="_blank" rel="noopener" aria-label="Facebook Rede ba Rai"><i class="bi bi-facebook" aria-hidden="true"></i></a>
+        {% if site.socials %}
+          <div class="rbr-footer__social">{% for label, icon, url in site.socials %}<a href="{{ url }}" target="_blank" rel="noopener" aria-label="{{ label }}"><i class="bi {{ icon }}" aria-hidden="true"></i></a>{% endfor %}</div>
         {% endif %}
       </div>
     </div>
-
     <div class="rbr-footer__bottom">
-      <p class="mb-0">© {% now "Y" %} Rede ba Rai. Konteúdu bele fahe ho referénsia ba fonte.</p>
-      <a href="#konteudu" class="rbr-footer__top">Fila ba leten <i class="bi bi-arrow-up" aria-hidden="true"></i></a>
+      <p class="mb-0">© {% now "Y" %} Rede ba Rai — Land Network Timor-Leste.</p>
+      <a href="#konteudu" class="rbr-footer__top"><span data-i18n="back_top">Fila ba leten</span> <i class="bi bi-arrow-up" aria-hidden="true"></i></a>
     </div>
   </div>
 </footer>

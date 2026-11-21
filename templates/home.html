@@ -5,209 +5,355 @@
 
 {% block content %}
 
-{# ═══ 1. HERO SLIDER — slide husi admin (HeroSlide); se seidauk iha, uza FALLBACK_SLIDES ═══ #}
-<section class="rbr-slider" aria-label="Destake Rede ba Rai" aria-roledescription="carousel">
-  <div id="rbrHeroCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="7000" data-bs-pause="hover">
+{# ═══ 1. HERO + 6 SLOGAN — fundu: foto HeroSlide ho crossfade; se mamuk → imajen ezemplu ═══ #}
+<section id="uma" class="rbr-hero" aria-labelledby="hero-title">
+  <div id="rbrHeroBg" class="carousel slide carousel-fade rbr-hero__bg" data-bs-ride="carousel" data-bs-interval="6500" data-bs-pause="false" aria-hidden="true">
     <div class="carousel-inner">
       {% for s in slides %}
-        <div class="carousel-item{% if forloop.first %} active{% endif %}" role="group" aria-roledescription="slide" aria-label="{{ forloop.counter }} husi {{ slides|length }}">
-          <img src="{{ s.image.url }}" class="rbr-slider__img" alt="" {% if not forloop.first %}loading="lazy"{% endif %}>
-          <div class="rbr-slider__caption">
-            <div class="container">
-              <p class="rbr-slider__title">{{ s.title }}</p>
-              {% if s.subtitle %}<p class="rbr-slider__text">{{ s.subtitle }}</p>{% endif %}
-              {% if s.button_text and s.button_url %}<a class="btn rbr-btn-light btn-lg" href="{{ s.button_url }}">{{ s.button_text }}</a>{% endif %}
-            </div>
-          </div>
-          {% if s.image_credit %}<span class="rbr-slider__credit">Foto: {{ s.image_credit }}</span>{% endif %}
+        <div class="carousel-item{% if forloop.first %} active{% endif %}">
+          <img src="{{ s.image.url }}" alt="" {% if not forloop.first %}loading="lazy"{% endif %}>
         </div>
       {% empty %}
         {% for s in fallback_slides %}
-          <div class="carousel-item{% if forloop.first %} active{% endif %}" role="group" aria-roledescription="slide" aria-label="{{ forloop.counter }} husi {{ fallback_slides|length }}">
-            <img src="{% static s.image %}" class="rbr-slider__img" alt="">
-            <div class="rbr-slider__caption">
-              <div class="container">
-                <p class="rbr-slider__title">{{ s.title }}</p>
-                <p class="rbr-slider__text">{{ s.subtitle }}</p>
-                <a class="btn rbr-btn-light btn-lg" href="{{ s.button_url }}">{{ s.button_text }}</a>
-              </div>
-            </div>
+          <div class="carousel-item{% if forloop.first %} active{% endif %}"><img src="{% static s.image %}" alt=""></div>
+        {% endfor %}
+      {% endfor %}
+    </div>
+  </div>
+  <div class="rbr-hero__grid" aria-hidden="true"></div>
+
+  <div class="container rbr-hero__inner">
+    <div class="row align-items-center g-4">
+      <div class="col-lg-7" data-aos="fade-up">
+        <p class="rbr-hero__eyebrow"><span class="rbr-dot" aria-hidden="true"></span> <span data-i18n="hero_eyebrow">Vizaun Rede ba Rai</span></p>
+        <h1 id="hero-title" class="rbr-hero__title" data-i18n="vision">Povu Timor-Leste ne’ebé moris nafatin ho direitu no asesu ba rai no hela fatin ne’ebé maka justu no sustentavel.</h1>
+        <p class="rbr-hero__lead" data-i18n="hero_lead">Koligasaun sosiedade sivíl ne'ebé dezde 12 Marsu 2001 hakat hamutuk ho komunidade iha munisípiu 13 atu defende direitu ba rai no hela fatin.</p>
+        <div class="rbr-hero__cta">
+          <button type="button" class="btn rbr-btn-accent btn-lg" data-bs-toggle="modal" data-bs-target="#rbrCaseModal">
+            <i class="bi bi-megaphone-fill" aria-hidden="true"></i> <span data-i18n="cta_case">Hato'o Kazu</span>
+          </button>
+          <a class="btn rbr-btn-glass btn-lg" href="#kona-ba-ami"><span data-i18n="cta_about">Hatene liu kona-ba ami</span></a>
+        </div>
+      </div>
+      <div class="col-lg-5 d-none d-lg-block">
+        {# Orbit: logo iha klaran, pontu 13 = munisípiu 13 #}
+        <div class="rbr-orbit" aria-hidden="true">
+          <div class="rbr-orbit__ring">{% for m in municipalities %}<span style="--i: {{ forloop.counter0 }}"></span>{% endfor %}</div>
+          <img src="{% static 'img/logo-rbr.png' %}" alt="" width="512" height="512" class="rbr-orbit__logo">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="rbr-ticker" data-aos="fade-up" data-aos-offset="0" aria-label="Slogan Rede ba Rai">
+    <div class="rbr-ticker__track">
+      <ul>{% for s in rbr.slogans %}<li>{{ s }}</li>{% endfor %}</ul>
+      <ul aria-hidden="true">{% for s in rbr.slogans %}<li>{{ s }}</li>{% endfor %}</ul>
+    </div>
+  </div>
+</section>
+
+{# ═══ 2. STATS BAR ═══ #}
+<section class="rbr-stats" aria-label="Estatístika">
+  <div class="container">
+    <ul class="rbr-stats__grid">
+      {% for s in stats %}
+        <li class="rbr-stat" data-aos="zoom-in" data-aos-delay="{% widthratio forloop.counter0 1 100 %}">
+          <span class="rbr-stat__num"><span data-count="{{ s.value }}">{{ s.value }}</span>{{ s.suffix }}</span>
+          <span class="rbr-stat__label" data-i18n="{{ s.key }}">{{ s.label }}</span>
+        </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+
+{# ═══ 3. KONA-BA AMI: simbolu, vizaun, misaun, valor ═══ #}
+<section id="kona-ba-ami" class="rbr-section" aria-labelledby="about-title">
+  <div class="container">
+    <div class="rbr-head">
+      <h2 id="about-title" class="rbr-h2" data-i18n="about_title">Kona-ba Rede ba Rai</h2>
+      <p class="rbr-lede" data-i18n="about_lede">Rede ba Rai moris iha 12 Marsu 2001, bainhira organizasaun sosiedade sivíl sira deside atu servisu hamutuk tanba kazu rai no despeju barak iha nasaun foun ida-ne'e.</p>
+    </div>
+
+    <div class="row g-4 g-lg-5 align-items-start">
+      <div class="col-lg-6" data-aos="fade-right">
+        <div class="rbr-symbol">
+          <div class="rbr-symbol__stage" data-symbol-stage data-focus="all">
+            <img src="{% static 'img/logo-rbr.png' %}" width="512" height="512" class="rbr-emblem" loading="lazy"
+                 alt="Simbolu Rede ba Rai: ai-to'os iha klaran, haleu husi ema sanulu-resin-tolu kaer liman malu.">
           </div>
+          <div class="rbr-symbol__controls" role="group" aria-label="Simbolu">
+            <button type="button" class="rbr-chip is-active" data-symbol="all" aria-pressed="true" data-i18n="sym_all">Simbolu tomak</button>
+            <button type="button" class="rbr-chip" data-symbol="tree" aria-pressed="false">Ai-to'os</button>
+            <button type="button" class="rbr-chip" data-symbol="ring" aria-pressed="false" data-i18n="sym_ring">Ema 13</button>
+            <button type="button" class="rbr-chip" data-symbol="gender" aria-pressed="false" data-i18n="sym_gender">Feto 7 • Mane 6</button>
+          </div>
+          <div class="rbr-symbol__panel" aria-live="polite">
+            <div data-symbol-text="all"><h3 data-i18n="sym_all_t">Simbolu ida, istória ida</h3><p data-i18n="sym_all_p">Ai-to'os iha klaran haleu husi ema 13 ne'ebé kaer liman malu. Hili parte ida atu lee nia signifikadu.</p></div>
+            <div data-symbol-text="tree" hidden><h3 data-i18n="sym_tree_t">Ai-to'os: identidade kesi ba rai</h3><p data-i18n="sym_tree_p">Identidade nasionál no kultura Timor nian kesi metin ba rai. Ita la bele moris se abut la iha rai.</p></div>
+            <div data-symbol-text="ring" hidden><h3 data-i18n="sym_ring_t">Ema 13: munisípiu 13</h3><p data-i18n="sym_ring_p">Ema 13 kaer liman malu reprezenta munisípiu 13 Timor-Leste — solidariedade rede husi Oé-Kusi to'o Lautein.</p></div>
+            <div data-symbol-text="gender" hidden><h3 data-i18n="sym_gender_t">Feto 7, mane 6: igualidade</h3><p data-i18n="sym_gender_p">Feto hitu no mane neen hatudu prinsípiu igualidade jéneru. Feto-nia direitu ba rai mak sentrál ba ami-nia servisu.</p></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-6" data-aos="fade-left">
+        <div id="vizaun-misaun" class="rbr-vm">
+          <div class="rbr-vm__item rbr-vm__item--vision">
+            <h3 data-i18n="vision_label">Vizaun</h3>
+            <p class="rbr-vm__quote" data-i18n="vision">Povu Timor-Leste ne’ebé moris nafatin ho direitu no asesu ba rai no hela fatin ne’ebé maka justu no sustentavel.</p>
+          </div>
+          <div class="rbr-vm__item">
+            <h3 data-i18n="mission_label">Misaun</h3>
+            <p data-i18n="mission">Hametin komunidade sira, liuliu ema kiak no vulneravel, atu asesu no defende sira-nia direitu ba rai no hela fatin liuhusi akompañamentu kazu, monitorizasaun lei no polítika, no edukasaun legál.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="valor" class="rbr-values">
+      <h3 class="rbr-h3" data-i18n="values_title">Valor 9 ne'ebé matadalan ami</h3>
+      <ul class="rbr-values__grid">
+        {% for name, text in values %}
+          <li class="rbr-value">
+            <span class="rbr-value__name" data-i18n="value{{ forloop.counter }}">{{ name }}</span>
+            <span class="rbr-value__text" data-i18n="value{{ forloop.counter }}_t">{{ text }}</span>
+          </li>
         {% endfor %}
+      </ul>
+    </div>
+  </div>
+</section>
+
+{# ═══ 4. PROGRAMA PRIORIDADE ═══ #}
+<section id="programa" class="rbr-section rbr-section--green" aria-labelledby="prog-title">
+  <div class="container">
+    <div class="rbr-head">
+      <h2 id="prog-title" class="rbr-h2" data-i18n="prog_title">Programa prioridade</h2>
+      <p class="rbr-lede" data-i18n="prog_lede">Ekipa servisu tolu, kada ida lidera husi koordenadór sekretariadu no organizasaun membru ne'ebé servisu iha terenu.</p>
+    </div>
+    <div class="row g-3 g-lg-4">
+      {% for p in programs %}
+        <div class="col-md-6 col-lg-4">
+          <article class="rbr-prog h-100" data-aos="fade-up" data-aos-delay="{% widthratio forloop.counter0 1 100 %}">
+            <i class="bi {{ p.icon }} rbr-prog__icon" aria-hidden="true"></i>
+            <h3 class="rbr-prog__title" data-i18n="prog_{{ p.id }}">{{ p.title }}</h3>
+            <p class="rbr-prog__sum" data-i18n="prog_{{ p.id }}_s">{{ p.summary }}</p>
+            <p class="rbr-prog__lead"><span data-i18n="coordinator">Koordenadór</span>: <strong>{{ p.coordinator_name }}</strong></p>
+            <ul class="rbr-prog__team" aria-label="Ekipa">
+              {% for org in p.team %}<li>{{ org }}</li>{% endfor %}
+            </ul>
+          </article>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{# ═══ 5. MEMBRU: diretóriu + governansa ═══ #}
+<section id="membru" class="rbr-section" aria-labelledby="mem-title">
+  <div class="container">
+    <div class="rbr-head">
+      <h2 id="mem-title" class="rbr-h2" data-i18n="mem_title">Diretóriu membru no governansa</h2>
+      <p class="rbr-lede" data-i18n="mem_lede">Organizasaun membru 24 no membru individuál sira mak rede ne'e. Filtra tuir fokus servisu ka munisípiu.</p>
+    </div>
+
+    <div class="rbr-dir" data-directory>
+      <div class="rbr-dir__filters">
+        <div class="rbr-chips" role="group" aria-label="Fokus">
+          <button type="button" class="rbr-chip is-active" data-dir-focus="all" aria-pressed="true" data-i18n="all">Hotu</button>
+          <button type="button" class="rbr-chip" data-dir-focus="kazu" aria-pressed="false" data-i18n="focus_kazu">Kazu</button>
+          <button type="button" class="rbr-chip" data-dir-focus="lei" aria-pressed="false" data-i18n="focus_lei">Lei &amp; polítika</button>
+          <button type="button" class="rbr-chip" data-dir-focus="edukasaun" aria-pressed="false" data-i18n="focus_edu">Edukasaun</button>
+        </div>
+        {% if member_municipalities %}
+          <label class="rbr-select">
+            <span class="visually-hidden" data-i18n="municipality">Munisípiu</span>
+            <select class="form-select" data-dir-muni>
+              <option value="all" data-i18n="all_munis">Munisípiu hotu</option>
+              {% for m in member_municipalities %}<option value="{{ m }}">{{ m }}</option>{% endfor %}
+            </select>
+          </label>
+        {% endif %}
+        <p class="rbr-dir__count" aria-live="polite"><span data-dir-count>{% if members %}{{ members|length }}{% else %}{{ fallback_members|length }}{% endif %}</span> <span data-i18n="members_shown">membru</span></p>
+      </div>
+
+      <ul class="rbr-dir__list">
+        {% for m in members %}
+          <li class="rbr-member" data-focus="{{ m.focus|join:' ' }}" data-muni="{{ m.municipality }}">
+            {% if m.logo %}<img src="{{ m.logo.url }}" alt="" class="rbr-member__logo" loading="lazy">{% else %}<span class="rbr-member__mark" aria-hidden="true">{{ m.acronym|default:m.name|slice:":2" }}</span>{% endif %}
+            <div>
+              <h3 class="rbr-member__name">{% if m.website %}<a href="{{ m.website }}" target="_blank" rel="noopener">{{ m.name }}</a>{% else %}{{ m.name }}{% endif %}</h3>
+              <p class="rbr-member__meta">{{ m.get_kind_display }}{% if m.municipality %}, {{ m.municipality }}{% endif %}</p>
+              <ul class="rbr-member__focus">{% for f in m.focus %}{% include "partials/focus_pill.html" %}{% endfor %}</ul>
+            </div>
+          </li>
+        {% empty %}
+          {% for m in fallback_members %}
+            <li class="rbr-member" data-focus="{{ m.focus|join:' ' }}" data-muni="">
+              <span class="rbr-member__mark" aria-hidden="true">{{ m.name|slice:":2" }}</span>
+              <div>
+                <h3 class="rbr-member__name">{{ m.name }}</h3>
+                <ul class="rbr-member__focus">{% for f in m.focus %}{% include "partials/focus_pill.html" %}{% endfor %}</ul>
+              </div>
+            </li>
+          {% endfor %}
+        {% endfor %}
+      </ul>
+      <p class="rbr-empty" data-dir-empty hidden data-i18n="dir_empty">La iha membru ne'ebé tuir filtru ne'e.</p>
+    </div>
+
+    <div class="row g-3 g-lg-4 mt-4">
+      {% for t in membership %}
+        <div class="col-md-4">
+          <article class="rbr-kind h-100 rbr-kind--{{ t.key }}">
+            <i class="bi {{ t.icon }}" aria-hidden="true"></i>
+            <h3 data-i18n="kind_{{ t.key }}">{{ t.title }}</h3>
+            <p data-i18n="kind_{{ t.key }}_t">{{ t.text }}</p>
+          </article>
+        </div>
       {% endfor %}
     </div>
 
-    <div class="rbr-slider__nav">
-      <div class="container d-flex align-items-center justify-content-between gap-3">
-        <div class="carousel-indicators rbr-slider__dots">
-          {% if slides %}
-            {% for s in slides %}<button type="button" data-bs-target="#rbrHeroCarousel" data-bs-slide-to="{{ forloop.counter0 }}" {% if forloop.first %}class="active" aria-current="true"{% endif %} aria-label="Slide {{ forloop.counter }}"></button>{% endfor %}
-          {% else %}
-            {% for s in fallback_slides %}<button type="button" data-bs-target="#rbrHeroCarousel" data-bs-slide-to="{{ forloop.counter0 }}" {% if forloop.first %}class="active" aria-current="true"{% endif %} aria-label="Slide {{ forloop.counter }}"></button>{% endfor %}
-          {% endif %}
-        </div>
-        <div class="d-flex gap-2">
-          <button class="rbr-slider__btn" type="button" data-bs-target="#rbrHeroCarousel" data-bs-slide="prev" aria-label="Slide molok">
-            <i class="bi bi-chevron-left" aria-hidden="true"></i>
-          </button>
-          <button class="rbr-slider__btn" type="button" data-rbr-pause aria-label="Hapara slide" aria-pressed="false">
-            <i class="bi bi-pause-fill" aria-hidden="true"></i>
-          </button>
-          <button class="rbr-slider__btn" type="button" data-bs-target="#rbrHeroCarousel" data-bs-slide="next" aria-label="Slide tuir mai">
-            <i class="bi bi-chevron-right" aria-hidden="true"></i>
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-{# ═══ 2. INTRO: vizaun + estatístika ══════════════════════════════════ #}
-<section class="rbr-intro" aria-labelledby="hero-title">
-  <div class="container">
-    <div class="row align-items-center g-4 g-lg-5">
-      <div class="col-lg-8">
-        <h1 id="hero-title" class="rbr-hero__title">
-          Povu Timor-Leste ne’ebé moris nafatin ho direitu no asesu ba rai no hela fatin ne’ebé maka justu no sustentavel.
-        </h1>
-        <p class="rbr-hero__lead">
-          Rede ba Rai mak koligasaun sosiedade sivíl ne'ebé harii iha {{ rbr.founded }}. Organizasaun membru
-          {{ rbr.member_orgs }} no membru individuál sira hakat hamutuk ho komunidade atu defende direitu ba rai no
-          hela fatin iha munisípiu 13.
-        </p>
-        <div class="d-flex flex-wrap gap-2 mt-4">
-          <a class="btn rbr-btn-cta btn-lg" href="{% url 'core:about' %}">Kona-ba Rede ba Rai</a>
-          <a class="btn rbr-btn-ghost btn-lg" href="{% url 'core:about' %}#vizaun-misaun">Vizaun &amp; misaun</a>
-        </div>
-      </div>
-      <div class="col-lg-4 d-none d-lg-block">
-        <a href="{% url 'core:about' %}#simbolu" class="rbr-hero__emblem" aria-label="Signifikadu simbolu Rede ba Rai">
-          {% include "partials/emblem.html" with decorative=True %}
-        </a>
-      </div>
-    </div>
-
-    <dl class="rbr-stats">
-      <div class="rbr-stats__item"><dt>Tinan hari'i</dt><dd>2001</dd></div>
-      <div class="rbr-stats__item"><dt>Organizasaun membru</dt><dd>{{ rbr.member_orgs }}+</dd></div>
-      <div class="rbr-stats__item"><dt>Munisípiu Timor-Leste</dt><dd>13</dd></div>
-      <div class="rbr-stats__item"><dt>Ekipa programa</dt><dd>3</dd></div>
-    </dl>
-  </div>
-</section>
-
-{# ═══ 3. SLOGAN – tira tais ════════════════════════════════════════════ #}
-{% include "partials/slogan_band.html" %}
-
-{# ═══ 4. PROGRAMA ══════════════════════════════════════════════════════ #}
-<section id="programa" class="rbr-section" aria-labelledby="programa-title">
-  <div class="container">
-    <div class="row">
-      <div class="col-lg-8">
-        <h2 id="programa-title" class="rbr-h2">Programa prioridade</h2>
-        <p class="rbr-lede">Ekipa servisu tolu, kada ida ho koordenadór husi sekretariadu no organizasaun membru ne'ebé servisu iha terenu.</p>
-      </div>
-    </div>
-    {% include "partials/program_tabs.html" %}
-  </div>
-</section>
-
-{# ═══ 5. GALERIA ATIVIDADE ═════════════════════════════════════════════ #}
-<section class="rbr-section rbr-section--tint" aria-labelledby="galeria-title">
-  <div class="container">
-    <div class="rbr-section__head">
+    <div class="rbr-kuota">
+      <i class="bi bi-cash-coin" aria-hidden="true"></i>
       <div>
-        <h2 id="galeria-title" class="rbr-h2">Galeria atividade</h2>
-        <p class="rbr-lede mb-0">Momentu husi terenu: edukasaun legál, vizita komunidade, audiénsia no enkontru rede.</p>
+        <h3 data-i18n="kuota_title">Sistema kuota (kontribuisaun membru)</h3>
+        <p data-i18n="kuota_text">Membru Permanente selu kuota tinan-tinan. Kuota ne'e apoia operasaun sekretariadu, hametin independénsia rede, no hatudu kompromisu membru ba misaun Rede ba Rai.</p>
       </div>
-      <a class="rbr-more" href="{% url 'core:gallery' %}">Haree galeria tomak</a>
     </div>
 
-    <ul class="rbr-mosaic">
-      {% for a in albums %}
-        <li class="rbr-mosaic__item">{% include "partials/album_tile.html" with title=a.title cat=a.get_category_display place=a.municipality img=a.cover.url url=a.get_absolute_url %}</li>
-      {% empty %}
-        {% for a in fallback_albums %}
-          {% static a.image as img %}
-          {% url 'core:gallery' as gurl %}
-          <li class="rbr-mosaic__item">{% include "partials/album_tile.html" with title=a.title cat=a.category img=img url=gurl %}</li>
-        {% endfor %}
-      {% endfor %}
-    </ul>
+    <div class="rbr-taumatan" data-aos="zoom-in-up">
+      <div class="row g-4 align-items-start">
+        <div class="col-lg-5">
+          <i class="bi bi-eye rbr-taumatan__icon" aria-hidden="true"></i>
+          <h3 class="rbr-taumatan__title">Ekipa Tau Matan</h3>
+          <p data-i18n="taumatan_p">Órgaun fiskalizasaun independente ne'ebé la depende ba sekretariadu. Ekipa Tau Matan haree katak rede la'o tuir ninia prinsípiu, atu membru no komunidade bele fiar ami.</p>
+        </div>
+        <div class="col-lg-7">
+          <ul class="rbr-taumatan__list">
+            {% for title, text in tau_matan_duties %}
+              <li><strong data-i18n="tm{{ forloop.counter }}">{{ title }}</strong><span data-i18n="tm{{ forloop.counter }}_t">{{ text }}</span></li>
+            {% endfor %}
+          </ul>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
-{# ═══ 6. INFORMASAUN: notísia + dokumentus ════════════════════════════ #}
-<section class="rbr-section" aria-labelledby="info-title">
+{# ═══ 6. ATIVIDADE & DOKUMENTASAUN KAMPU ═══ #}
+<section id="atividade" class="rbr-section rbr-section--tint" aria-labelledby="act-title">
   <div class="container">
-    <h2 id="info-title" class="rbr-h2">Informasaun foun</h2>
-    <div class="row g-4 g-lg-5 mt-1">
-      <div class="col-lg-7">
-        <div class="rbr-section__head rbr-section__head--sm">
-          <h3 class="rbr-h3 mb-0">Notísia</h3>
-          <a class="rbr-more" href="{% url 'core:news' %}">Notísia hotu</a>
-        </div>
-        <div class="rbr-newslist">
-          {% for post in news_list %}
-            {% include "partials/news_item.html" %}
-          {% empty %}
-            {% include "partials/news_fallback.html" %}
+    <div class="rbr-head rbr-head--split">
+      <div>
+        <h2 id="act-title" class="rbr-h2" data-i18n="act_title">Atividade &amp; dokumentasaun kampu</h2>
+        <p class="rbr-lede" data-i18n="act_lede">Atividade ida, foto lima: haree saida mak ami halo ho komunidade no saida mak ami hetan iha kampu.</p>
+      </div>
+      <a class="rbr-more" href="{% url 'core:activities' %}"><span data-i18n="act_all">Atividade hotu</span> <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+    </div>
+
+    <div class="rbr-acts">
+      {% for activity in activities %}
+        {% include "partials/activity_card.html" with a=activity fallback=False %}
+      {% empty %}
+        {% for activity in fallback_activities %}
+          {% include "partials/activity_card.html" with a=activity fallback=True %}
+        {% endfor %}
+      {% endfor %}
+    </div>
+
+    {% include "partials/social_hub.html" %}
+  </div>
+</section>
+
+{# ═══ 7. PUBLIKASAUN + LEI 13/2017 ═══ #}
+<section id="publikasaun" class="rbr-section" aria-labelledby="pub-title">
+  <div class="container">
+    <div class="rbr-head rbr-head--split">
+      <div>
+        <h2 id="pub-title" class="rbr-h2" data-i18n="pub_title">Pustaka publikasaun</h2>
+        <p class="rbr-lede" data-i18n="pub_lede">Submisaun, relatóriu no info sheet peskiza. Download PDF; lian dokumentu marka ho TET, PT ka EN.</p>
+      </div>
+      <a class="rbr-more" href="{% url 'core:documents' %}"><span data-i18n="pub_all">Publikasaun hotu</span> <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-lg-8">
+        <div class="rbr-chips mb-3" role="group" aria-label="Kategoria">
+          <button type="button" class="rbr-chip is-active" data-doc-cat="all" aria-pressed="true" data-i18n="all">Hotu</button>
+          {% for value, label in document_categories %}
+            <button type="button" class="rbr-chip" data-doc-cat="{{ value }}" aria-pressed="false">{{ label }}</button>
           {% endfor %}
         </div>
-      </div>
-      <div class="col-lg-5">
-        <div class="rbr-section__head rbr-section__head--sm">
-          <h3 class="rbr-h3 mb-0">Dokumentus</h3>
-          <a class="rbr-more" href="{% url 'core:documents' %}">Dokumentu hotu</a>
-        </div>
-        <ul class="rbr-doclist">
+        <div class="rbr-docs" data-doc-list>
           {% for doc in documents %}
-            <li>
-              <span class="badge rbr-badge rbr-badge--{{ doc.category }}">{{ doc.get_category_display }}</span>
-              <a href="{{ doc.url|default:'#' }}" class="rbr-doclist__title">{{ doc.title }}</a>
-              <span class="rbr-doclist__meta">{{ doc.published_on|date:"d/m/Y" }}, {{ doc.language }}</span>
-            </li>
+            {% include "partials/doc_card.html" with title=doc.title cat=doc.category cat_label=doc.get_category_display summary=doc.summary langs=doc.language_codes url=doc.url date=doc.published_on %}
           {% empty %}
-            <li>
-              <span class="badge rbr-badge rbr-badge--submisaun">Submisaun Parlamentu / OJE</span>
-              <a href="{% url 'core:documents' %}" class="rbr-doclist__title">Submisaun ba Komisaun C Parlamentu Nasionál kona-ba Orsamentu Jerál Estadu</a>
-            </li>
-            <li>
-              <span class="badge rbr-badge rbr-badge--peskiza">Relatóriu Peskiza</span>
-              <a href="{% url 'core:documents' %}" class="rbr-doclist__title">Direitu feto ba rai: peskiza iha munisípiu balu</a>
-            </li>
-            <li>
-              <span class="badge rbr-badge rbr-badge--advokasia">Advokasia Kazu</span>
-              <a href="{% url 'core:documents' %}" class="rbr-doclist__title">Advokasia ba komunidade afetadu husi despeju</a>
-            </li>
+            {% for doc in fallback_documents %}
+              {% include "partials/doc_card.html" with title=doc.title cat=doc.category cat_label=doc.category_label summary=doc.summary langs=doc.languages url="" %}
+            {% endfor %}
           {% endfor %}
-        </ul>
+        </div>
+        <p class="rbr-empty" data-doc-empty hidden data-i18n="doc_empty">Seidauk iha publikasaun iha kategoria ne'e.</p>
+      </div>
+      <div class="col-lg-4">
+        {% include "partials/land_law.html" %}
       </div>
     </div>
   </div>
 </section>
 
-{# ═══ 7. PARSEIRU & DOADÓR ═════════════════════════════════════════════ #}
-<section class="rbr-section rbr-section--tint" aria-labelledby="parseiru-title">
+{# ═══ 8. SEKRETARIADU & SENTRU PENGADUAN ═══ #}
+<section id="sekretariadu" class="rbr-section rbr-section--tint" aria-labelledby="sek-title">
   <div class="container">
-    <div class="rbr-section__head">
-      <div>
-        <h2 id="parseiru-title" class="rbr-h2">Parseiru no doadór</h2>
-        <p class="rbr-lede mb-0">Organizasaun no instituisaun ne'ebé servisu hamutuk no apoia Rede ba Rai.</p>
-      </div>
-      <a class="rbr-more" href="{% url 'core:partners' %}">Haree hotu</a>
+    <div class="rbr-head">
+      <h2 id="sek-title" class="rbr-h2" data-i18n="sek_title">Sekretariadu &amp; sentru pengaduan kazu</h2>
+      <p class="rbr-lede" data-i18n="sek_lede">Ekipa ki'ik ne'ebé koordena rede loron-loron no simu pengaduan kazu rai husi komunidade.</p>
     </div>
-    <ul class="rbr-logos">
-      {% for p in partners|slice:":10" %}
-        <li>{% include "partials/partner_logo.html" %}</li>
-      {% empty %}
-        {% for o in member_orgs_known|slice:":10" %}<li><span class="rbr-logos__name">{{ o }}</span></li>{% endfor %}
+
+    <ul class="rbr-team">
+      {% for person in secretariat %}
+        <li class="rbr-person" data-aos="zoom-in-up" data-aos-delay="{% widthratio forloop.counter0 1 80 %}">
+          <span class="rbr-person__mark" aria-hidden="true">{{ person.name|slice:":1" }}</span>
+          <h3 class="rbr-person__name">{{ person.name }}</h3>
+          <p class="rbr-person__role">{{ person.role }}<br><span lang="en">{{ person.role_en }}</span></p>
+          {% if person.phone or person.email %}
+            <div class="rbr-person__actions">
+              {% if person.phone %}
+                <a href="https://wa.me/670{{ person.phone }}" target="_blank" rel="noopener" aria-label="WhatsApp {{ person.name }}"><i class="bi bi-whatsapp" aria-hidden="true"></i></a>
+                <a href="tel:+670{{ person.phone }}" aria-label="Telefone {{ person.name }}"><i class="bi bi-telephone-fill" aria-hidden="true"></i></a>
+              {% endif %}
+              {% if person.email %}<a href="mailto:{{ person.email }}" aria-label="Email {{ person.name }}"><i class="bi bi-envelope-fill" aria-hidden="true"></i></a>{% endif %}
+            </div>
+          {% endif %}
+        </li>
       {% endfor %}
     </ul>
+
+    <div class="rbr-desk">
+      <div class="rbr-desk__info">
+        <h3 class="rbr-desk__title" data-i18n="desk_title">Iha problema rai ka hela fatin?</h3>
+        <p data-i18n="desk_p">Hato'o kazu liuhusi formuláriu, WhatsApp ka mai diretamente ba sekretariadu. Ekipa Kazu sei akompaña ita.</p>
+        <address class="rbr-desk__addr">
+          <i class="bi bi-geo-alt-fill" aria-hidden="true"></i>
+          <span>{{ site.address|linebreaksbr }}</span>
+        </address>
+        <p class="rbr-desk__hours"><i class="bi bi-clock" aria-hidden="true"></i> {{ site.office_hours }}</p>
+        <div class="d-grid d-sm-flex gap-2">
+          <button type="button" class="btn rbr-btn-accent btn-lg" data-bs-toggle="modal" data-bs-target="#rbrCaseModal"><i class="bi bi-megaphone-fill" aria-hidden="true"></i> <span data-i18n="cta_case">Hato'o Kazu</span></button>
+          <a class="btn rbr-btn-wa btn-lg" href="https://wa.me/670{{ site.whatsapp_2|default:site.whatsapp_1 }}" target="_blank" rel="noopener"><i class="bi bi-whatsapp" aria-hidden="true"></i> WhatsApp</a>
+        </div>
+      </div>
+      <div class="rbr-desk__map" data-map-src="{{ site.map_embed_url }}">
+        <button type="button" class="rbr-map-load" data-map-load>
+          <i class="bi bi-map" aria-hidden="true"></i>
+          <span data-i18n="map_load">Hatudu mapa</span>
+          <small>Farol, Díli</small>
+        </button>
+      </div>
+    </div>
   </div>
 </section>
-
-{# ═══ 8. LOKASI ═══════════════════════════════════════════════════════ #}
-{% include "partials/location_band.html" %}
 
 {% endblock %}

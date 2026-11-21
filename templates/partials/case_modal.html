@@ -1,0 +1,51 @@
+{# Modal pengaduan kazu rai. Funsiona mós sein JS (POST normal ba core:case_report). #}
+<div class="modal fade rbr-modal" id="rbrCaseModal" tabindex="-1" aria-labelledby="rbrCaseModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-scrollable modal-fullscreen-sm-down">
+    <form class="modal-content" method="post" action="{% url 'core:case_report' %}" novalidate>
+      {% csrf_token %}
+      {{ case_form.website }}
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title" id="rbrCaseModalLabel" data-i18n="case_title">Hato'o kazu rai ka hela fatin</h2>
+          <p class="mb-0 small" data-i18n="case_intro">Ekipa Kazu sei lee no kontaktu fila fali ita. Informasaun ne'e konfidensiál.</p>
+        </div>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Taka"></button>
+      </div>
+
+      <div class="modal-body">
+        <div class="row g-3">
+          {% for field in case_form.visible_fields %}
+            {% if field.name == "consent" %}
+              <div class="col-12">
+                <div class="form-check rbr-check">
+                  {{ field }}
+                  <label class="form-check-label" for="{{ field.id_for_label }}" data-i18n="case_f_consent">{{ field.label }}</label>
+                  {% for e in field.errors %}<div class="invalid-feedback d-block">{{ e }}</div>{% endfor %}
+                </div>
+              </div>
+            {% else %}
+              <div class="{% if field.name == 'description' %}col-12{% else %}col-md-6{% endif %}">
+                <label class="form-label" for="{{ field.id_for_label }}" data-i18n="case_f_{{ field.name }}">{{ field.label }}</label>
+                {{ field }}
+                {% for e in field.errors %}<div class="invalid-feedback d-block">{{ e }}</div>{% endfor %}
+              </div>
+            {% endif %}
+          {% endfor %}
+        </div>
+
+        <aside class="rbr-modal__direct">
+          <i class="bi bi-whatsapp" aria-hidden="true"></i>
+          <p class="mb-0">
+            <span data-i18n="case_direct">Prefere ko'alia diretamente? WhatsApp Ekipa Kazu:</span>
+            <a href="https://wa.me/670{{ site.whatsapp_2|default:site.whatsapp_1 }}" target="_blank" rel="noopener">+670 {{ site.whatsapp_2|default:site.whatsapp_1 }}</a>
+          </p>
+        </aside>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn rbr-btn-ghost" data-bs-dismiss="modal" data-i18n="cancel">Kansela</button>
+        <button type="submit" class="btn rbr-btn-accent"><i class="bi bi-send-fill" aria-hidden="true"></i> <span data-i18n="case_submit">Haruka kazu</span></button>
+      </div>
+    </form>
+  </div>
+</div>

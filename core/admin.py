@@ -1,7 +1,8 @@
 from django.contrib import admin
 
 from .models import (
-    ContactMessage, Document, GalleryAlbum, GalleryPhoto, HeroSlide, NewsPost, Partner, SiteProfile,
+    Activity, ActivityPhoto, CaseReport, ContactMessage, Document, HeroSlide, Member, NewsPost,
+    Partner, SiteProfile,
 )
 
 admin.site.site_header = "Rede ba Rai — Administrasaun website"
@@ -13,7 +14,8 @@ class SiteProfileAdmin(admin.ModelAdmin):
     fieldsets = (
         ("Lokasi", {"fields": ("address", "latitude", "longitude", "office_hours"),
                     "description": "Atu hetan koordenada: loke openstreetmap.org, klik-loos iha fatin → 'Show address'."}),
-        ("Kontaktu", {"fields": ("phone", "email", "facebook_url")}),
+        ("Kontaktu & WhatsApp", {"fields": ("phone", "email", "whatsapp_1", "whatsapp_2")}),
+        ("Média sosiál", {"fields": ("facebook_url", "youtube_url", "instagram_url")}),
     )
 
     def has_add_permission(self, request):
@@ -29,6 +31,34 @@ class HeroSlideAdmin(admin.ModelAdmin):
     list_editable = ("order", "is_active")
 
 
+class ActivityPhotoInline(admin.TabularInline):
+    model = ActivityPhoto
+    extra = 5
+    max_num = 12
+
+
+@admin.register(Activity)
+class ActivityAdmin(admin.ModelAdmin):
+    list_display = ("title", "category", "municipality", "suku", "date", "photo_count", "is_published")
+    list_filter = ("category", "municipality", "is_published")
+    search_fields = ("title", "suku", "implementers", "findings")
+    prepopulated_fields = {"slug": ("title",)}
+    date_hierarchy = "date"
+    inlines = [ActivityPhotoInline]
+
+    @admin.display(description="Foto")
+    def photo_count(self, obj):
+        return obj.photos.count()
+
+
+@admin.register(Member)
+class MemberAdmin(admin.ModelAdmin):
+    list_display = ("name", "acronym", "kind", "municipality", "focus_kazu", "focus_legal", "focus_edukasaun", "is_active")
+    list_filter = ("kind", "municipality", "focus_kazu", "focus_legal", "focus_edukasaun")
+    list_editable = ("focus_kazu", "focus_legal", "focus_edukasaun", "is_active")
+    search_fields = ("name", "acronym")
+
+
 @admin.register(Partner)
 class PartnerAdmin(admin.ModelAdmin):
     list_display = ("name", "kind", "since_year", "order", "is_active")
@@ -37,22 +67,9 @@ class PartnerAdmin(admin.ModelAdmin):
     search_fields = ("name",)
 
 
-class GalleryPhotoInline(admin.TabularInline):
-    model = GalleryPhoto
-    extra = 3
-
-
-@admin.register(GalleryAlbum)
-class GalleryAlbumAdmin(admin.ModelAdmin):
-    list_display = ("title", "category", "municipality", "date", "is_published")
-    list_filter = ("category", "municipality", "is_published")
-    prepopulated_fields = {"slug": ("title",)}
-    inlines = [GalleryPhotoInline]
-
-
 @admin.register(Document)
 class DocumentAdmin(admin.ModelAdmin):
-    list_display = ("title", "category", "published_on", "is_published")
+    list_display = ("title", "category", "language", "published_on", "is_published")
     list_filter = ("category", "is_published")
     search_fields = ("title", "summary")
 
@@ -63,6 +80,14 @@ class NewsPostAdmin(admin.ModelAdmin):
     list_filter = ("is_published", "municipality")
     prepopulated_fields = {"slug": ("title",)}
     search_fields = ("title", "excerpt")
+
+
+@admin.register(CaseReport)
+class CaseReportAdmin(admin.ModelAdmin):
+    list_display = ("case_type", "municipality", "suku", "phone", "created_at", "handled")
+    list_filter = ("case_type", "municipality", "handled")
+    list_editable = ("handled",)
+    readonly_fields = ("name", "phone", "municipality", "suku", "case_type", "description", "created_at")
 
 
 @admin.register(ContactMessage)

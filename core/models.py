@@ -11,17 +11,23 @@ class SiteProfile(models.Model):
 
     address = models.TextField(
         "Enderesu sekretariadu",
-        default="Díli, Timor-Leste",
+        default="Fundasaun Haburas, Rua Celestino da Silva\nFarol, Díli, Timor-Leste",
         help_text="Enderesu kompletu ne'ebé mosu iha pájina Kontaktu no footer.",
     )
-    latitude = models.DecimalField("Latitude", max_digits=9, decimal_places=6, default=-8.556900)
-    longitude = models.DecimalField("Longitude", max_digits=9, decimal_places=6, default=125.560300)
+    # Koordenada aproximadu Farol, Díli — hadi'a iha admin ho fatin loos.
+    latitude = models.DecimalField("Latitude", max_digits=9, decimal_places=6, default=-8.554500)
+    longitude = models.DecimalField("Longitude", max_digits=9, decimal_places=6, default=125.564000)
     office_hours = models.CharField(
         "Oras servisu", max_length=120, default="Segunda – Sesta, 08:30 – 17:00"
     )
     phone = models.CharField("Telefone sekretariadu", max_length=30, default="77811481")
     email = models.EmailField("Email sekretariadu", default="vieiraloivacho@gmail.com")
-    facebook_url = models.URLField("Facebook", blank=True)
+    whatsapp_1 = models.CharField("WhatsApp hotline 1", max_length=20, default="77811481")
+    whatsapp_2 = models.CharField("WhatsApp hotline 2", max_length=20, default="77542969", blank=True)
+    facebook_url = models.URLField("Facebook Page", blank=True,
+                                   help_text="URL Facebook Page (mós uza ba embed). Ezemplu: https://www.facebook.com/RedebaRai")
+    youtube_url = models.URLField("YouTube", blank=True)
+    instagram_url = models.URLField("Instagram", blank=True)
 
     class Meta:
         verbose_name = "Perfil instituisaun"
@@ -38,6 +44,14 @@ class SiteProfile(models.Model):
     def load(cls):
         obj, _ = cls.objects.get_or_create(pk=1)
         return obj
+
+    @property
+    def socials(self):
+        return [(label, icon, url) for label, icon, url in (
+            ("Facebook", "bi-facebook", self.facebook_url),
+            ("YouTube", "bi-youtube", self.youtube_url),
+            ("Instagram", "bi-instagram", self.instagram_url),
+        ) if url]
 
     @property
     def map_embed_url(self):
@@ -103,64 +117,113 @@ class Partner(models.Model):
         return self.name
 
 
-class GalleryAlbum(models.Model):
-    """Álbun atividade (formasaun, vizita kazu, audiénsia, kampaña…)."""
+class Activity(models.Model):
+    """Atividade kampu: 1 atividade = foto 5 (kolajen) + informasaun detallu."""
 
     class Category(models.TextChoices):
-        EDUKASAUN = "edukasaun", "Edukasaun legál"
-        KAZU = "kazu", "Akompañamentu kazu"
-        ADVOKASIA = "advokasia", "Advokasia & polítika"
-        REDE = "rede", "Enkontru rede"
+        ADVOKASIA = "advokasia", "Advokasia"
+        TREINAMENTU = "treinamentu", "Treinamentu Lei ba Rai"
+        KONSULTASAUN = "konsultasaun", "Konsultasaun Públiku"
+        KAZU = "kazu", "Akompañamentu Kazu"
 
     title = models.CharField("Títulu", max_length=200)
     slug = models.SlugField(unique=True)
-    category = models.CharField("Kategoria", max_length=20, choices=Category.choices)
-    municipality = models.CharField("Munisípiu", max_length=60, blank=True)
     date = models.DateField("Data atividade", default=timezone.localdate)
-    description = models.TextField("Deskrisaun", blank=True)
-    cover = models.ImageField("Foto kapa", upload_to="galeria/kapa/")
+    municipality = models.CharField("Munisípiu", max_length=60)
+    suku = models.CharField("Suku / fatin", max_length=120, blank=True)
+    category = models.CharField("Kategoria", max_length=20, choices=Category.choices)
+    implementers = models.CharField(
+        "Organizasaun implementadór", max_length=255, blank=True,
+        help_text="Separa ho vírgula. Ezemplu: Ass. HAK, KSI, MDI",
+    )
+    findings = models.TextField("Rezultadu / buat ne'ebé hetan iha kampu")
+    body = models.TextField("Relatóriu kompletu", blank=True)
     is_published = models.BooleanField("Publika", default=True)
 
     class Meta:
         ordering = ["-date"]
-        verbose_name = "Álbun galeria"
-        verbose_name_plural = "Álbun galeria"
+        verbose_name = "Atividade"
+        verbose_name_plural = "Atividade"
 
     def __str__(self):
         return self.title
 
     def get_absolute_url(self):
-        return reverse("core:album", args=[self.slug])
+        return reverse("core:activity", args=[self.slug])
+
+    @property
+    def implementer_list(self):
+        return [x.strip() for x in self.implementers.split(",") if x.strip()]
 
 
-class GalleryPhoto(models.Model):
-    album = models.ForeignKey(GalleryAlbum, related_name="photos", on_delete=models.CASCADE)
-    image = models.ImageField("Foto", upload_to="galeria/")
+class ActivityPhoto(models.Model):
+    activity = models.ForeignKey(Activity, related_name="photos", on_delete=models.CASCADE)
+    image = models.ImageField("Foto", upload_to="atividade/%Y/")
     caption = models.CharField("Legenda", max_length=255, blank=True)
-    order = models.PositiveSmallIntegerField("Orden", default=0)
+    order = models.PositiveSmallIntegerField("Orden", default=0,
+                                             help_text="Foto 1 mak foto prinsipál (boot) iha kolajen.")
 
     class Meta:
         ordering = ["order", "id"]
         verbose_name = "Foto"
-        verbose_name_plural = "Foto"
+        verbose_name_plural = "Foto (rekomenda 5)"
 
     def __str__(self):
         return self.caption or f"Foto {self.pk}"
+
+
+class Member(models.Model):
+    """Diretóriu membru Rede ba Rai."""
+
+    class Kind(models.TextChoices):
+        PERMANENTE = "permanente", "Membru Permanente"
+        ASOSIADU = "asosiadu", "Membru Asosiadu"
+        INDIVIDU = "individu", "Membru Individu"
+
+    name = models.CharField("Naran", max_length=160)
+    acronym = models.CharField("Sigla", max_length=30, blank=True)
+    kind = models.CharField("Kategoria", max_length=20, choices=Kind.choices, default=Kind.PERMANENTE)
+    municipality = models.CharField("Munisípiu baze", max_length=60, blank=True,
+                                    help_text="Hakerek 'Nasionál' se servisu iha munisípiu barak.")
+    focus_kazu = models.BooleanField("Fokus: akompañamentu kazu", default=False)
+    focus_legal = models.BooleanField("Fokus: lei no polítika", default=False)
+    focus_edukasaun = models.BooleanField("Fokus: edukasaun & mobilizasaun", default=False)
+    website = models.URLField("Website", blank=True)
+    logo = models.ImageField("Logo", upload_to="membru/", blank=True)
+    order = models.PositiveSmallIntegerField("Orden", default=0)
+    is_active = models.BooleanField("Ativu", default=True)
+
+    class Meta:
+        ordering = ["order", "name"]
+        verbose_name = "Membru"
+        verbose_name_plural = "Membru"
+
+    def __str__(self):
+        return self.name
+
+    @property
+    def focus(self):
+        return [k for k, on in (("kazu", self.focus_kazu), ("lei", self.focus_legal),
+                                ("edukasaun", self.focus_edukasaun)) if on]
 
 
 class Document(models.Model):
     """Submisaun, relatóriu peskiza no dokumentu advokasia."""
 
     class Category(models.TextChoices):
-        SUBMISAUN = "submisaun", "Submisaun Parlamentu / OJE"
-        PESKIZA = "peskiza", "Relatóriu Peskiza"
+        SUBMISAUN = "submisaun", "Submisaun Komisaun C / OJE"
+        CEDAW = "cedaw", "Relatóriu UN CEDAW"
+        PESKIZA = "peskiza", "Info Sheet Peskiza"
         ADVOKASIA = "advokasia", "Advokasia Kazu"
 
     title = models.CharField("Títulu", max_length=255)
     category = models.CharField("Kategoria", max_length=20, choices=Category.choices)
     summary = models.TextField("Rezumu", blank=True)
     published_on = models.DateField("Data publikasaun", default=timezone.localdate)
-    language = models.CharField("Lian", max_length=40, default="Tetum")
+    language = models.CharField(
+        "Lian dokumentu", max_length=40, default="TET",
+        help_text="Kódigu lian separa ho vírgula: TET, PT, EN, ID",
+    )
     file = models.FileField("Arkivu", upload_to="dokumentus/", blank=True)
     external_url = models.URLField("Link seluk", blank=True)
     is_published = models.BooleanField("Publika", default=True)
@@ -176,6 +239,10 @@ class Document(models.Model):
     @property
     def url(self):
         return self.file.url if self.file else self.external_url
+
+    @property
+    def language_codes(self):
+        return [x.strip().upper() for x in self.language.split(",") if x.strip()]
 
 
 class NewsPost(models.Model):
@@ -220,3 +287,31 @@ class ContactMessage(models.Model):
 
     def __str__(self):
         return f"{self.subject} — {self.name}"
+
+
+class CaseReport(models.Model):
+    """Pengaduan kazu rai husi sidadaun (modal 'Hato'o Kazu')."""
+
+    class CaseType(models.TextChoices):
+        DESPEJU = "despeju", "Despeju / hasai husi uma"
+        DISPUTA = "disputa", "Disputa rai"
+        LISAN = "lisan", "Rai lisan / kultura"
+        PROJETU = "projetu", "Projetu dezenvolvimentu afeta rai"
+        SELUK = "seluk", "Seluk"
+
+    name = models.CharField("Naran", max_length=120, blank=True)
+    phone = models.CharField("Telefone / WhatsApp", max_length=30)
+    municipality = models.CharField("Munisípiu", max_length=60)
+    suku = models.CharField("Suku / aldeia", max_length=120, blank=True)
+    case_type = models.CharField("Tipu kazu", max_length=20, choices=CaseType.choices)
+    description = models.TextField("Deskrisaun")
+    created_at = models.DateTimeField(auto_now_add=True)
+    handled = models.BooleanField("Trata ona", default=False)
+
+    class Meta:
+        ordering = ["-created_at"]
+        verbose_name = "Pengaduan kazu"
+        verbose_name_plural = "Pengaduan kazu"
+
+    def __str__(self):
+        return f"{self.get_case_type_display()} — {self.municipality}"

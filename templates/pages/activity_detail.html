@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}{{ activity.title }} — Rede ba Rai{% endblock %}
+{% block meta_description %}{{ activity.findings|truncatewords:30 }}{% endblock %}
+{% block og_title %}{{ activity.title }}{% endblock %}
+{% block og_description %}{{ activity.findings|truncatewords:30 }}{% endblock %}
+{% block og_image %}{% with p=activity.photos.first %}{% if p %}{{ request.scheme }}://{{ request.get_host }}{{ p.image.url }}{% else %}{{ block.super }}{% endif %}{% endwith %}{% endblock %}
+
+{% block page_header %}
+  {% url 'core:activities' as aurl %}
+  {% include "partials/page_header.html" with title=activity.title parent_title="Atividade" parent_url=aurl crumb=activity.title %}
+{% endblock %}
+
+{% block content %}
+<section class="rbr-section pt-4">
+  <div class="container">
+    {% include "partials/activity_card.html" with a=activity fallback=False %}
+
+    {% if activity.photos.count > 5 %}
+      <h2 class="rbr-h3 mt-5" data-i18n="more_photos">Foto seluk</h2>
+      <div class="rbr-photos" data-lb-group="act-{{ activity.slug }}-all" data-lb-title="{{ activity.title }}">
+        {% for p in activity.photos.all %}
+          <button type="button" class="rbr-act__ph" data-lb-src="{{ p.image.url }}" data-lb-caption="{{ p.caption }}" data-lb-index="{{ forloop.counter0 }}" aria-label="{{ p.caption|default:activity.title }}">
+            <img src="{{ p.image.url }}" alt="{{ p.caption|default:activity.title }}" loading="lazy">
+          </button>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    {% if activity.body %}
+      <div class="rbr-article__body mt-5">{{ activity.body|linebreaks }}</div>
+    {% endif %}
+  </div>
+</section>
+
+{% if more %}
+<section class="rbr-section rbr-section--tint">
+  <div class="container">
+    <h2 class="rbr-h3 mb-4" data-i18n="more_acts">Atividade seluk</h2>
+    <div class="rbr-acts">
+      {% for a in more %}{% include "partials/activity_card.html" with a=a fallback=False %}{% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

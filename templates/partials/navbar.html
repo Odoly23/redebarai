@@ -1,91 +1,95 @@
-{% load static i18n %}
-{% get_current_language as LANGUAGE_CODE %}
-{% with url_name=request.resolver_match.url_name %}
+{% load static %}
+{% url 'core:home' as home_url %}
+{# Iha uma pájina link sira uza âncora (#…); iha pájina seluk link ba /#… #}
+{% if request.resolver_match.url_name == "home" or request.resolver_match.url_name == "case_report" %}{% firstof "" as base %}{% else %}{% firstof home_url as base %}{% endif %}
 
-{# ── Top bar: data harii, kontaktu no lian ─────────────────────────── #}
-<div class="rbr-topbar">
-  <div class="container d-flex flex-wrap align-items-center justify-content-between gap-2">
-    <p class="rbr-topbar__since mb-0">
-      Hari'i dezde {{ rbr.founded }} • Membru {{ rbr.member_orgs }} Organizasaun
-    </p>
+{# ── Top bar (tablet/desktop): data harii, WhatsApp, email, média sosiál ── #}
+<div class="rbr-topbar d-none d-md-block">
+  <div class="container d-flex align-items-center justify-content-between gap-3">
+    <p class="mb-0" data-i18n="topbar_since">Hari'i dezde 12 Marsu 2001 • Membru 24 Organizasaun</p>
     <div class="d-flex align-items-center gap-3">
-      <a class="rbr-topbar__link d-none d-md-inline" href="tel:+670{{ site.phone }}">
-        <i class="bi bi-telephone" aria-hidden="true"></i> +670 {{ site.phone }}
+      <a class="rbr-topbar__link" href="https://wa.me/670{{ site.whatsapp_1 }}" target="_blank" rel="noopener">
+        <i class="bi bi-whatsapp" aria-hidden="true"></i> +670 {{ site.whatsapp_1 }}
       </a>
       <a class="rbr-topbar__link d-none d-lg-inline" href="mailto:{{ site.email }}">
         <i class="bi bi-envelope" aria-hidden="true"></i> {{ site.email }}
       </a>
-
-      <form action="{% url 'set_language' %}" method="post" class="rbr-lang" aria-label="Hili lian">
-        {% csrf_token %}
-        <input name="next" type="hidden" value="{{ request.get_full_path }}">
-        {% get_available_languages as LANGUAGES %}
-        {% for code, name in LANGUAGES %}
-          <button type="submit" name="language" value="{{ code }}"
-                  class="rbr-lang__btn{% if code == LANGUAGE_CODE %} is-active{% endif %}"
-                  {% if code == LANGUAGE_CODE %}aria-current="true"{% endif %}
-                  lang="{{ code }}" title="{{ name }}">
-            <span class="d-none d-sm-inline">{{ name }}</span>
-            <span class="d-sm-none">{{ code|upper }}</span>
-          </button>
-        {% endfor %}
-      </form>
+      {% for label, icon, url in site.socials %}
+        <a class="rbr-topbar__icon" href="{{ url }}" target="_blank" rel="noopener" aria-label="{{ label }} Rede ba Rai"><i class="bi {{ icon }}" aria-hidden="true"></i></a>
+      {% endfor %}
     </div>
   </div>
 </div>
 
-{# ── Navbar prinsipál (sticky) ──────────────────────────────────────── #}
-<nav class="navbar navbar-expand-xl rbr-navbar sticky-top" aria-label="Navegasaun prinsipál">
-  <div class="container">
-    <a class="navbar-brand rbr-brand" href="{% url 'core:home' %}">
-      <img src="{% static 'img/logo-rbr-96.png' %}" alt="" width="48" height="48">
+{# ── Header sticky ──────────────────────────────────────────────────── #}
+<header class="rbr-header sticky-top">
+  <div class="container rbr-header__inner">
+    <a class="rbr-brand" href="{{ home_url }}" aria-label="Rede ba Rai — Uma pájina">
+      <img src="{% static 'img/logo-rbr-96.png' %}" alt="" width="44" height="44">
       <span class="rbr-brand__text">
         <span class="rbr-brand__name">Rede ba Rai</span>
-        <span class="rbr-brand__tag">Rai no hela fatin ba ema hotu</span>
+        <span class="rbr-brand__tag">Land Network Timor-Leste</span>
       </span>
     </a>
 
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#rbrNav"
-            aria-controls="rbrNav" aria-expanded="false" aria-label="Loke menu">
-      <i class="bi bi-list" aria-hidden="true"></i>
-    </button>
+    <nav class="rbr-nav d-none d-xl-flex" aria-label="Navegasaun prinsipál">
+      <a href="{{ base }}#kona-ba-ami" data-i18n="nav_about">Kona-ba Ami</a>
+      <a href="{{ base }}#programa" data-i18n="nav_programs">Programa</a>
+      <a href="{{ base }}#membru" data-i18n="nav_members">Membru</a>
+      <a href="{{ base }}#atividade" data-i18n="nav_activities">Atividade</a>
+      <a href="{{ base }}#publikasaun" data-i18n="nav_publications">Publikasaun</a>
+      <a href="{{ base }}#sekretariadu" data-i18n="nav_secretariat">Sekretariadu</a>
+    </nav>
 
-    <div class="collapse navbar-collapse" id="rbrNav">
-      <ul class="navbar-nav ms-auto align-items-xl-center">
-        <li class="nav-item">
-          <a class="nav-link{% if url_name == 'home' %} active{% endif %}" {% if url_name == 'home' %}aria-current="page"{% endif %} href="{% url 'core:home' %}">Uma Pájina</a>
-        </li>
-        <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle{% if url_name == 'about' %} active{% endif %}" href="{% url 'core:about' %}" role="button" data-bs-toggle="dropdown" aria-expanded="false">Kona-ba Ami</a>
-          <ul class="dropdown-menu rbr-dropdown">
-            <li><a class="dropdown-item" href="{% url 'core:about' %}#simbolu">Istória &amp; Simbolu</a></li>
-            <li><a class="dropdown-item" href="{% url 'core:about' %}#vizaun-misaun">Vizaun &amp; Misaun</a></li>
-            <li><a class="dropdown-item" href="{% url 'core:about' %}#valor">Valor &amp; Prinsípiu</a></li>
-            <li><a class="dropdown-item" href="{% url 'core:about' %}#programa">Programa Prioridade</a></li>
-            <li><a class="dropdown-item" href="{% url 'core:about' %}#membru">Membru Rede &amp; Tau Matan</a></li>
-            <li><a class="dropdown-item" href="{% url 'core:about' %}#sekretariadu">Sekretariadu</a></li>
-          </ul>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link{% if url_name == 'partners' %} active{% endif %}" {% if url_name == 'partners' %}aria-current="page"{% endif %} href="{% url 'core:partners' %}">Parseiru &amp; Doadór</a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link{% if url_name == 'gallery' or url_name == 'album' %} active{% endif %}" {% if url_name == 'gallery' %}aria-current="page"{% endif %} href="{% url 'core:gallery' %}">Galeria</a>
-        </li>
-        <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle{% if url_name == 'news' or url_name == 'news_detail' or url_name == 'documents' %} active{% endif %}" href="{% url 'core:news' %}" role="button" data-bs-toggle="dropdown" aria-expanded="false">Informasaun</a>
-          <ul class="dropdown-menu rbr-dropdown">
-            <li><a class="dropdown-item" href="{% url 'core:news' %}">Notísia</a></li>
-            <li><a class="dropdown-item" href="{% url 'core:documents' %}">Dokumentus &amp; Publikasaun</a></li>
-          </ul>
-        </li>
-        <li class="nav-item ms-xl-3 mt-3 mt-xl-0">
-          <a class="btn rbr-btn-cta" href="{% url 'core:contact' %}" {% if url_name == 'contact' %}aria-current="page"{% endif %}>
-            <i class="bi bi-geo-alt" aria-hidden="true"></i> Kontaktu
-          </a>
-        </li>
-      </ul>
+    <div class="rbr-header__actions">
+      <div class="rbr-lang" role="group" aria-label="Lian / Language">
+        <button type="button" data-lang-btn="tet" aria-pressed="true" lang="tet">TET</button>
+        <button type="button" data-lang-btn="id" aria-pressed="false" lang="id">ID</button>
+        <button type="button" data-lang-btn="pt" aria-pressed="false" lang="pt">PT</button>
+        <button type="button" data-lang-btn="en" aria-pressed="false" lang="en">EN</button>
+      </div>
+      <button type="button" class="btn rbr-btn-accent d-none d-xl-inline-flex" data-bs-toggle="modal" data-bs-target="#rbrCaseModal">
+        <i class="bi bi-megaphone-fill" aria-hidden="true"></i> <span data-i18n="cta_case">Hato'o Kazu</span>
+      </button>
+      <button class="rbr-menu-btn d-xl-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#rbrMenu" aria-controls="rbrMenu" aria-label="Menu">
+        <i class="bi bi-list" aria-hidden="true"></i>
+      </button>
     </div>
   </div>
-</nav>
-{% endwith %}
+</header>
+
+{# ── Menu ponsel: Offcanvas (butaun boot, ≥48px) ───────────────────── #}
+<div class="offcanvas offcanvas-end rbr-offcanvas" tabindex="-1" id="rbrMenu" aria-labelledby="rbrMenuLabel">
+  <div class="offcanvas-header">
+    <p class="offcanvas-title rbr-offcanvas__title" id="rbrMenuLabel">
+      <img src="{% static 'img/logo-rbr-96.png' %}" alt="" width="36" height="36"> Rede ba Rai
+    </p>
+    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Taka"></button>
+  </div>
+  <div class="offcanvas-body">
+    <nav aria-label="Menu ponsel">
+      <ul class="rbr-offcanvas__nav">
+        <li><a href="{{ base }}#uma" data-close-menu><i class="bi bi-house-door" aria-hidden="true"></i><span data-i18n="nav_home">Uma Pájina</span></a></li>
+        <li><a href="{{ base }}#kona-ba-ami" data-close-menu><i class="bi bi-tree" aria-hidden="true"></i><span data-i18n="nav_about">Kona-ba Ami</span></a></li>
+        <li><a href="{{ base }}#programa" data-close-menu><i class="bi bi-diagram-3" aria-hidden="true"></i><span data-i18n="nav_programs">Programa</span></a></li>
+        <li><a href="{{ base }}#membru" data-close-menu><i class="bi bi-people" aria-hidden="true"></i><span data-i18n="nav_members">Membru</span></a></li>
+        <li><a href="{{ base }}#atividade" data-close-menu><i class="bi bi-camera" aria-hidden="true"></i><span data-i18n="nav_activities">Atividade</span></a></li>
+        <li><a href="{{ base }}#publikasaun" data-close-menu><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i><span data-i18n="nav_publications">Publikasaun</span></a></li>
+        <li><a href="{{ base }}#sekretariadu" data-close-menu><i class="bi bi-geo-alt" aria-hidden="true"></i><span data-i18n="nav_secretariat">Sekretariadu</span></a></li>
+        <li><a href="{% url 'core:news' %}"><i class="bi bi-newspaper" aria-hidden="true"></i><span data-i18n="nav_news">Notísia</span></a></li>
+        <li><a href="{% url 'core:partners' %}"><i class="bi bi-hand-thumbs-up" aria-hidden="true"></i><span data-i18n="nav_partners">Parseiru &amp; Doadór</span></a></li>
+      </ul>
+    </nav>
+    <button type="button" class="btn rbr-btn-accent w-100 mt-4" data-bs-toggle="modal" data-bs-target="#rbrCaseModal">
+      <i class="bi bi-megaphone-fill" aria-hidden="true"></i> <span data-i18n="cta_case">Hato'o Kazu</span>
+    </button>
+    <a class="btn rbr-btn-wa w-100 mt-2" href="https://wa.me/670{{ site.whatsapp_1 }}" target="_blank" rel="noopener">
+      <i class="bi bi-whatsapp" aria-hidden="true"></i> WhatsApp +670 {{ site.whatsapp_1 }}
+    </a>
+    {% if site.socials %}
+      <div class="rbr-offcanvas__social">
+        {% for label, icon, url in site.socials %}<a href="{{ url }}" target="_blank" rel="noopener" aria-label="{{ label }}"><i class="bi {{ icon }}" aria-hidden="true"></i></a>{% endfor %}
+      </div>
+    {% endif %}
+  </div>
+</div>

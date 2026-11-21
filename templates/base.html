@@ -1,44 +1,49 @@
 {% load static i18n %}<!doctype html>
 {% get_current_language as LANGUAGE_CODE %}
-<html lang="{{ LANGUAGE_CODE|default:'tet' }}">
+<html lang="tet" data-lang="tet" class="no-js">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% block title %}Rede ba Rai — Koligasaun ba direitu rai no hela fatin iha Timor-Leste{% endblock %}</title>
-  <meta name="description" content="{% block meta_description %}Rede ba Rai (RbR) mak koligasaun sosiedade sivíl ne'ebé harii iha 12 Marsu 2001 atu defende direitu povu Timor-Leste ba rai no hela fatin ne'ebé justu no sustentavel.{% endblock %}">
-  <meta name="keywords" content="Rede ba Rai, direitu ba rai, hela fatin, Timor-Leste, land rights, housing rights, sosiedade sivíl">
-  <meta name="theme-color" content="#2D5A27">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{% block title %}Rede ba Rai — Land Network Timor-Leste{% endblock %}</title>
+  <meta name="description" content="{% block meta_description %}Rede ba Rai (Land Network Timor-Leste): koligasaun sosiedade sivíl ne'ebé dezde 12 Marsu 2001 defende direitu povu Timor-Leste ba rai no hela fatin ne'ebé justu no sustentavel.{% endblock %}">
+  <meta name="theme-color" content="#1A4D2E">
   <link rel="canonical" href="https://redebarai.org{{ request.path }}">
 
-  {# Open Graph / sosiál média #}
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Rede ba Rai">
+  <meta property="og:site_name" content="Rede ba Rai — Land Network Timor-Leste">
   <meta property="og:title" content="{% block og_title %}Rede ba Rai — Rai mak moris{% endblock %}">
-  <meta property="og:description" content="Koligasaun sosiedade sivíl ba direitu rai no hela fatin iha Timor-Leste, dezde 12 Marsu 2001.">
+  <meta property="og:description" content="{% block og_description %}Koligasaun sosiedade sivíl ba direitu rai no hela fatin iha Timor-Leste, dezde 12 Marsu 2001.{% endblock %}">
   <meta property="og:url" content="https://redebarai.org{{ request.path }}">
-  <meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{% static 'img/logo-rbr-og.png' %}">
+  <meta property="og:image" content="{% block og_image %}{{ request.scheme }}://{{ request.get_host }}{% static 'img/logo-rbr-og.png' %}{% endblock %}">
   <meta property="og:locale" content="tet_TL">
-  <meta name="twitter:card" content="summary">
+  <meta name="twitter:card" content="summary_large_image">
 
   <link rel="icon" type="image/png" sizes="96x96" href="{% static 'img/logo-rbr-96.png' %}">
   <link rel="apple-touch-icon" href="{% static 'img/apple-touch-icon.png' %}">
 
-  {# Fonts: Fraunces (títulu) + Plus Jakarta Sans (testu). display=swap atu testu mosu lalais iha koneksaun neineik. #}
+  {# AOS fallback: se skript tarde (>2.5s) ka falla, elementu [data-aos] sempre mosu. #}
+  <script>
+    document.documentElement.classList.replace("no-js", "js");
+    setTimeout(function () { if (!window.AOS) document.documentElement.classList.add("aos-off"); }, 2500);
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,800&family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
 
-  {# Bootstrap 5.3.9 + Bootstrap Icons 1.13.2 (jsDelivr, ho SRI) #}
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet"
         integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css" rel="stylesheet"
         integrity="sha384-nWN3KqaaVcbEsCjLSV+2jMjh62Iny/+mN3srM8TZeM8N6aj7eDl5wwYggjAJ4/sJ" crossorigin="anonymous">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet"
+        integrity="sha384-/rJKQnzOkEo+daG0jMjU1IwwY9unxt1NBw3Ef2fmOJ3PW/TfAg2KXVoWwMZQZtw9" crossorigin="anonymous">
 
   <link href="{% static 'css/rbr-custom.css' %}" rel="stylesheet">
   {% block extra_head %}{% endblock %}
 </head>
-<body class="{% block body_class %}{% endblock %}">
-  <a class="visually-hidden-focusable rbr-skip" href="#konteudu">Ba konteúdu prinsipál</a>
+<body class="{% block body_class %}{% endblock %}" data-server-lang="{{ LANGUAGE_CODE }}">
+  <div class="rbr-progress" aria-hidden="true"><span></span></div>
+  <a class="visually-hidden-focusable rbr-skip" href="#konteudu" data-i18n="skip">Ba konteúdu prinsipál</a>
 
   {% include "partials/navbar.html" %}
 
@@ -59,10 +64,17 @@
   </main>
 
   {% include "partials/footer.html" %}
+  {% include "partials/bottom_bar.html" %}
+  {% include "partials/case_modal.html" %}
+  {% include "partials/lightbox.html" %}
+  <div class="rbr-toast" role="status" aria-live="polite" data-toast hidden></div>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"
           integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous" defer></script>
-  <script src="{% static 'js/rbr.js' %}" defer></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"
+          integrity="sha384-wziAfh6b/qT+3LrqebF9WeK4+J5sehS6FA10J1t3a866kJ/fvU5UwofWnQyzLtwu" crossorigin="anonymous" defer></script>
+  <script src="{% static 'js/rbr-app.js' %}" defer></script>
+  {% if open_case_modal %}<span hidden data-open-case-modal></span>{% endif %}
   {% block extra_js %}{% endblock %}
 </body>
 </html>

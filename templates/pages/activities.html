@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}Atividade & dokumentasaun kampu — Rede ba Rai{% endblock %}
+
+{% block page_header %}
+  {% include "partials/page_header.html" with title="Atividade & dokumentasaun kampu" intro="Kada atividade ho foto lima, fatin, organizasaun implementadór no rezultadu husi kampu." crumb="Atividade" %}
+{% endblock %}
+
+{% block content %}
+<section class="rbr-section pt-4">
+  <div class="container">
+    {% url 'core:activities' as base_url %}
+    {% include "partials/category_filter.html" %}
+    <div class="rbr-acts">
+      {% for activity in page_obj %}
+        {% include "partials/activity_card.html" with a=activity fallback=False %}
+      {% empty %}
+        {% for activity in fallback_activities %}
+          {% include "partials/activity_card.html" with a=activity fallback=True %}
+        {% empty %}
+          <p class="rbr-empty" data-i18n="act_empty">Seidauk iha atividade iha kategoria ne'e.</p>
+        {% endfor %}
+      {% endfor %}
+    </div>
+    {% include "partials/pagination.html" %}
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,10 @@
+{# Bar asaun ponsel (d-md-none): pintasan 4 ba jempol. #}
+{% url 'core:home' as home_url %}
+<nav class="rbr-bottombar d-md-none fixed-bottom" aria-label="Pintasan">
+  <a href="{{ home_url }}#uma" data-bb="uma"><i class="bi bi-house-door" aria-hidden="true"></i><span data-i18n="bb_home">Uma</span></a>
+  <a href="{{ home_url }}#atividade" data-bb="atividade"><i class="bi bi-camera" aria-hidden="true"></i><span data-i18n="bb_activities">Atividade</span></a>
+  <a href="{{ home_url }}#publikasaun" data-bb="publikasaun"><i class="bi bi-file-earmark-text" aria-hidden="true"></i><span data-i18n="bb_publications">Publikasaun</span></a>
+  <button type="button" class="rbr-bottombar__sos" data-bs-toggle="modal" data-bs-target="#rbrCaseModal">
+    <i class="bi bi-megaphone-fill" aria-hidden="true"></i><span data-i18n="cta_case">Hato'o Kazu</span>
+  </button>
+</nav>

@@ -43,6 +43,8 @@ PROGRAMS = [
         "short": "Akompañamentu kazu",
         "title": "Akompañamentu Kazu Rai no Hela Fatin",
         "coordinator": "Koordenadór Kazu",
+        "coordinator_name": "Domingos de Andrade",
+        "icon": "bi-house-exclamation",
         "summary": (
             "Akompaña komunidade ne'ebé hasoru despeju, disputa rai no "
             "projetu ne'ebé afeta sira-nia hela fatin — husi rejistu kazu, "
@@ -55,6 +57,8 @@ PROGRAMS = [
         "short": "Monitorizasaun lei",
         "title": "Monitorizasaun ba Lei no Polítika",
         "coordinator": "Koordenadór Legál",
+        "coordinator_name": "Julio da Silva",
+        "icon": "bi-bank",
         "summary": (
             "Analiza no monitoriza lei rai, polítika uma no orsamentu Estadu; "
             "prepara submisaun ba Parlamentu Nasionál no Governu atu lei sira "
@@ -67,6 +71,8 @@ PROGRAMS = [
         "short": "Edukasaun legál",
         "title": "Edukasaun Legál no Mobilizasaun Komunidade",
         "coordinator": "Koordenadór Nasionál RbR",
+        "coordinator_name": "Hortencio Pedro Vieira",
+        "icon": "bi-people",
         "summary": (
             "Halo edukasaun kona-ba direitu ba rai iha suku no aldeia, hametin "
             "grupu komunidade, no apoia feto atu hatene no defende sira-nia "
@@ -80,6 +86,7 @@ MEMBERSHIP = [
     {
         "title": "Membru Permanente",
         "icon": "bi-shield-check",
+        "key": "permanente",
         "text": (
             "Organizasaun sosiedade sivíl ne'ebé iha direitu tomak atu vota no "
             "foti desizaun iha Asembleia, no selu kuota tinan-tinan."
@@ -88,6 +95,7 @@ MEMBERSHIP = [
     {
         "title": "Membru Asosiadu",
         "icon": "bi-diagram-3",
+        "key": "asosiadu",
         "text": (
             "Parseiru, doadór no rede apoiu ne'ebé servisu hamutuk ho Rede ba "
             "Rai maibé la iha direitu vota."
@@ -96,6 +104,7 @@ MEMBERSHIP = [
     {
         "title": "Membru Individu",
         "icon": "bi-person-check",
+        "key": "individu",
         "text": (
             "Peritu no ativista independente ne'ebé la reprezenta organizasaun "
             "membru ida ona, atu la iha duplikasaun."
@@ -145,37 +154,101 @@ EXTERNAL_LINKS = [
     ("Fundasaun Haburas", "https://haburas.org/"),
 ]
 
+STATS = [
+    {"value": 24, "suffix": "", "label": "Organizasaun Membru", "key": "stat_members"},
+    {"value": 13, "suffix": "", "label": "Munisípiu", "key": "stat_munis"},
+    {"value": 180, "suffix": "+", "label": "Kazu Rai Dokumentadu", "key": "stat_cases"},
+    {"value": 2001, "suffix": "", "label": "Tinan Hari'i (12 Marsu 2001)", "key": "stat_year"},
+]
+
+# Lei Rai prinsipál ne'ebé Rede ba Rai monitoriza.
+LAND_LAW = {
+    "number": "Lei N.º 13/2017",
+    "date": "5 Juñu 2017",
+    "title_tet": "Rejime Espesiál ba Definisaun Titularidade Bein Imovel",
+    "title_pt": "Regime Especial para a Definição da Titularidade dos Bens Imóveis",
+    "url": "https://www.mj.gov.tl/jornal/public/docs/2017/traducao/TRADUSAUN_REJIME_ESPESIAL_BA_DEFINISAUN_TITULARIDADE_BEIN_IMOVEL_Lei_NO_13_2017_2.pdf",
+}
+
+
+def known_members():
+    """
+    Lista membru ne'ebé ita hatene husi ekipa servisu (fallback bainhira
+    seidauk iha Member iha admin). Fokus hetan husi ekipa programa.
+    Munisípiu seidauk hatene — kompleta iha admin.
+    """
+    alias = {"HAK": "Asosiasaun HAK", "Ass. HAK": "Asosiasaun HAK"}
+    focus = {}
+    for p in PROGRAMS:
+        for org in p["team"]:
+            focus.setdefault(alias.get(org, org), set()).add(p["id"])
+    return [
+        {"name": name, "focus": sorted(focus.get(name, [])), "kind": "permanente"}
+        for name in MEMBER_ORGS_KNOWN
+    ]
+
+
 # ---------------------------------------------------------------------------
-# Konteúdu ezemplu: mosu de'it bainhira admin seidauk aumenta dadus loos.
+# Konteúdu EZEMPLU: mosu de'it bainhira admin seidauk aumenta dadus loos.
 # Imajen sira iha static/img/placeholder-*.svg — troka ho foto atividade.
 # ---------------------------------------------------------------------------
 FALLBACK_SLIDES = [
+    {"image": "img/placeholder-1.svg", "caption": "Komunidade no rai — Vikeke"},
+    {"image": "img/placeholder-2.svg", "caption": "Edukasaun legál iha suku"},
+    {"image": "img/placeholder-3.svg", "caption": "Advokasia iha Parlamentu Nasionál"},
+]
+
+FALLBACK_ACTIVITIES = [
     {
-        "title": "Rai mak moris. Rai mak dignidade.",
-        "subtitle": "Dezde 2001, organizasaun sosiedade sivíl 24 hamutuk defende direitu povu ba rai no hela fatin.",
-        "image": "img/placeholder-1.svg",
-        "button_text": "Kona-ba Rede ba Rai",
-        "button_url": "/kona-ba-ami/",
+        "slug": "ezemplu-uma-quic",
+        "title": "Advokasia ho komunidade afetadu iha Suku Uma-Quic",
+        "date": "14/10/2026",
+        "municipality": "Vikeke",
+        "suku": "Suku Uma-Quic",
+        "category": "Advokasia",
+        "implementers": ["Ass. HAK", "KSI"],
+        "findings": (
+            "Família sira hato'o preokupasaun kona-ba rai agríkola ne'ebé afetadu husi projetu. "
+            "Ekipa rejista kazu no prepara karta ba instituisaun relevante."
+        ),
+        "photos": [
+            ("img/placeholder-1.svg", "Enkontru ho xefe suku no lia-na'in"),
+            ("img/placeholder-4.svg", "Komunidade hatudu rai to'os afetadu"),
+            ("img/placeholder-2.svg", "Rejistu kazu ho família sira"),
+            ("img/placeholder-5.svg", "Diskusaun grupu feto"),
+            ("img/placeholder-3.svg", "Prepara karta advokasia"),
+        ],
     },
     {
-        "title": "Hakat hamutuk ho komunidade iha munisípiu 13",
-        "subtitle": "Akompañamentu kazu, edukasaun legál no mobilizasaun komunidade husi suku to'o nasionál.",
-        "image": "img/placeholder-2.svg",
-        "button_text": "Haree galeria atividade",
-        "button_url": "/galeria/",
-    },
-    {
-        "title": "Lei no polítika rai ne'ebé proteje ema kiak",
-        "subtitle": "Submisaun ba Parlamentu Nasionál no monitorizasaun ba Orsamentu Jerál Estadu.",
-        "image": "img/placeholder-3.svg",
-        "button_text": "Lee dokumentus",
-        "button_url": "/dokumentus/",
+        "slug": "ezemplu-lissadila",
+        "title": "Konsultasaun públiku kona-ba Lei Rai iha Lissadila",
+        "date": "02/09/2026",
+        "municipality": "Likisá",
+        "suku": "Lissadila",
+        "category": "Konsultasaun Públiku",
+        "implementers": ["MDI", "Fundasaun Haburas"],
+        "findings": (
+            "Partisipante barak seidauk hatene prosesu rejistu rai tuir Lei N.º 13/2017. "
+            "Komunidade husu sesaun edukasaun legál tan."
+        ),
+        "photos": [
+            ("img/placeholder-6.svg", "Sesaun konsultasaun iha sentru komunidade"),
+            ("img/placeholder-2.svg", "Esplika prosesu rejistu rai"),
+            ("img/placeholder-7.svg", "Pergunta husi partisipante"),
+            ("img/placeholder-1.svg", "Mapa partisipativu"),
+            ("img/placeholder-8.svg", "Foto hamutuk ho komunidade"),
+        ],
     },
 ]
 
-FALLBACK_ALBUMS = [
-    {"title": "Edukasaun legál ho grupu feto", "category": "Edukasaun legál", "image": "img/placeholder-2.svg"},
-    {"title": "Vizita ba komunidade afetadu", "category": "Akompañamentu kazu", "image": "img/placeholder-4.svg"},
-    {"title": "Audiénsia ho Komisaun C", "category": "Advokasia & polítika", "image": "img/placeholder-3.svg"},
-    {"title": "Enkontru anuál membru rede", "category": "Enkontru rede", "image": "img/placeholder-1.svg"},
+FALLBACK_DOCUMENTS = [
+    {"title": "Submisaun ba Komisaun C Parlamentu Nasionál kona-ba OJE", "category": "submisaun",
+     "category_label": "Submisaun Komisaun C / OJE", "languages": ["TET"],
+     "summary": "Rekomendasaun Rede ba Rai atu orsamentu Estadu proteje komunidade afetadu husi despeju."},
+    {"title": "Relatóriu paralelu ba UN CEDAW: direitu feto ba rai", "category": "cedaw",
+     "category_label": "Relatóriu UN CEDAW", "languages": ["EN", "PT"],
+     "summary": "Situasaun feto-nia asesu ba rai no hela fatin iha Timor-Leste."},
+    {"title": "Info sheet peskiza: rejistu rai iha área rurál", "category": "peskiza",
+     "category_label": "Info Sheet Peskiza", "languages": ["TET", "EN"],
+     "summary": "Rezumu badak rezultadu peskiza ba komunidade no desizór polítika."},
 ]
