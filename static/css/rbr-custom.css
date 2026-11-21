@@ -384,21 +384,24 @@ a { text-underline-offset: .18em; }
   margin-inline: auto;
 }
 .rbr-symbol__stage .rbr-emblem { width: 100%; height: auto; }
-.rbr-emblem .em-fig,
-.rbr-emblem .em-tree,
-.rbr-emblem .em-ring { transition: opacity .35s ease, fill .35s ease; }
-
-[data-focus="tree"] .em-fig,
-[data-focus="tree"] .em-ring { opacity: .18; }
-[data-focus="feto"] .em-mane,
-[data-focus="feto"] .em-tree,
-[data-focus="feto"] .em-ring { opacity: .18; }
-[data-focus="feto"] .em-feto { fill: var(--rbr-earth); }
-[data-focus="mane"] .em-feto,
-[data-focus="mane"] .em-tree,
-[data-focus="mane"] .em-ring { opacity: .18; }
-[data-focus="ring"] .em-tree { opacity: .18; }
-[data-focus="ring"] .em-fig { fill: var(--rbr-ochre); }
+/* Logo ofisiál mak imajen raster: realsa parte ida liuhusi "spotlight" (mask).
+   tree = ai-to'os iha klaran; ring/feto/mane = ema 13 iha sírkulu. */
+.rbr-symbol__stage .rbr-emblem {
+  transition: -webkit-mask-size .4s ease, opacity .3s ease;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+[data-focus="tree"] .rbr-emblem {
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 30%, rgba(0, 0, 0, .15) 34%);
+  mask-image: radial-gradient(circle at 50% 50%, #000 30%, rgba(0, 0, 0, .15) 34%);
+}
+[data-focus="feto"] .rbr-emblem,
+[data-focus="mane"] .rbr-emblem,
+[data-focus="ring"] .rbr-emblem {
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, rgba(0, 0, 0, .15) 30%, #000 34%);
+  mask-image: radial-gradient(circle at 50% 50%, rgba(0, 0, 0, .15) 30%, #000 34%);
+}
+.rbr-symbol__stage { position: relative; }
 
 .rbr-symbol__controls {
   display: flex;
@@ -779,7 +782,7 @@ a { text-underline-offset: .18em; }
 .rbr-footer__brand img {
   background: var(--rbr-bg);
   border-radius: 50%;
-  padding: 3px;
+  padding: 4px;
 }
 .rbr-footer__about { margin: 1rem 0 1.25rem; max-width: 36ch; }
 .rbr-footer__slogans {
@@ -1320,7 +1323,7 @@ a { text-underline-offset: .18em; }
   .rbr-tais__track { animation: none; width: auto; }
   .rbr-tais__list { flex-wrap: wrap; justify-content: center; padding: 0 1rem; }
   .rbr-tais__list[aria-hidden="true"] { display: none; }
-  .rbr-emblem *, .rbr-tile img { transition: none !important; }
+  .rbr-emblem, .rbr-tile img { transition: none !important; }
   .rbr-slider .carousel-item { transition: none; }
 }
 

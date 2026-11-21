@@ -16,11 +16,12 @@
   <meta property="og:title" content="{% block og_title %}Rede ba Rai — Rai mak moris{% endblock %}">
   <meta property="og:description" content="Koligasaun sosiedade sivíl ba direitu rai no hela fatin iha Timor-Leste, dezde 12 Marsu 2001.">
   <meta property="og:url" content="https://redebarai.org{{ request.path }}">
-  <meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{% static 'img/logo-rbr.svg' %}">
+  <meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{% static 'img/logo-rbr-og.png' %}">
   <meta property="og:locale" content="tet_TL">
   <meta name="twitter:card" content="summary">
 
-  <link rel="icon" type="image/svg+xml" href="{% static 'img/logo-rbr.svg' %}">
+  <link rel="icon" type="image/png" sizes="96x96" href="{% static 'img/logo-rbr-96.png' %}">
+  <link rel="apple-touch-icon" href="{% static 'img/apple-touch-icon.png' %}">
 
   {# Fonts: Fraunces (títulu) + Plus Jakarta Sans (testu). display=swap atu testu mosu lalais iha koneksaun neineik. #}
   <link rel="preconnect" href="https://fonts.googleapis.com">

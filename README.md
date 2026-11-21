@@ -41,7 +41,7 @@ templates/
 static/
   css/rbr-custom.css    tema tomak (tokens iha :root)
   js/rbr.js             simbolu interativu, kontrolu slider, lightbox
-  img/logo-rbr.svg      logo (ida-ne'e interpretasaun — troka ho ofisiál)
+  img/logo-rbr*.png     logo ofisiál (512px, 96px, OG, apple-touch-icon)
   img/placeholder-*.svg imajen ezemplu ba slider/galeria bainhira seidauk iha foto
 locale/tet/             katálogu Tetum (mamuk) para Django rekoñese "tet"
 ```
@@ -53,7 +53,7 @@ locale/tet/             katálogu Tetum (mamuk) para Django rekoñese "tet"
 - **Galeria:** admin → *Álbun galeria* (foto kapa + foto barak iha laran).
 - **Parseiru & doadór:** admin → *Parseiru no doadór* (tipu: doadór / parseiru / rede, logo, website).
 
-- **Logo ofisiál:** troka `static/img/logo-rbr.svg` (no `templates/partials/emblem.html` se hakarak simbolu interativu tuir desenhu ofisiál). Rai ho naran hanesan ka atualiza `{% static %}` iha navbar/footer/base.
+- **Logo:** logo ofisiál iha `static/img/logo-rbr.png` (no versaun 96px/OG/ícone).
 - **Tradusaun PT / ID / EN:** butaun lian funsiona ona (cookie `django_language`). Atu konteúdu muda, falun testu ho `{% translate %}` no halo `makemessages` / `compilemessages`.
 - **Email formuláriu kontaktu:** define `RBR_CONTACT_EMAIL` no `DJANGO_EMAIL_BACKEND` (SMTP) iha produsaun.
 
