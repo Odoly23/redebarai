@@ -1,0 +1,59 @@
+{% load static %}
+{% url 'core:home' as home_url %}
+<footer class="rbr-footer">
+  <div class="rbr-footer__border" aria-hidden="true"></div>
+  <div class="container">
+    <div class="row g-4 g-lg-5">
+      <div class="col-lg-4">
+        <a class="rbr-footer__brand" href="{{ home_url }}">
+          <img src="{% static 'img/logo-rbr.svg' %}" alt="" width="56" height="56">
+          <span>Rede ba Rai</span>
+        </a>
+        <p class="rbr-footer__about">
+          Koligasaun sosiedade sivíl ba direitu rai no hela fatin iha Timor-Leste. Hari'i iha {{ rbr.founded }}.
+        </p>
+        <ul class="rbr-footer__slogans">
+          {% for s in rbr.slogans %}<li>{{ s }}</li>{% endfor %}
+        </ul>
+      </div>
+
+      <div class="col-6 col-lg-2 offset-lg-1">
+        <h2 class="rbr-footer__h">Rede</h2>
+        <ul class="rbr-footer__links">
+          <li><a href="{{ home_url }}#simbolu">Istória &amp; simbolu</a></li>
+          <li><a href="{{ home_url }}#vizaun-misaun">Vizaun &amp; misaun</a></li>
+          <li><a href="{{ home_url }}#programa">Programa</a></li>
+          <li><a href="{{ home_url }}#membru">Membru</a></li>
+          <li><a href="{{ home_url }}#dokumentus">Dokumentus</a></li>
+          <li><a href="{{ home_url }}#notisia">Notísia</a></li>
+        </ul>
+      </div>
+
+      <div class="col-6 col-lg-2">
+        <h2 class="rbr-footer__h">Instituisaun</h2>
+        <ul class="rbr-footer__links">
+          {% for label, url in rbr.external_links %}
+            <li><a href="{{ url }}" target="_blank" rel="noopener">{{ label }} <i class="bi bi-box-arrow-up-right small" aria-hidden="true"></i></a></li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      <div class="col-lg-3">
+        <h2 class="rbr-footer__h">Sekretariadu</h2>
+        <address class="rbr-footer__contact">
+          Timor-Leste<br>
+          <a href="tel:+670{{ rbr.contact_phone }}">+670 {{ rbr.contact_phone }}</a><br>
+          <a href="mailto:{{ rbr.contact_email }}">{{ rbr.contact_email }}</a>
+        </address>
+        <button type="button" class="btn rbr-btn-cta rbr-btn-cta--light mt-2" data-bs-toggle="modal" data-bs-target="#rbrCaseModal">
+          Hato'o kazu
+        </button>
+      </div>
+    </div>
+
+    <div class="rbr-footer__bottom">
+      <p class="mb-0">© {% now "Y" %} Rede ba Rai. Konteúdu bele fahe ho referénsia ba fonte.</p>
+      <a href="#konteudu" class="rbr-footer__top">Fila ba leten <i class="bi bi-arrow-up" aria-hidden="true"></i></a>
+    </div>
+  </div>
+</footer>

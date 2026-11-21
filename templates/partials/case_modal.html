@@ -1,0 +1,55 @@
+{# Modal: komunidade hato'o kazu rai / hela fatin. Form ne'e funsiona mós sein JS (POST normal). #}
+<div class="modal fade rbr-modal" id="rbrCaseModal" tabindex="-1" aria-labelledby="rbrCaseModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-scrollable modal-fullscreen-sm-down">
+    <form class="modal-content" method="post" action="{% url 'core:case_report' %}" novalidate>
+      {% csrf_token %}
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title" id="rbrCaseModalLabel">Hato'o kazu rai ka hela fatin</h2>
+          <p class="mb-0 small text-body-secondary">Ekipa Kazu sei lee no telefone fila fali ita. Informasaun ne'e la publika.</p>
+        </div>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Taka"></button>
+      </div>
+
+      <div class="modal-body">
+        {% if case_form.non_field_errors %}
+          <div class="alert alert-danger">{{ case_form.non_field_errors }}</div>
+        {% endif %}
+
+        <div class="row g-3">
+          {% for field in case_form %}
+            {% if field.name == "consent" %}
+              <div class="col-12">
+                <div class="form-check">
+                  {{ field }}
+                  <label class="form-check-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+                  {% for e in field.errors %}<div class="invalid-feedback d-block">{{ e }}</div>{% endfor %}
+                </div>
+              </div>
+            {% else %}
+              <div class="{% if field.name == 'description' %}col-12{% else %}col-md-6{% endif %}">
+                <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+                {% for e in field.errors %}<div class="invalid-feedback d-block">{{ e }}</div>{% endfor %}
+              </div>
+            {% endif %}
+          {% endfor %}
+        </div>
+
+        <aside class="rbr-modal__direct mt-4">
+          <p class="mb-1 fw-semibold">Prefere ko'alia diretamente?</p>
+          <p class="mb-0">
+            Telefone Koordenadór Kazu:
+            <a href="tel:+670{{ rbr.case_phone }}">+670 {{ rbr.case_phone }}</a>
+            ka haruka email ba <a href="mailto:{{ rbr.case_email }}">{{ rbr.case_email }}</a>.
+          </p>
+        </aside>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn rbr-btn-ghost" data-bs-dismiss="modal">Kansela</button>
+        <button type="submit" class="btn rbr-btn-cta"><i class="bi bi-send" aria-hidden="true"></i> Haruka kazu</button>
+      </div>
+    </form>
+  </div>
+</div>

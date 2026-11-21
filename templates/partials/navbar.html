@@ -1,0 +1,79 @@
+{% load static i18n %}
+{% get_current_language as LANGUAGE_CODE %}
+{% url 'core:home' as home_url %}
+
+{# ── Top bar: data harii, kontaktu no lian ─────────────────────────── #}
+<div class="rbr-topbar">
+  <div class="container d-flex flex-wrap align-items-center justify-content-between gap-2">
+    <p class="rbr-topbar__since mb-0">
+      Hari'i dezde {{ rbr.founded }} • Membru {{ rbr.member_orgs }} Organizasaun
+    </p>
+    <div class="d-flex align-items-center gap-3">
+      <a class="rbr-topbar__link d-none d-md-inline" href="tel:+670{{ rbr.contact_phone }}">
+        <i class="bi bi-telephone" aria-hidden="true"></i> +670 {{ rbr.contact_phone }}
+      </a>
+      <a class="rbr-topbar__link d-none d-lg-inline" href="mailto:{{ rbr.contact_email }}">
+        <i class="bi bi-envelope" aria-hidden="true"></i> {{ rbr.contact_email }}
+      </a>
+
+      <form action="{% url 'set_language' %}" method="post" class="rbr-lang" aria-label="Hili lian">
+        {% csrf_token %}
+        <input name="next" type="hidden" value="{{ request.get_full_path }}">
+        {% get_available_languages as LANGUAGES %}
+        {% for code, name in LANGUAGES %}
+          <button type="submit" name="language" value="{{ code }}"
+                  class="rbr-lang__btn{% if code == LANGUAGE_CODE %} is-active{% endif %}"
+                  {% if code == LANGUAGE_CODE %}aria-current="true"{% endif %}
+                  lang="{{ code }}" title="{{ name }}">
+            <span class="d-none d-sm-inline">{{ name }}</span>
+            <span class="d-sm-none">{{ code|upper }}</span>
+          </button>
+        {% endfor %}
+      </form>
+    </div>
+  </div>
+</div>
+
+{# ── Navbar prinsipál (sticky) ──────────────────────────────────────── #}
+<nav class="navbar navbar-expand-xl rbr-navbar sticky-top" aria-label="Navegasaun prinsipál">
+  <div class="container">
+    <a class="navbar-brand rbr-brand" href="{{ home_url }}">
+      <img src="{% static 'img/logo-rbr.svg' %}" alt="" width="44" height="44">
+      <span class="rbr-brand__text">
+        <span class="rbr-brand__name">Rede ba Rai</span>
+        <span class="rbr-brand__tag">Rai no hela fatin ba ema hotu</span>
+      </span>
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#rbrNav"
+            aria-controls="rbrNav" aria-expanded="false" aria-label="Loke menu">
+      <i class="bi bi-list" aria-hidden="true"></i>
+    </button>
+
+    <div class="collapse navbar-collapse" id="rbrNav">
+      <ul class="navbar-nav ms-auto align-items-xl-center">
+        <li class="nav-item">
+          <a class="nav-link{% if request.path == home_url %} active{% endif %}" {% if request.path == home_url %}aria-current="page"{% endif %} href="{{ home_url }}">Uma Pájina</a>
+        </li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Kona-ba Ami</a>
+          <ul class="dropdown-menu rbr-dropdown">
+            <li><a class="dropdown-item" href="{{ home_url }}#simbolu">Istória &amp; Simbolu</a></li>
+            <li><a class="dropdown-item" href="{{ home_url }}#vizaun-misaun">Vizaun &amp; Misaun</a></li>
+            <li><a class="dropdown-item" href="{{ home_url }}#valor">Valor &amp; Prinsípiu</a></li>
+            <li><a class="dropdown-item" href="{{ home_url }}#membru">Membru Rede</a></li>
+          </ul>
+        </li>
+        <li class="nav-item"><a class="nav-link" href="{{ home_url }}#programa">Programa Prioridade</a></li>
+        <li class="nav-item"><a class="nav-link" href="{{ home_url }}#dokumentus">Dokumentus &amp; Publikasaun</a></li>
+        <li class="nav-item"><a class="nav-link" href="{{ home_url }}#notisia">Notísia</a></li>
+        <li class="nav-item"><a class="nav-link" href="{{ home_url }}#sekretariadu">Sekretariadu</a></li>
+        <li class="nav-item ms-xl-3 mt-3 mt-xl-0">
+          <button type="button" class="btn rbr-btn-cta" data-bs-toggle="modal" data-bs-target="#rbrCaseModal">
+            <i class="bi bi-megaphone" aria-hidden="true"></i> Hato'o Kazu / Kontaktu
+          </button>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
