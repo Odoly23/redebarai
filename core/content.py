@@ -144,3 +144,38 @@ EXTERNAL_LINKS = [
     ("Jornal da República", "https://www.jornal.gov.tl/"),
     ("Fundasaun Haburas", "https://haburas.org/"),
 ]
+
+# ---------------------------------------------------------------------------
+# Konteúdu ezemplu: mosu de'it bainhira admin seidauk aumenta dadus loos.
+# Imajen sira iha static/img/placeholder-*.svg — troka ho foto atividade.
+# ---------------------------------------------------------------------------
+FALLBACK_SLIDES = [
+    {
+        "title": "Rai mak moris. Rai mak dignidade.",
+        "subtitle": "Dezde 2001, organizasaun sosiedade sivíl 24 hamutuk defende direitu povu ba rai no hela fatin.",
+        "image": "img/placeholder-1.svg",
+        "button_text": "Kona-ba Rede ba Rai",
+        "button_url": "/kona-ba-ami/",
+    },
+    {
+        "title": "Hakat hamutuk ho komunidade iha munisípiu 13",
+        "subtitle": "Akompañamentu kazu, edukasaun legál no mobilizasaun komunidade husi suku to'o nasionál.",
+        "image": "img/placeholder-2.svg",
+        "button_text": "Haree galeria atividade",
+        "button_url": "/galeria/",
+    },
+    {
+        "title": "Lei no polítika rai ne'ebé proteje ema kiak",
+        "subtitle": "Submisaun ba Parlamentu Nasionál no monitorizasaun ba Orsamentu Jerál Estadu.",
+        "image": "img/placeholder-3.svg",
+        "button_text": "Lee dokumentus",
+        "button_url": "/dokumentus/",
+    },
+]
+
+FALLBACK_ALBUMS = [
+    {"title": "Edukasaun legál ho grupu feto", "category": "Edukasaun legál", "image": "img/placeholder-2.svg"},
+    {"title": "Vizita ba komunidade afetadu", "category": "Akompañamentu kazu", "image": "img/placeholder-4.svg"},
+    {"title": "Audiénsia ho Komisaun C", "category": "Advokasia & polítika", "image": "img/placeholder-3.svg"},
+    {"title": "Enkontru anuál membru rede", "category": "Enkontru rede", "image": "img/placeholder-1.svg"},
+]

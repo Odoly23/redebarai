@@ -1,0 +1,4 @@
+{# Logo parseiru ida. Presiza `p` (Partner). #}
+{% if p.website %}<a href="{{ p.website }}" target="_blank" rel="noopener" class="rbr-logos__link">{% else %}<span class="rbr-logos__link">{% endif %}
+  {% if p.logo %}<img src="{{ p.logo.url }}" alt="{{ p.name }}" loading="lazy">{% else %}<span class="rbr-logos__name">{{ p.name }}</span>{% endif %}
+{% if p.website %}</a>{% else %}</span>{% endif %}

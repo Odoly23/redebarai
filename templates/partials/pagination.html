@@ -1,0 +1,11 @@
+{% if page_obj.has_other_pages %}
+<nav aria-label="Pájina sira" class="mt-5">
+  <ul class="pagination rbr-pagination">
+    {% if page_obj.has_previous %}<li class="page-item"><a class="page-link" href="?{% if current %}kategoria={{ current }}&amp;{% endif %}pajina={{ page_obj.previous_page_number }}">Molok</a></li>{% endif %}
+    {% for n in page_obj.paginator.page_range %}
+      <li class="page-item{% if n == page_obj.number %} active{% endif %}"><a class="page-link" href="?{% if current %}kategoria={{ current }}&amp;{% endif %}pajina={{ n }}" {% if n == page_obj.number %}aria-current="page"{% endif %}>{{ n }}</a></li>
+    {% endfor %}
+    {% if page_obj.has_next %}<li class="page-item"><a class="page-link" href="?{% if current %}kategoria={{ current }}&amp;{% endif %}pajina={{ page_obj.next_page_number }}">Tuir mai</a></li>{% endif %}
+  </ul>
+</nav>
+{% endif %}

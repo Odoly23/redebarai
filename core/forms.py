@@ -1,45 +1,38 @@
 from django import forms
 
-from . import content
-from .models import CaseReport
+from .models import ContactMessage
 
 
-class CaseReportForm(forms.ModelForm):
-    municipality = forms.ChoiceField(
-        label="Munisípiu",
-        choices=[("", "Hili munisípiu")] + [(m, m) for m in content.MUNICIPALITIES + ["Ataúru"]],
-    )
-    consent = forms.BooleanField(
-        label="Ha'u konkorda Ekipa Kazu Rede ba Rai kontaktu ha'u kona-ba kazu ne'e.",
-        required=True,
-    )
+class ContactForm(forms.ModelForm):
+    """Formuláriu kontaktu jerál ba sekretariadu."""
+
+    website = forms.CharField(required=False, widget=forms.HiddenInput)  # honeypot anti-spam
 
     class Meta:
-        model = CaseReport
-        fields = ["name", "phone", "municipality", "case_type", "description"]
+        model = ContactMessage
+        fields = ["name", "contact", "organization", "subject", "message"]
         labels = {
-            "name": "Ita-nia naran (bele la hakerek)",
-            "phone": "Númeru telefone",
-            "case_type": "Kazu saida",
-            "description": "Konta badak kona-ba kazu",
+            "name": "Ita-nia naran",
+            "contact": "Email ka númeru telefone",
+            "organization": "Organizasaun (se iha)",
+            "subject": "Asuntu",
+            "message": "Mensajen",
         }
         widgets = {
-            "phone": forms.TextInput(attrs={"inputmode": "tel", "autocomplete": "tel", "placeholder": "77xx xxxx"}),
             "name": forms.TextInput(attrs={"autocomplete": "name"}),
-            "description": forms.Textarea(attrs={
-                "rows": 4,
-                "placeholder": "Fatin ne'ebé (suku, aldeia), família hira afetadu, no buat saida mak akontese.",
-            }),
+            "message": forms.Textarea(attrs={"rows": 5}),
         }
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        self.fields["case_type"].choices = [("", "Hili tipu kazu")] + list(CaseReport.CaseType.choices)
         for name, field in self.fields.items():
-            css = "form-check-input" if name == "consent" else (
-                "form-select" if isinstance(field.widget, forms.Select) else "form-control"
-            )
-            field.widget.attrs["class"] = css
+            if name != "website":
+                field.widget.attrs["class"] = "form-control"
+
+    def clean_website(self):
+        if self.cleaned_data.get("website"):
+            raise forms.ValidationError("Spam.")
+        return ""
 
     def full_clean(self):
         super().full_clean()

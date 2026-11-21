@@ -1,0 +1,10 @@
+<article class="rbr-newsrow">
+  {% if post.image %}<img src="{{ post.image.url }}" alt="" class="rbr-newsrow__img" loading="lazy" width="320" height="200">{% endif %}
+  <div>
+    <p class="rbr-news__meta">
+      <time datetime="{{ post.published_on|date:'Y-m-d' }}">{{ post.published_on|date:"d/m/Y" }}</time>{% if post.municipality %}, {{ post.municipality }}{% endif %}
+    </p>
+    <h4 class="rbr-news__title"><a href="{{ post.get_absolute_url }}">{{ post.title }}</a></h4>
+    <p class="rbr-newsrow__excerpt">{{ post.excerpt }}</p>
+  </div>
+</article>

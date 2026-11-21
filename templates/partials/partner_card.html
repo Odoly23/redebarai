@@ -1,0 +1,12 @@
+{# Kartaun parseiru/doadór. Presiza `p`. #}
+<article class="rbr-partner">
+  {% if p.logo %}
+    <img src="{{ p.logo.url }}" alt="" class="rbr-partner__logo" loading="lazy">
+  {% else %}
+    <span class="rbr-partner__mark" aria-hidden="true">{{ p.name|slice:":1" }}</span>
+  {% endif %}
+  <h3 class="rbr-partner__name">{{ p.name }}</h3>
+  <p class="rbr-partner__kind">{{ p.get_kind_display }}{% if p.since_year %}, dezde {{ p.since_year }}{% endif %}</p>
+  {% if p.description %}<p class="rbr-partner__desc">{{ p.description }}</p>{% endif %}
+  {% if p.website %}<a class="rbr-partner__link" href="{{ p.website }}" target="_blank" rel="noopener">Vizita website <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i><span class="visually-hidden"> {{ p.name }}</span></a>{% endif %}
+</article>

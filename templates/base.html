@@ -7,7 +7,7 @@
   <title>{% block title %}Rede ba Rai — Koligasaun ba direitu rai no hela fatin iha Timor-Leste{% endblock %}</title>
   <meta name="description" content="{% block meta_description %}Rede ba Rai (RbR) mak koligasaun sosiedade sivíl ne'ebé harii iha 12 Marsu 2001 atu defende direitu povu Timor-Leste ba rai no hela fatin ne'ebé justu no sustentavel.{% endblock %}">
   <meta name="keywords" content="Rede ba Rai, direitu ba rai, hela fatin, Timor-Leste, land rights, housing rights, sosiedade sivíl">
-  <meta name="theme-color" content="#8B3A2B">
+  <meta name="theme-color" content="#2D5A27">
   <link rel="canonical" href="https://redebarai.org{{ request.path }}">
 
   {# Open Graph / sosiál média #}
@@ -53,16 +53,15 @@
   {% endif %}
 
   <main id="konteudu">
+    {% block page_header %}{% endblock %}
     {% block content %}{% endblock %}
   </main>
 
   {% include "partials/footer.html" %}
-  {% include "partials/case_modal.html" %}
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"
           integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous" defer></script>
   <script src="{% static 'js/rbr.js' %}" defer></script>
-  {% if open_case_modal %}<span hidden data-open-case-modal></span>{% endif %}
   {% block extra_js %}{% endblock %}
 </body>
 </html>

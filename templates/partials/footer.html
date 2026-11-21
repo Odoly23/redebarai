@@ -1,11 +1,10 @@
 {% load static %}
-{% url 'core:home' as home_url %}
 <footer class="rbr-footer">
   <div class="rbr-footer__border" aria-hidden="true"></div>
   <div class="container">
     <div class="row g-4 g-lg-5">
       <div class="col-lg-4">
-        <a class="rbr-footer__brand" href="{{ home_url }}">
+        <a class="rbr-footer__brand" href="{% url 'core:home' %}">
           <img src="{% static 'img/logo-rbr.svg' %}" alt="" width="56" height="56">
           <span>Rede ba Rai</span>
         </a>
@@ -18,14 +17,14 @@
       </div>
 
       <div class="col-6 col-lg-2 offset-lg-1">
-        <h2 class="rbr-footer__h">Rede</h2>
+        <h2 class="rbr-footer__h">Rede ba Rai</h2>
         <ul class="rbr-footer__links">
-          <li><a href="{{ home_url }}#simbolu">Istória &amp; simbolu</a></li>
-          <li><a href="{{ home_url }}#vizaun-misaun">Vizaun &amp; misaun</a></li>
-          <li><a href="{{ home_url }}#programa">Programa</a></li>
-          <li><a href="{{ home_url }}#membru">Membru</a></li>
-          <li><a href="{{ home_url }}#dokumentus">Dokumentus</a></li>
-          <li><a href="{{ home_url }}#notisia">Notísia</a></li>
+          <li><a href="{% url 'core:about' %}">Kona-ba ami</a></li>
+          <li><a href="{% url 'core:about' %}#vizaun-misaun">Vizaun &amp; misaun</a></li>
+          <li><a href="{% url 'core:partners' %}">Parseiru &amp; doadór</a></li>
+          <li><a href="{% url 'core:gallery' %}">Galeria</a></li>
+          <li><a href="{% url 'core:news' %}">Notísia</a></li>
+          <li><a href="{% url 'core:documents' %}">Dokumentus</a></li>
         </ul>
       </div>
 
@@ -41,13 +40,14 @@
       <div class="col-lg-3">
         <h2 class="rbr-footer__h">Sekretariadu</h2>
         <address class="rbr-footer__contact">
-          Timor-Leste<br>
-          <a href="tel:+670{{ rbr.contact_phone }}">+670 {{ rbr.contact_phone }}</a><br>
-          <a href="mailto:{{ rbr.contact_email }}">{{ rbr.contact_email }}</a>
+          {{ site.address|linebreaksbr }}<br>
+          <a href="tel:+670{{ site.phone }}">+670 {{ site.phone }}</a><br>
+          <a href="mailto:{{ site.email }}">{{ site.email }}</a>
         </address>
-        <button type="button" class="btn rbr-btn-cta rbr-btn-cta--light mt-2" data-bs-toggle="modal" data-bs-target="#rbrCaseModal">
-          Hato'o kazu
-        </button>
+        <a class="btn rbr-btn-cta rbr-btn-cta--light mt-2" href="{% url 'core:contact' %}">Haree mapa no kontaktu</a>
+        {% if site.facebook_url %}
+          <a class="rbr-footer__social" href="{{ site.facebook_url }}" target="_blank" rel="noopener" aria-label="Facebook Rede ba Rai"><i class="bi bi-facebook" aria-hidden="true"></i></a>
+        {% endif %}
       </div>
     </div>
 

@@ -1,0 +1,7 @@
+{# Filtru kategoria (link, funsiona sein JS). Presiza categories, current, base_url. #}
+<nav class="rbr-filter" aria-label="Filtra tuir kategoria">
+  <a class="rbr-chip{% if not current %} is-active{% endif %}" href="{{ base_url }}" {% if not current %}aria-current="page"{% endif %}>Hotu</a>
+  {% for value, label in categories %}
+    <a class="rbr-chip{% if current == value %} is-active{% endif %}" href="{{ base_url }}?kategoria={{ value }}" {% if current == value %}aria-current="page"{% endif %}>{{ label }}</a>
+  {% endfor %}
+</nav>

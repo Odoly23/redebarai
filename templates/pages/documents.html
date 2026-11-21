@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block title %}Dokumentus no publikasaun — Rede ba Rai{% endblock %}
+
+{% block page_header %}
+  {% include "partials/page_header.html" with title="Dokumentus no publikasaun" intro="Submisaun ba Parlamentu Nasionál, relatóriu peskiza no dokumentu advokasia kazu." crumb="Dokumentus" %}
+{% endblock %}
+
+{% block content %}
+<section class="rbr-section pt-4">
+  <div class="container">
+    {% url 'core:documents' as base_url %}
+    {% include "partials/category_filter.html" %}
+
+    <ul class="rbr-docs">
+      {% for doc in page_obj %}
+        <li class="rbr-doc">
+          <span class="badge rbr-badge rbr-badge--{{ doc.category }}">{{ doc.get_category_display }}</span>
+          <div class="rbr-doc__body">
+            <h2 class="rbr-doc__title">{% if doc.url %}<a href="{{ doc.url }}">{{ doc.title }}</a>{% else %}{{ doc.title }}{% endif %}</h2>
+            {% if doc.summary %}<p>{{ doc.summary|truncatewords:40 }}</p>{% endif %}
+          </div>
+          <span class="rbr-doc__meta"><time datetime="{{ doc.published_on|date:'Y-m-d' }}">{{ doc.published_on|date:"d/m/Y" }}</time>, {{ doc.language }}</span>
+          {% if doc.url %}<a class="rbr-doc__dl" href="{{ doc.url }}" aria-label="Download {{ doc.title }}"><i class="bi bi-download" aria-hidden="true"></i></a>{% endif %}
+        </li>
+      {% empty %}
+        <li class="rbr-empty py-4">Seidauk iha dokumentu{% if current %} iha kategoria ne'e{% endif %}. Administradór bele aumenta liuhusi admin → <em>Dokumentus</em>.</li>
+      {% endfor %}
+    </ul>
+
+    {% include "partials/pagination.html" %}
+  </div>
+</section>
+{% endblock %}

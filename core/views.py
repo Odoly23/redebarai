@@ -1,58 +1,125 @@
 from django.conf import settings
 from django.contrib import messages
 from django.core.mail import send_mail
-from django.shortcuts import redirect, render
+from django.core.paginator import Paginator
+from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
-from django.views.decorators.http import require_POST
 
 from . import content
-from .forms import CaseReportForm
-from .models import Document, NewsPost
+from .forms import ContactForm
+from .models import Document, GalleryAlbum, HeroSlide, NewsPost, Partner
 
 
-def _home_context():
-    return {
-        "slogans": content.SLOGANS,
-        "values": content.VALUES,
+def home(request):
+    return render(request, "home.html", {
+        "slides": HeroSlide.objects.filter(is_active=True),
+        "fallback_slides": content.FALLBACK_SLIDES,
         "programs": content.PROGRAMS,
+        "albums": GalleryAlbum.objects.filter(is_published=True)[:4],
+        "fallback_albums": content.FALLBACK_ALBUMS,
+        "news_list": NewsPost.objects.filter(is_published=True)[:3],
+        "documents": Document.objects.filter(is_published=True)[:4],
+        "partners": Partner.objects.filter(is_active=True),
+        "member_orgs_known": content.MEMBER_ORGS_KNOWN,
+    })
+
+
+def about(request):
+    return render(request, "pages/about.html", {
+        "values": content.VALUES,
         "membership": content.MEMBERSHIP,
         "tau_matan_duties": content.TAU_MATAN_DUTIES,
         "secretariat": content.SECRETARIAT,
         "member_orgs_known": content.MEMBER_ORGS_KNOWN,
         "municipalities": content.MUNICIPALITIES,
-        "document_categories": Document.Category.choices,
-        "documents": Document.objects.filter(is_published=True)[:6],
-        "news_list": NewsPost.objects.filter(is_published=True)[:3],
-    }
+        "programs": content.PROGRAMS,
+    })
 
 
-def home(request):
-    return render(request, "home.html", _home_context())
+def partners(request):
+    qs = Partner.objects.filter(is_active=True)
+    return render(request, "pages/partners.html", {
+        "donors": qs.filter(kind=Partner.Kind.DOADOR),
+        "partner_orgs": qs.filter(kind=Partner.Kind.PARSEIRU),
+        "networks": qs.filter(kind=Partner.Kind.REDE),
+        "member_orgs_known": content.MEMBER_ORGS_KNOWN,
+    })
 
 
-@require_POST
-def case_report(request):
-    """Simu kazu husi modal 'Hato'o Kazu'. Funsiona mós sein JavaScript."""
-    form = CaseReportForm(request.POST)
-    if form.is_valid():
-        report = form.save()
-        send_mail(
-            subject=f"[Rede ba Rai] Kazu foun: {report}",
-            message=(
-                f"Naran: {report.name or '-'}\nTelefone: {report.phone}\n"
-                f"Munisípiu: {report.municipality}\nTipu: {report.get_case_type_display()}\n\n"
-                f"{report.description}"
-            ),
-            from_email=settings.DEFAULT_FROM_EMAIL,
-            recipient_list=[settings.RBR_CASE_EMAIL],
-            fail_silently=True,
-        )
-        messages.success(
-            request,
-            "Ami simu ona ita-nia kazu. Ekipa Kazu sei telefone ita iha loron servisu tolu nia laran.",
-        )
-        return redirect(reverse("core:home") + "#sekretariadu")
+def _category_filter(request, qs, choices):
+    current = request.GET.get("kategoria", "")
+    if current in dict(choices):
+        qs = qs.filter(category=current)
+    else:
+        current = ""
+    return qs, current
 
-    messages.error(request, "Kazu seidauk haruka. Favór hadi'a kampu ne'ebé marka ho mean.")
-    context = {**_home_context(), "case_form": form, "open_case_modal": True}
-    return render(request, "home.html", context, status=400)
+
+def gallery(request):
+    qs, current = _category_filter(
+        request, GalleryAlbum.objects.filter(is_published=True), GalleryAlbum.Category.choices
+    )
+    page = Paginator(qs, 12).get_page(request.GET.get("pajina"))
+    return render(request, "pages/gallery.html", {
+        "page_obj": page,
+        "categories": GalleryAlbum.Category.choices,
+        "current": current,
+        "fallback_albums": content.FALLBACK_ALBUMS if not GalleryAlbum.objects.exists() else [],
+    })
+
+
+def album(request, slug):
+    album = get_object_or_404(GalleryAlbum, slug=slug, is_published=True)
+    return render(request, "pages/album.html", {
+        "album": album,
+        "photos": album.photos.all(),
+        "related": GalleryAlbum.objects.filter(is_published=True).exclude(pk=album.pk)[:3],
+    })
+
+
+def documents(request):
+    qs, current = _category_filter(
+        request, Document.objects.filter(is_published=True), Document.Category.choices
+    )
+    page = Paginator(qs, 15).get_page(request.GET.get("pajina"))
+    return render(request, "pages/documents.html", {
+        "page_obj": page,
+        "categories": Document.Category.choices,
+        "current": current,
+    })
+
+
+def news_list(request):
+    page = Paginator(NewsPost.objects.filter(is_published=True), 9).get_page(request.GET.get("pajina"))
+    return render(request, "pages/news_list.html", {"page_obj": page})
+
+
+def news_detail(request, slug):
+    post = get_object_or_404(NewsPost, slug=slug, is_published=True)
+    return render(request, "pages/news_detail.html", {
+        "post": post,
+        "more": NewsPost.objects.filter(is_published=True).exclude(pk=post.pk)[:3],
+    })
+
+
+def contact(request):
+    if request.method == "POST":
+        form = ContactForm(request.POST)
+        if form.is_valid():
+            msg = form.save()
+            send_mail(
+                subject=f"[Website RbR] {msg.subject}",
+                message=f"{msg.name} ({msg.contact}) {msg.organization}\n\n{msg.message}",
+                from_email=settings.DEFAULT_FROM_EMAIL,
+                recipient_list=[settings.RBR_CONTACT_EMAIL],
+                fail_silently=True,
+            )
+            messages.success(request, "Obrigadu! Sekretariadu simu ona ita-nia mensajen no sei responde lalais.")
+            return redirect(reverse("core:contact") + "#formulariu")
+        status = 400
+    else:
+        form, status = ContactForm(), 200
+    return render(request, "pages/contact.html", {
+        "form": form,
+        "secretariat": content.SECRETARIAT,
+    }, status=status)

@@ -1,6 +1,6 @@
 {% load static i18n %}
 {% get_current_language as LANGUAGE_CODE %}
-{% url 'core:home' as home_url %}
+{% with url_name=request.resolver_match.url_name %}
 
 {# ── Top bar: data harii, kontaktu no lian ─────────────────────────── #}
 <div class="rbr-topbar">
@@ -9,11 +9,11 @@
       Hari'i dezde {{ rbr.founded }} • Membru {{ rbr.member_orgs }} Organizasaun
     </p>
     <div class="d-flex align-items-center gap-3">
-      <a class="rbr-topbar__link d-none d-md-inline" href="tel:+670{{ rbr.contact_phone }}">
-        <i class="bi bi-telephone" aria-hidden="true"></i> +670 {{ rbr.contact_phone }}
+      <a class="rbr-topbar__link d-none d-md-inline" href="tel:+670{{ site.phone }}">
+        <i class="bi bi-telephone" aria-hidden="true"></i> +670 {{ site.phone }}
       </a>
-      <a class="rbr-topbar__link d-none d-lg-inline" href="mailto:{{ rbr.contact_email }}">
-        <i class="bi bi-envelope" aria-hidden="true"></i> {{ rbr.contact_email }}
+      <a class="rbr-topbar__link d-none d-lg-inline" href="mailto:{{ site.email }}">
+        <i class="bi bi-envelope" aria-hidden="true"></i> {{ site.email }}
       </a>
 
       <form action="{% url 'set_language' %}" method="post" class="rbr-lang" aria-label="Hili lian">
@@ -37,7 +37,7 @@
 {# ── Navbar prinsipál (sticky) ──────────────────────────────────────── #}
 <nav class="navbar navbar-expand-xl rbr-navbar sticky-top" aria-label="Navegasaun prinsipál">
   <div class="container">
-    <a class="navbar-brand rbr-brand" href="{{ home_url }}">
+    <a class="navbar-brand rbr-brand" href="{% url 'core:home' %}">
       <img src="{% static 'img/logo-rbr.svg' %}" alt="" width="44" height="44">
       <span class="rbr-brand__text">
         <span class="rbr-brand__name">Rede ba Rai</span>
@@ -53,27 +53,39 @@
     <div class="collapse navbar-collapse" id="rbrNav">
       <ul class="navbar-nav ms-auto align-items-xl-center">
         <li class="nav-item">
-          <a class="nav-link{% if request.path == home_url %} active{% endif %}" {% if request.path == home_url %}aria-current="page"{% endif %} href="{{ home_url }}">Uma Pájina</a>
+          <a class="nav-link{% if url_name == 'home' %} active{% endif %}" {% if url_name == 'home' %}aria-current="page"{% endif %} href="{% url 'core:home' %}">Uma Pájina</a>
         </li>
         <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Kona-ba Ami</a>
+          <a class="nav-link dropdown-toggle{% if url_name == 'about' %} active{% endif %}" href="{% url 'core:about' %}" role="button" data-bs-toggle="dropdown" aria-expanded="false">Kona-ba Ami</a>
           <ul class="dropdown-menu rbr-dropdown">
-            <li><a class="dropdown-item" href="{{ home_url }}#simbolu">Istória &amp; Simbolu</a></li>
-            <li><a class="dropdown-item" href="{{ home_url }}#vizaun-misaun">Vizaun &amp; Misaun</a></li>
-            <li><a class="dropdown-item" href="{{ home_url }}#valor">Valor &amp; Prinsípiu</a></li>
-            <li><a class="dropdown-item" href="{{ home_url }}#membru">Membru Rede</a></li>
+            <li><a class="dropdown-item" href="{% url 'core:about' %}#simbolu">Istória &amp; Simbolu</a></li>
+            <li><a class="dropdown-item" href="{% url 'core:about' %}#vizaun-misaun">Vizaun &amp; Misaun</a></li>
+            <li><a class="dropdown-item" href="{% url 'core:about' %}#valor">Valor &amp; Prinsípiu</a></li>
+            <li><a class="dropdown-item" href="{% url 'core:about' %}#programa">Programa Prioridade</a></li>
+            <li><a class="dropdown-item" href="{% url 'core:about' %}#membru">Membru Rede &amp; Tau Matan</a></li>
+            <li><a class="dropdown-item" href="{% url 'core:about' %}#sekretariadu">Sekretariadu</a></li>
           </ul>
         </li>
-        <li class="nav-item"><a class="nav-link" href="{{ home_url }}#programa">Programa Prioridade</a></li>
-        <li class="nav-item"><a class="nav-link" href="{{ home_url }}#dokumentus">Dokumentus &amp; Publikasaun</a></li>
-        <li class="nav-item"><a class="nav-link" href="{{ home_url }}#notisia">Notísia</a></li>
-        <li class="nav-item"><a class="nav-link" href="{{ home_url }}#sekretariadu">Sekretariadu</a></li>
+        <li class="nav-item">
+          <a class="nav-link{% if url_name == 'partners' %} active{% endif %}" {% if url_name == 'partners' %}aria-current="page"{% endif %} href="{% url 'core:partners' %}">Parseiru &amp; Doadór</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link{% if url_name == 'gallery' or url_name == 'album' %} active{% endif %}" {% if url_name == 'gallery' %}aria-current="page"{% endif %} href="{% url 'core:gallery' %}">Galeria</a>
+        </li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle{% if url_name == 'news' or url_name == 'news_detail' or url_name == 'documents' %} active{% endif %}" href="{% url 'core:news' %}" role="button" data-bs-toggle="dropdown" aria-expanded="false">Informasaun</a>
+          <ul class="dropdown-menu rbr-dropdown">
+            <li><a class="dropdown-item" href="{% url 'core:news' %}">Notísia</a></li>
+            <li><a class="dropdown-item" href="{% url 'core:documents' %}">Dokumentus &amp; Publikasaun</a></li>
+          </ul>
+        </li>
         <li class="nav-item ms-xl-3 mt-3 mt-xl-0">
-          <button type="button" class="btn rbr-btn-cta" data-bs-toggle="modal" data-bs-target="#rbrCaseModal">
-            <i class="bi bi-megaphone" aria-hidden="true"></i> Hato'o Kazu / Kontaktu
-          </button>
+          <a class="btn rbr-btn-cta" href="{% url 'core:contact' %}" {% if url_name == 'contact' %}aria-current="page"{% endif %}>
+            <i class="bi bi-geo-alt" aria-hidden="true"></i> Kontaktu
+          </a>
         </li>
       </ul>
     </div>
   </div>
 </nav>
+{% endwith %}

@@ -117,8 +117,9 @@ MEDIA_ROOT = BASE_DIR / "media"
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
-# Where new case reports are e-mailed (Case Coordinator). Console backend in dev.
-RBR_CASE_EMAIL = os.environ.get("RBR_CASE_EMAIL", "ameuredebarai@gmail.com")
+# Where contact-form messages are e-mailed. Console backend in dev.
+# (Relatóriu kazu iha sub-sistema rasik; website ne'e ba informasaun de'it.)
+RBR_CONTACT_EMAIL = os.environ.get("RBR_CONTACT_EMAIL", "vieiraloivacho@gmail.com")
 EMAIL_BACKEND = os.environ.get(
     "DJANGO_EMAIL_BACKEND", "django.core.mail.backends.console.EmailBackend"
 )

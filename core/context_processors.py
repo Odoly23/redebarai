@@ -1,10 +1,9 @@
 from . import content
-from .forms import CaseReportForm
+from .models import SiteProfile
 
 
 def site_info(request):
-    """Dadus ne'ebé navbar, footer no modal kazu presiza iha pájina hotu."""
-    coordinator = content.SECRETARIAT[0]
+    """Dadus ne'ebé navbar no footer presiza iha pájina hotu."""
     return {
         "rbr": {
             "founded": content.FOUNDED,
@@ -12,10 +11,6 @@ def site_info(request):
             "member_orgs": content.MEMBER_ORGS,
             "slogans": content.SLOGANS,
             "external_links": content.EXTERNAL_LINKS,
-            "contact_phone": coordinator["phone"],
-            "contact_email": coordinator["email"],
-            "case_phone": content.SECRETARIAT[2]["phone"],
-            "case_email": content.SECRETARIAT[2]["email"],
         },
-        "case_form": CaseReportForm(),
+        "site": SiteProfile.load(),
     }

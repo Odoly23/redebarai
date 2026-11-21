@@ -1,0 +1,14 @@
+{# Kabesallu ba pájina laran. Uza: {% include "partials/page_header.html" with title="…" intro="…" crumb="…" %} #}
+<header class="rbr-pagehead">
+  <div class="container">
+    <nav aria-label="Dalan">
+      <ol class="breadcrumb rbr-breadcrumb">
+        <li class="breadcrumb-item"><a href="{% url 'core:home' %}">Uma Pájina</a></li>
+        {% if parent_title %}<li class="breadcrumb-item"><a href="{{ parent_url }}">{{ parent_title }}</a></li>{% endif %}
+        <li class="breadcrumb-item active" aria-current="page">{{ crumb|default:title }}</li>
+      </ol>
+    </nav>
+    <h1 class="rbr-pagehead__title">{{ title }}</h1>
+    {% if intro %}<p class="rbr-pagehead__intro">{{ intro }}</p>{% endif %}
+  </div>
+</header>

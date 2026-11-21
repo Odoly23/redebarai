@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}Notísia — Rede ba Rai{% endblock %}
+
+{% block page_header %}
+  {% include "partials/page_header.html" with title="Notísia no informasaun" intro="Atividade, advokasia no informasaun foun husi Rede ba Rai no membru sira." crumb="Notísia" %}
+{% endblock %}
+
+{% block content %}
+<section class="rbr-section pt-4">
+  <div class="container">
+    <div class="row g-4">
+      {% for post in page_obj %}
+        <div class="col-md-6 col-lg-4">
+          <article class="rbr-news h-100">
+            {% if post.image %}<img src="{{ post.image.url }}" alt="" class="rbr-news__img" loading="lazy" width="640" height="400">{% endif %}
+            <p class="rbr-news__meta"><time datetime="{{ post.published_on|date:'Y-m-d' }}">{{ post.published_on|date:"d/m/Y" }}</time>{% if post.municipality %}, {{ post.municipality }}{% endif %}</p>
+            <h2 class="rbr-news__title"><a href="{{ post.get_absolute_url }}">{{ post.title }}</a></h2>
+            <p>{{ post.excerpt }}</p>
+          </article>
+        </div>
+      {% empty %}
+        <div class="col-12"><p class="rbr-empty">Seidauk iha notísia. Administradór bele aumenta liuhusi admin → <em>Notísia</em>.</p></div>
+      {% endfor %}
+    </div>
+    {% include "partials/pagination.html" %}
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+
+{% block title %}Kontaktu no lokasi — Rede ba Rai{% endblock %}
+
+{% block page_header %}
+  {% include "partials/page_header.html" with title="Kontaktu no lokasi" intro="Hakarak hatene liu kona-ba Rede ba Rai, servisu hamutuk ka husu informasaun? Vizita, telefone ka haruka mensajen ba sekretariadu." crumb="Kontaktu" %}
+{% endblock %}
+
+{% block content %}
+<section class="rbr-section pt-4">
+  <div class="container">
+    <div class="row g-4 g-lg-5">
+      <div class="col-lg-5">
+        <div class="rbr-contact-card">
+          <h2 class="rbr-h3">Sekretariadu Rede ba Rai</h2>
+          <dl class="rbr-contact-list">
+            <div><dt><i class="bi bi-geo-alt-fill" aria-hidden="true"></i> Enderesu</dt><dd>{{ site.address|linebreaksbr }}</dd></div>
+            <div><dt><i class="bi bi-clock" aria-hidden="true"></i> Oras servisu</dt><dd>{{ site.office_hours }}</dd></div>
+            <div><dt><i class="bi bi-telephone" aria-hidden="true"></i> Telefone</dt><dd><a href="tel:+670{{ site.phone }}">+670 {{ site.phone }}</a></dd></div>
+            <div><dt><i class="bi bi-envelope" aria-hidden="true"></i> Email</dt><dd><a href="mailto:{{ site.email }}">{{ site.email }}</a></dd></div>
+            {% if site.facebook_url %}<div><dt><i class="bi bi-facebook" aria-hidden="true"></i> Facebook</dt><dd><a href="{{ site.facebook_url }}" target="_blank" rel="noopener">Rede ba Rai</a></dd></div>{% endif %}
+          </dl>
+        </div>
+      </div>
+      <div class="col-lg-7">
+        <div class="rbr-map rbr-map--tall">
+          <iframe src="{{ site.map_embed_url }}" title="Mapa lokasi sekretariadu Rede ba Rai" loading="lazy" referrerpolicy="no-referrer"></iframe>
+        </div>
+        <p class="small mt-2"><a href="{{ site.map_link }}" target="_blank" rel="noopener">Loke mapa boot iha OpenStreetMap <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="formulariu" class="rbr-section rbr-section--tint" aria-labelledby="form-title">
+  <div class="container">
+    <div class="row g-4 g-lg-5">
+      <div class="col-lg-4">
+        <h2 id="form-title" class="rbr-h2">Haruka mensajen</h2>
+        <p class="rbr-lede">Ba pergunta jerál, proposta parseria, pedidu entrevista ka dokumentu.</p>
+      </div>
+      <div class="col-lg-8">
+        <form method="post" class="rbr-form" novalidate>
+          {% csrf_token %}
+          {{ form.website }}
+          <div class="row g-3">
+            {% for field in form.visible_fields %}
+              <div class="{% if field.name == 'message' or field.name == 'subject' %}col-12{% else %}col-md-6{% endif %}">
+                <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+                {% for e in field.errors %}<div class="invalid-feedback d-block">{{ e }}</div>{% endfor %}
+              </div>
+            {% endfor %}
+          </div>
+          <button type="submit" class="btn rbr-btn-cta btn-lg mt-4"><i class="bi bi-send" aria-hidden="true"></i> Haruka mensajen</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="rbr-section" aria-labelledby="ekipa-title">
+  <div class="container">
+    <h2 id="ekipa-title" class="rbr-h2">Kontaktu diretu ekipa</h2>
+    <div class="row g-3 mt-2">
+      {% for person in secretariat %}
+        {% if person.phone or person.email %}
+          <div class="col-sm-6 col-lg-4">
+            <article class="rbr-person h-100">
+              <span class="rbr-person__mark" aria-hidden="true">{{ person.name|slice:":1" }}</span>
+              <div>
+                <h3 class="rbr-person__name">{{ person.name }}</h3>
+                <p class="rbr-person__role">{{ person.role }}</p>
+                <ul class="rbr-person__contact">
+                  {% if person.phone %}<li><a href="tel:+670{{ person.phone }}"><i class="bi bi-telephone" aria-hidden="true"></i> +670 {{ person.phone }}</a></li>{% endif %}
+                  {% if person.email %}<li><a href="mailto:{{ person.email }}"><i class="bi bi-envelope" aria-hidden="true"></i> {{ person.email }}</a></li>{% endif %}
+                </ul>
+              </div>
+            </article>
+          </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

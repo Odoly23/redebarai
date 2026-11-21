@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+
+{% block title %}Parseiru no doadór — Rede ba Rai{% endblock %}
+{% block meta_description %}Parseiru, doadór no rede ne'ebé apoia Rede ba Rai atu defende direitu ba rai no hela fatin iha Timor-Leste.{% endblock %}
+
+{% block page_header %}
+  {% include "partials/page_header.html" with title="Parseiru no doadór" intro="Ami-nia servisu posivel tanba apoiu husi doadór, parseiru no rede iha Timor-Leste no rai li'ur. Obrigadu barak ba sira hotu." crumb="Parseiru & doadór" %}
+{% endblock %}
+
+{% block content %}
+
+<section class="rbr-section" aria-labelledby="doador-title">
+  <div class="container">
+    <div class="row g-4 g-lg-5">
+      <div class="col-lg-4">
+        <h2 id="doador-title" class="rbr-h2">Doadór</h2>
+        <p class="rbr-lede">Instituisaun ne'ebé fó apoiu finanseiru ba programa Rede ba Rai.</p>
+      </div>
+      <div class="col-lg-8">
+        {% if donors %}
+          <ul class="rbr-partners">
+            {% for p in donors %}<li>{% include "partials/partner_card.html" %}</li>{% endfor %}
+          </ul>
+        {% else %}
+          <p class="rbr-empty">Lista doadór sei publika iha ne'e. Administradór bele aumenta liuhusi admin → <em>Parseiru no doadór</em>.</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="rbr-section rbr-section--tint" aria-labelledby="parseiru-title">
+  <div class="container">
+    <div class="row g-4 g-lg-5">
+      <div class="col-lg-4">
+        <h2 id="parseiru-title" class="rbr-h2">Parseiru</h2>
+        <p class="rbr-lede">Organizasaun ne'ebé servisu hamutuk ho ami iha programa no ekipa servisu.</p>
+      </div>
+      <div class="col-lg-8">
+        <ul class="rbr-partners">
+          {% for p in partner_orgs %}
+            <li>{% include "partials/partner_card.html" %}</li>
+          {% empty %}
+            {% for o in member_orgs_known %}
+              <li><div class="rbr-partner"><span class="rbr-partner__mark" aria-hidden="true">{{ o|slice:":1" }}</span><h3 class="rbr-partner__name">{{ o }}</h3><p class="rbr-partner__kind">Membru ekipa servisu</p></div></li>
+            {% endfor %}
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% if networks %}
+<section class="rbr-section" aria-labelledby="rede-title">
+  <div class="container">
+    <div class="row g-4 g-lg-5">
+      <div class="col-lg-4">
+        <h2 id="rede-title" class="rbr-h2">Rede nasionál no internasionál</h2>
+      </div>
+      <div class="col-lg-8">
+        <ul class="rbr-partners">
+          {% for p in networks %}<li>{% include "partials/partner_card.html" %}</li>{% endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section class="rbr-cta-band" aria-labelledby="hamutuk-title">
+  <div class="container d-lg-flex align-items-center justify-content-between gap-4">
+    <div>
+      <h2 id="hamutuk-title" class="rbr-cta-band__title">Hakarak servisu hamutuk ho Rede ba Rai?</h2>
+      <p class="mb-lg-0">Ami simu proposta parseria, apoiu programa no peskiza kona-ba rai no hela fatin.</p>
+    </div>
+    <a class="btn rbr-btn-light btn-lg" href="{% url 'core:contact' %}">Kontaktu sekretariadu</a>
+  </div>
+</section>
+{% endblock %}
