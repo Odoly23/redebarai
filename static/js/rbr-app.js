@@ -112,7 +112,7 @@
       case_direct: "Ingin bicara langsung? WhatsApp Tim Kasus:",
       cancel: "Batal", case_submit: "Kirim kasus",
       more_photos: "Foto lainnya", more_acts: "Kegiatan lainnya",
-      js_copied: "Tautan disalin", js_copy_fail: "Salin tautan gagal"
+      read_more: "Baca selengkapnya", js_copied: "Tautan disalin", js_copy_fail: "Salin tautan gagal"
     },
     pt: {
       skip: "Ir para o conteúdo principal",
@@ -208,7 +208,7 @@
       case_direct: "Prefere falar diretamente? WhatsApp da Equipa de Casos:",
       cancel: "Cancelar", case_submit: "Enviar caso",
       more_photos: "Mais fotografias", more_acts: "Outras atividades",
-      js_copied: "Ligação copiada", js_copy_fail: "Não foi possível copiar"
+      read_more: "Ler mais", js_copied: "Ligação copiada", js_copy_fail: "Não foi possível copiar"
     },
     en: {
       skip: "Skip to main content",
@@ -304,7 +304,7 @@
       case_direct: "Prefer to talk directly? WhatsApp the Case Team:",
       cancel: "Cancel", case_submit: "Send case",
       more_photos: "More photos", more_acts: "More activities",
-      js_copied: "Link copied", js_copy_fail: "Could not copy the link"
+      read_more: "Read more", js_copied: "Link copied", js_copy_fail: "Could not copy the link"
     }
   };
   DICT.tet = { js_copied: "Link kopia ona", js_copy_fail: "La konsege kopia link" };

@@ -1,0 +1,152 @@
+/* ==========================================================================
+   Rede ba Rai — rbr-wp.css
+   Estilu espesífiku ba WordPress (menu, kartaun post, konteúdu artigu,
+   kolajen ho foto < 5, paginasaun, buska). Mobile-first.
+   ========================================================================== */
+
+/* Menu WordPress (wp_nav_menu) */
+.rbr-nav__list { display: flex; gap: .15rem; list-style: none; margin: 0; padding: 0; }
+.rbr-nav .current-menu-item > a, .rbr-nav .current_page_item > a { color: var(--rbr-green); background: var(--rbr-green-soft); }
+.rbr-offcanvas__nav .sub-menu { list-style: none; margin: 0; padding: 0 0 0 2.4rem; }
+.rbr-offcanvas__nav .sub-menu a { min-height: 46px; font-size: .98rem; font-weight: 500; }
+.rbr-offcanvas__nav .current-menu-item > a { color: var(--rbr-accent); }
+.rbr-footer__links.menu, .rbr-footer .menu { list-style: none; padding: 0; margin: 0; }
+
+/* Kolajen ho foto ki'ik liu 5 */
+.rbr-act__collage--1 .rbr-act__ph--main { aspect-ratio: 16 / 9; }
+@media (min-width: 992px) {
+  .rbr-act__collage--1 { grid-template-columns: 1fr; grid-template-rows: auto; aspect-ratio: auto; }
+  .rbr-act__collage--1 .rbr-act__ph--main { grid-row: auto; aspect-ratio: 21 / 9; }
+  .rbr-act__collage--2 { grid-template-columns: 2fr 1fr; grid-template-rows: 1fr; aspect-ratio: 3 / 1; }
+  .rbr-act__collage--2 .rbr-act__ph--main { grid-row: 1; }
+  .rbr-act__collage--3 { grid-template-columns: 2fr 1fr; }
+  .rbr-act__collage--4 { grid-template-columns: 2fr 1fr 1fr; }
+  .rbr-act__collage--4 .rbr-act__ph:nth-child(4) { grid-column: 2 / span 2; }
+}
+.rbr-act__facts-wide { grid-column: 1 / -1; }
+.rbr-act--bare { box-shadow: none; border: 0; border-radius: var(--rbr-radius-lg); margin-bottom: 1.5rem; }
+.rbr-article__wide { max-width: 1140px; }
+
+/* Lista kartaun post */
+.rbr-cards { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+@media (min-width: 576px) { .rbr-cards { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 992px) { .rbr-cards { grid-template-columns: repeat(3, 1fr); gap: 1.25rem; } }
+.rbr-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--rbr-surface);
+  border: 1px solid var(--rbr-line);
+  border-radius: var(--rbr-radius);
+  overflow: hidden;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.rbr-card:hover { transform: translateY(-3px); box-shadow: var(--rbr-shadow); }
+.rbr-card__media { display: block; aspect-ratio: 16 / 10; background: var(--rbr-green-deep); overflow: hidden; }
+.rbr-card__media img { width: 100%; height: 100%; object-fit: cover; }
+.rbr-card__ph {
+  display: grid; place-items: center; height: 100%;
+  font-size: 2.4rem; color: var(--rbr-ochre);
+  background: repeating-linear-gradient(45deg, rgba(200, 138, 46, .14) 0 1px, transparent 1px 28px), repeating-linear-gradient(-45deg, rgba(200, 138, 46, .14) 0 1px, transparent 1px 28px), var(--rbr-green-deep);
+}
+.rbr-card__body { padding: 1.1rem 1.2rem 1.3rem; display: flex; flex-direction: column; gap: .4rem; flex: 1; }
+.rbr-card__meta { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin: 0; font-size: .82rem; font-weight: 700; color: var(--rbr-muted); }
+.rbr-card__title { font-size: 1.18rem; font-weight: 700; line-height: 1.28; margin: 0; }
+.rbr-card__title a { color: inherit; text-decoration: none; }
+.rbr-card__title a::after { content: ""; position: absolute; inset: 0; }
+.rbr-card { position: relative; }
+.rbr-card__title a:hover { color: var(--rbr-green); }
+.rbr-card__excerpt { margin: 0; font-size: .93rem; color: var(--rbr-muted); }
+
+/* Paginasaun WordPress */
+.rbr-pager { margin-top: 2.5rem; }
+.rbr-pager .nav-links { display: flex; flex-wrap: wrap; gap: .4rem; justify-content: center; }
+.rbr-pager .page-numbers {
+  display: inline-grid; place-items: center;
+  min-width: 48px; min-height: 48px; padding: 0 .75rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--rbr-line);
+  background: var(--rbr-surface);
+  color: var(--rbr-ink);
+  font-weight: 700;
+  text-decoration: none;
+}
+.rbr-pager .page-numbers.current { background: var(--rbr-green); border-color: var(--rbr-green); color: #fff; }
+.rbr-pager a.page-numbers:hover { border-color: var(--rbr-green); color: var(--rbr-green); }
+
+/* Artigu / pájina */
+.rbr-article__facts {
+  display: grid; gap: .75rem;
+  margin: 0 0 1.75rem;
+  padding: 1rem 1.2rem;
+  border-radius: var(--rbr-radius);
+  background: var(--rbr-green-soft);
+}
+@media (min-width: 768px) { .rbr-article__facts { grid-template-columns: repeat(2, 1fr); } }
+.rbr-article__facts dt { font-size: .78rem; font-weight: 800; color: var(--rbr-green); }
+.rbr-article__facts dd { margin: 0; }
+.entry-content > * + * { margin-top: 1.1em; }
+.entry-content h2, .entry-content h3 { font-family: var(--rbr-font-display); font-weight: 700; margin-top: 1.8em; }
+.entry-content h2 { font-size: clamp(1.4rem, 4vw, 1.8rem); }
+.entry-content h3 { font-size: clamp(1.2rem, 3.4vw, 1.4rem); }
+.entry-content a { font-weight: 600; }
+.entry-content img { height: auto; border-radius: var(--rbr-radius-sm); }
+.entry-content blockquote {
+  margin: 1.5em 0; padding: .4em 0 .4em 1.2em;
+  border-left: 4px solid var(--rbr-accent);
+  font-family: var(--rbr-font-display); font-style: italic; font-size: 1.2em;
+}
+.entry-content table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+.entry-content th, .entry-content td { padding: .6rem .75rem; border-bottom: 1px solid var(--rbr-line); text-align: left; }
+.entry-content .wp-block-image figcaption, .entry-content .wp-caption-text { font-size: .85rem; color: var(--rbr-muted); text-align: center; margin-top: .4rem; }
+.entry-content .wp-block-gallery { gap: .5rem; }
+.entry-content .wp-block-file { padding: 1rem; border-radius: var(--rbr-radius-sm); background: var(--rbr-tint); }
+.entry-content iframe { max-width: 100%; }
+.alignwide { margin-inline: auto; max-width: 1000px; }
+.alignfull { width: 100%; }
+.aligncenter { display: block; margin-inline: auto; }
+@media (min-width: 768px) {
+  .alignleft { float: left; margin: .3em 1.5em 1em 0; max-width: 50%; }
+  .alignright { float: right; margin: .3em 0 1em 1.5em; max-width: 50%; }
+}
+.rbr-page__img { margin: 0 0 1.5rem; }
+.rbr-page__img img { width: 100%; height: auto; border-radius: var(--rbr-radius); }
+
+.rbr-postnav { display: grid; gap: .75rem; margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid var(--rbr-line); font-weight: 700; }
+@media (min-width: 768px) { .rbr-postnav { grid-template-columns: 1fr 1fr; } .rbr-postnav > div:last-child { text-align: right; } }
+.rbr-postnav a { text-decoration: none; }
+
+/* Sidebar pájina */
+.rbr-side { position: sticky; top: calc(var(--rbr-header-h) + 1rem); display: grid; gap: 1rem; }
+.rbr-side__box { padding: 1.25rem; border-radius: var(--rbr-radius); background: var(--rbr-surface); border: 1px solid var(--rbr-line); }
+.rbr-side__box--cta { background: var(--rbr-green-deep); border-color: var(--rbr-green-deep); }
+.rbr-side__box--cta .rbr-side__h { color: #fff; }
+.rbr-side__h { font-size: 1.1rem; font-weight: 700; margin-bottom: .75rem; }
+.rbr-side__list { list-style: none; margin: 0; padding: 0; }
+.rbr-side__list a { display: flex; align-items: center; min-height: 44px; border-bottom: 1px solid var(--rbr-line); text-decoration: none; font-weight: 600; }
+.rbr-side__list a[aria-current] { color: var(--rbr-accent-deep); }
+
+/* Buska */
+.rbr-search { display: flex; gap: .5rem; }
+.rbr-search .form-control { min-height: 52px; border-radius: 999px; padding-inline: 1.25rem; border-color: #CFC5B8; }
+.rbr-search .btn { min-width: 52px; }
+
+/* Widget/elementu WordPress padraun */
+.screen-reader-text { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(1px, 1px, 1px, 1px); white-space: nowrap; }
+.sticky .rbr-card__title::before { content: "★ "; color: var(--rbr-accent); }
+.bypostauthor { }
+.wp-caption { max-width: 100%; }
+.gallery-caption { font-size: .85rem; }
+body.admin-bar .rbr-header.sticky-top { top: 32px; }
+@media (max-width: 782px) { body.admin-bar .rbr-header.sticky-top { top: 46px; } }
+@media (max-width: 600px) { body.admin-bar .rbr-header.sticky-top { top: 0; } }
+
+/* Títulu dokumentu ho link */
+.rbr-doc__title a { color: inherit; text-decoration: none; }
+.rbr-doc__title a:hover { color: var(--rbr-green); text-decoration: underline; }
+
+/* Ponsel: thumbnail nakonu liña bainhira foto ki'ik liu 5 */
+@media (max-width: 991.98px) {
+  .rbr-act__collage--2 .rbr-act__ph:not(.rbr-act__ph--main) { grid-column: 1 / -1; aspect-ratio: 16 / 9; }
+  .rbr-act__collage--3 .rbr-act__ph:not(.rbr-act__ph--main) { grid-column: span 2; aspect-ratio: 4 / 3; }
+  .rbr-act__collage--4 { grid-template-columns: repeat(3, 1fr); }
+}
