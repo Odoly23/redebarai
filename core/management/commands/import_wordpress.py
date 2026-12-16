@@ -209,6 +209,10 @@ class Command(BaseCommand):
         """Imajen /wp-content/uploads/: kopia ba media/wp/ (se iha --uploads), se lae uza link https uluk."""
         def repl(m):
             rel = m.group(1)
+            # Foto download ona (download_wp_images) → uza fail lokál.
+            if (Path(settings.MEDIA_ROOT) / "wp" / rel).is_file():
+                stats["images_copied"] += 1
+                return "/" + settings.MEDIA_URL.strip("/") + "/wp/" + rel
             if uploads:
                 src = (uploads / rel).resolve()
                 if uploads.resolve() in src.parents and src.is_file():

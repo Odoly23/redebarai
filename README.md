@@ -21,7 +21,7 @@ Website: http://127.0.0.1:8000 · Admin: http://127.0.0.1:8000/admin · Testu: `
 
 | # | Seksaun | Âncora |
 |---|---------|--------|
-| 1 | Hero foto tomak (Ken Burns) + butaun 2 | `#uma` |
+| 1 | Hero: **slider foto asli** (maks. 5: Slide hero admin → foto perfil → foto atividade/notísia), legenda + link, seta + pontu | `#uma` |
 | 2 | Faixa estatístika: 24+, 13, 180+, 2001 (count-up) | `#estatistika` |
 | 3 | Kona-ba ami: foto + badge 2001, vizaun, misaun, pilar 3, valor 9 | `#kona-ba-ami` |
 | 4 | Programa: kartaun foto 5 + kartaun "Hamutuk ho Ami" | `#programa` |
@@ -107,6 +107,10 @@ WP_DB_PASSWORD=... python manage.py import_wordpress --db rederai_rederai --user
 Importer lee de'it postajen publika; la foti users, komentáriu ka opsaun. Postajen spam (konta hacker,
 liafuan kazinu/aposta), blok HTML subar no duplikadu la tama. HTML hamoos ho `nh3` (la iha script/iframe/style).
 Bele hala'o dala barak (atualiza tuir `wp_id`). Se la iha `--uploads`, imajen uza link `https://redebarai.org/wp-content/uploads/…`.
+
+**Foto asli ba servidór:** depois import, hala'o `python manage.py download_wp_images` (servidór presiza internet).
+Foto sira rai iha `media/wp/` no link iha notísia troka automátiku. Kada fail verifika ho Pillow
+(JPEG/PNG/GIF/WEBP, maks. 10 MB); fail PHP/HTML ne'ebé subar ho naran .jpg la rai.
 
 ## Database MySQL/MariaDB (servidór)
 

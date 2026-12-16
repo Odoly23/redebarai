@@ -206,3 +206,63 @@ class WordPressCleanTests(TestCase):
         self.assertContains(r, 'src="https://redebarai.org/wp-content/uploads/a.jpg"')
         h = self.client.get(reverse("core:home"))
         self.assertContains(h, 'data-news-cat="workshop"')
+
+
+@override_settings(MEDIA_ROOT="/tmp/rbr-test-media-dl")
+class DownloadImagesTests(TestCase):
+    def setUp(self):
+        import io
+        import shutil
+        from PIL import Image
+        shutil.rmtree("/tmp/rbr-test-media-dl", ignore_errors=True)
+        buf = io.BytesIO()
+        Image.new("RGB", (40, 30), (30, 80, 40)).save(buf, "JPEG")
+        self.jpeg = buf.getvalue()
+
+    def _fake_open(self, mapping):
+        import io
+
+        class Resp(io.BytesIO):
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *a):
+                return False
+
+        def open_(url, timeout=30):
+            if url not in mapping:
+                raise OSError("404")
+            return Resp(mapping[url])
+        return open_
+
+    def test_downloads_real_image_and_rejects_disguised_php(self):
+        from unittest import mock
+        from django.core.management import call_command
+        good = "https://redebarai.org/wp-content/uploads/2020/10/foto.jpeg"
+        bad = "http://redebarai.org/wp-content/uploads/2020/10/shell.jpg"
+        p = NewsPost.objects.create(title="A", slug="a", excerpt="x", image_url=good,
+                                    body=f'<p><img src="{good}"><img src="{bad}"></p>')
+        mapping = {good: self.jpeg, bad: b"<?php system($_GET['c']); ?>"}
+        with mock.patch("urllib.request.OpenerDirector.open", side_effect=lambda url, timeout=30: self._fake_open(mapping)(url)):
+            call_command("download_wp_images", stdout=io_sink())
+        p.refresh_from_db()
+        self.assertEqual(p.image.name, "wp/2020/10/foto.jpeg")
+        self.assertEqual(p.image_url, "")
+        self.assertIn('src="/media/wp/2020/10/foto.jpeg"', p.body)
+        self.assertIn(bad, p.body)  # fail la'ós imajen la rai, link la troka
+        import os
+        self.assertFalse(os.path.exists("/tmp/rbr-test-media-dl/wp/2020/10/shell.jpg"))
+
+    def test_hero_slider_uses_real_photos_only(self):
+        r = self.client.get(reverse("core:home"))
+        self.assertNotContains(r, ".svg\"")
+        self.assertContains(r, "rbr-hero--plain")
+        NewsPost.objects.create(title="Foto", slug="foto", excerpt="x", image_url="https://redebarai.org/wp-content/uploads/a.jpg")
+        r = self.client.get(reverse("core:home"))
+        self.assertContains(r, 'id="rbrHeroSlider"')
+        self.assertContains(r, 'src="https://redebarai.org/wp-content/uploads/a.jpg"')
+
+
+def io_sink():
+    import io
+    return io.StringIO()

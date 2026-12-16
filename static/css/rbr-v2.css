@@ -681,3 +681,72 @@ section.rbr-partners { display: block; overflow: hidden; }
   .rbr-person__role { font-size: .75rem; }
   .rbr-person__actions a { width: 36px; height: 36px; }
 }
+
+/* ==========================================================================
+   Slider hero — foto asli de'it (Slide hero / atividade / notísia)
+   ========================================================================== */
+.rbr-hero--plain { background: var(--rbr-green-deep); }
+.rbr-hero--plain::after { display: none; }
+.rbr-hero:has(.rbr-hero__slider)::after { display: none; }
+.rbr-hero__slider { position: absolute; inset: 0; z-index: 0; }
+.rbr-hero__slider .carousel-inner, .rbr-hero__slider .carousel-item { height: 100%; }
+.rbr-hero__slider .carousel-item img { width: 100%; height: 100%; object-fit: cover; object-position: center 35%; }
+.rbr-hero__slider .carousel-item.active img { animation: rbr-kenburns 14s ease-out both; }
+.rbr-hero__slider .carousel-item::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, rgba(22, 58, 34, .55) 0%, rgba(22, 58, 34, .35) 45%, rgba(22, 58, 34, .85) 100%);
+}
+@media (min-width: 992px) {
+  .rbr-hero__slider .carousel-item::after {
+    background: linear-gradient(90deg, rgba(22, 58, 34, .9) 0%, rgba(22, 58, 34, .65) 42%, rgba(22, 58, 34, .1) 75%),
+                linear-gradient(0deg, rgba(0, 0, 0, .35), transparent 30%);
+  }
+}
+.rbr-hero__inner { position: relative; z-index: 1; pointer-events: none; }
+.rbr-hero__inner a, .rbr-hero__inner button { pointer-events: auto; }
+
+/* Legenda foto (iha karuk-okos ponsel, karuk-okos desktop) */
+.rbr-hero__caption {
+  position: absolute; z-index: 1; right: 1rem; bottom: 4.25rem; left: auto;
+  max-width: min(26rem, calc(100% - 2rem)); margin: 0;
+  font-size: .8rem; line-height: 1.4; color: rgba(255, 255, 255, .88); text-align: right;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .6);
+}
+.rbr-hero__caption a { color: inherit; text-decoration: underline; text-decoration-color: rgba(255, 255, 255, .45); text-underline-offset: 3px; }
+.rbr-hero__caption a:hover { color: #fff; }
+.rbr-hero__caption span { display: block; opacity: .75; }
+@media (max-width: 767.98px) { .rbr-hero__caption { display: none; } }
+
+/* Kontrolu: seta + pontu, iha okos */
+.rbr-hero__controls {
+  position: absolute; z-index: 2; left: 50%; bottom: 1rem; transform: translateX(-50%);
+  display: flex; align-items: center; gap: .5rem;
+}
+@media (min-width: 992px) { .rbr-hero__controls { left: auto; right: 1.5rem; transform: none; } }
+.rbr-hero__ctrl {
+  display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, .5); background: rgba(0, 0, 0, .2); color: #fff; font-size: 1rem;
+}
+.rbr-hero__ctrl:hover, .rbr-hero__ctrl:focus-visible { background: #fff; color: var(--rbr-green); }
+.rbr-hero__dots.carousel-indicators { position: static; margin: 0; gap: .35rem; }
+.rbr-hero__dots.carousel-indicators [data-bs-target] {
+  width: 10px; height: 10px; border-radius: 50%; border: 0; margin: 0; background: #fff; opacity: .45;
+  /* área klik boot ba jempol */
+  box-sizing: content-box; padding: 0; background-clip: padding-box;
+}
+.rbr-hero__dots.carousel-indicators .active { opacity: 1; width: 22px; border-radius: 6px; }
+
+/* Kartaun la iha foto: panel kór ho ikon (la'ós ilustrasaun) */
+.rbr-progcard__media--noimg { aspect-ratio: auto; height: 84px; background: var(--rbr-green-soft); }
+.rbr-progcard__media--noimg .rbr-icon--float { bottom: auto; top: 50%; transform: translateY(-50%); }
+.rbr-impact__media--noimg .rbr-impact__quote { position: static; margin: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .rbr-hero__slider .carousel-item.active img { animation: none; }
+  .rbr-hero__slider .carousel-item { transition: none; }
+}
+/* Ponsel: hero la liu ekran (kontrolu slider la sub iha bar okos) */
+@media (max-width: 767.98px) {
+  .rbr-hero { min-height: max(500px, calc(100svh - 190px)); }
+  .rbr-hero__inner { padding-block: 2.5rem 4.5rem; }
+}

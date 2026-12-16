@@ -13,7 +13,7 @@
     {% include "partials/category_filter.html" %}
     <div class="rbr-acts">
       {% for activity in page_obj %}
-        {% include "partials/activity_card.html" with a=activity fallback=False %}
+        {% include "partials/activity_card.html" with a=activity %}
       {% empty %}
         <p class="rbr-empty"><span data-i18n="act_empty">Seidauk iha atividade iha kategoria ne'e.</span>
           <a href="{% url 'core:news' %}" data-i18n="act_see_news">Haree notísia husi terenu</a></p>

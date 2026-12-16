@@ -5,9 +5,22 @@
 
 {% block content %}
 
-{# ═══ HERO: foto tomak (SiteProfile.hero_image ka foto atividade foun) ═══ #}
-<section id="uma" class="rbr-hero" aria-labelledby="hero-title">
-  <div class="rbr-hero__bg" aria-hidden="true"><img src="{{ hero_image }}" alt="" fetchpriority="high"></div>
+{# ═══ HERO: slider foto asli (Slide hero admin → foto perfil → foto atividade/notísia). La iha foto → fundu verde. ═══ #}
+<section id="uma" class="rbr-hero{% if not hero_slides %} rbr-hero--plain{% endif %}" aria-labelledby="hero-title">
+  {% if hero_slides %}
+    <div id="rbrHeroSlider" class="carousel slide carousel-fade rbr-hero__slider" data-bs-ride="carousel" data-bs-interval="6000" data-bs-pause="hover" aria-label="Foto atividade Rede ba Rai">
+      <div class="carousel-inner">
+        {% for sl in hero_slides %}
+          <div class="carousel-item{% if forloop.first %} active{% endif %}">
+            <img src="{{ sl.src }}" alt="{{ sl.caption }}" {% if forloop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %} decoding="async">
+            {% if sl.caption %}
+              <p class="rbr-hero__caption">{% if sl.url %}<a href="{{ sl.url }}">{{ sl.caption|truncatewords:14 }}</a>{% else %}{{ sl.caption|truncatewords:14 }}{% endif %}{% if sl.credit %} <span>Foto: {{ sl.credit }}</span>{% endif %}</p>
+            {% endif %}
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  {% endif %}
   <div class="container rbr-hero__inner">
     <div class="rbr-hero__content">
       <p class="rbr-hero__kicker" data-aos="fade-up" data-i18n="hero_badge">Rede nasionál dezde 2001</p>
@@ -19,7 +32,15 @@
       </div>
     </div>
   </div>
-  <a class="rbr-scroll-cue d-none d-md-grid" href="#estatistika" aria-label="Scroll"><i class="bi bi-chevron-down" aria-hidden="true"></i></a>
+  {% if hero_slides|length > 1 %}
+        <div class="rbr-hero__controls">
+          <button class="rbr-hero__ctrl" type="button" data-bs-target="#rbrHeroSlider" data-bs-slide="prev" aria-label="Foto molok"><i class="bi bi-chevron-left" aria-hidden="true"></i></button>
+          <div class="carousel-indicators rbr-hero__dots">
+            {% for sl in hero_slides %}<button type="button" data-bs-target="#rbrHeroSlider" data-bs-slide-to="{{ forloop.counter0 }}"{% if forloop.first %} class="active" aria-current="true"{% endif %} aria-label="Foto {{ forloop.counter }}"></button>{% endfor %}
+          </div>
+          <button class="rbr-hero__ctrl" type="button" data-bs-target="#rbrHeroSlider" data-bs-slide="next" aria-label="Foto tuir mai"><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+        </div>
+      {% endif %}
 </section>
 
 {# ═══ ESTATÍSTIKA ═══ #}
@@ -40,13 +61,15 @@
 <section id="kona-ba-ami" class="rbr-sec" aria-labelledby="about-title">
   <div class="container">
     <div class="row g-4 g-lg-5 align-items-center">
+      {% if about_image %}
       <div class="col-lg-6" data-aos="fade-right">
         <figure class="rbr-about__media">
-          <img src="{{ about_image }}" alt="" loading="lazy">
+          <img src="{{ about_image }}" alt="Atividade Rede ba Rai ho komunidade" loading="lazy">
           <figcaption class="rbr-about__badge"><strong>2001</strong><span data-i18n="about_badge">Servisu ba justisa rai</span></figcaption>
         </figure>
       </div>
-      <div class="col-lg-6" data-aos="fade-left">
+      {% endif %}
+      <div class="{% if about_image %}col-lg-6{% else %}col-lg-9{% endif %}" data-aos="fade-left">
         <p class="rbr-eyebrow" data-i18n="about_eyebrow">Kona-ba ami</p>
         <h2 id="about-title" class="rbr-title rbr-title--bar" data-i18n="about_title">Lian nasionál ida ba justisa rai</h2>
         <p data-i18n="about_p1">Rede ba Rai hari'i iha 12 Marsu 2001 husi organizasaun sosiedade sivíl sira ne'ebé haree istória hanesan akontese iha nasaun tomak: família la iha títulu seguru, komunidade hasai husi sira-nia rai la ho kompensasaun justu, no feto la partisipa iha desizaun kona-ba rai.</p>
@@ -102,8 +125,8 @@
       {% url 'core:activities' as act_url %}
       {% for a in program_areas %}
         <article class="rbr-progcard">
-          <a class="rbr-progcard__media" href="{{ act_url }}{% if a.category %}?kategoria={{ a.category }}{% endif %}" tabindex="-1" aria-hidden="true">
-            <img src="{{ a.image }}" alt="" loading="lazy">
+          <a class="rbr-progcard__media{% if not a.image %} rbr-progcard__media--noimg{% endif %}" href="{{ act_url }}{% if a.category %}?kategoria={{ a.category }}{% endif %}" tabindex="-1" aria-hidden="true">
+            {% if a.image %}<img src="{{ a.image }}" alt="" loading="lazy">{% endif %}
             <span class="rbr-icon rbr-icon--float"><i class="bi {{ a.icon }}"></i></span>
           </a>
           <div class="rbr-progcard__body">
@@ -337,8 +360,8 @@
         <a class="btn rbr-btn-accent mt-2" href="{{ impact.get_absolute_url }}"><span data-i18n="read_story">Lee istória tomak</span></a>
       </div>
       <div class="col-lg-6" data-aos="fade-left">
-        <figure class="rbr-impact__media">
-          <img src="{{ impact_photo }}" alt="" loading="lazy">
+        <figure class="rbr-impact__media{% if not impact_photo %} rbr-impact__media--noimg{% endif %}">
+          {% if impact_photo %}<img src="{{ impact_photo }}" alt="{{ impact.title }}" loading="lazy">{% endif %}
           {% if site.impact_quote %}
             <figcaption class="rbr-impact__quote">
               <i class="bi bi-quote" aria-hidden="true"></i>

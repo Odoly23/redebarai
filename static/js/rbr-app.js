@@ -561,6 +561,23 @@
     });
   }
 
+  /* ── Slider hero: sinkroniza pontu (iha li'ur carousel) + movimentu redusidu ── */
+  var heroSlider = document.getElementById("rbrHeroSlider");
+  if (heroSlider) {
+    var heroDots = $$(".rbr-hero__dots [data-bs-slide-to]");
+    heroSlider.addEventListener("slid.bs.carousel", function (ev) {
+      heroDots.forEach(function (d, i) {
+        var on = i === ev.to;
+        d.classList.toggle("active", on);
+        if (on) d.setAttribute("aria-current", "true"); else d.removeAttribute("aria-current");
+      });
+    });
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      heroSlider.removeAttribute("data-bs-ride");
+      heroSlider.setAttribute("data-bs-interval", "false");
+    }
+  }
+
   /* ── 6b. Limite lista: hatudu item balun de'it, butaun "Haree hotu" ───
      data-limit = desktop, data-limit-sm = ponsel (<768px). Bainhira filtru/buska
      ativu (iha item hidden), limite la aplika atu rezultadu la subar. */

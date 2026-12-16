@@ -1,7 +1,6 @@
 from django.conf import settings
 from django.contrib import messages
 from django.core.cache import cache
-from django.templatetags.static import static
 from django.utils.http import url_has_allowed_host_and_scheme
 from django.core.mail import send_mail
 from django.core.paginator import Paginator
@@ -76,12 +75,32 @@ def _home_context():
     member_list = members or content.known_members()
     site = SiteProfile.load()
     activities = list(_activities()[:12])
-    photo_pool = [p.image.url for a in activities for p in list(a.photos.all())[:1]]
-    photo_pool += [n.image_src for n in NewsPost.objects.filter(is_published=True).exclude(image="", image_url="")[:12]
-                   if n.image_src]
+    # Foto asli de'it (la iha SVG/ilustrasaun): foto atividade → foto notísia.
+    photos = []
+    for a in activities:
+        ph = list(a.photos.all())
+        if ph:
+            photos.append({"src": ph[0].image.url, "caption": ph[0].caption or a.title, "url": a.get_absolute_url()})
+    for n in NewsPost.objects.filter(is_published=True).exclude(image="", image_url="")[:15]:
+        if n.image_src:
+            photos.append({"src": n.image_src, "caption": n.title, "url": n.get_absolute_url()})
 
-    def pick(i, fallback):
-        return photo_pool[i] if i < len(photo_pool) else static(f"img/{fallback}")
+    def pick(i):
+        return photos[i]["src"] if i < len(photos) else ""
+
+    # Slider hero: Slide hero (admin) → foto hero perfil → foto atividade/notísia. Maks. 5.
+    slides = [{"src": s.image.url, "caption": s.title, "credit": s.image_credit, "url": s.button_url}
+              for s in HeroSlide.objects.filter(is_active=True) if s.image]
+    if site.hero_image:
+        slides.append({"src": site.hero_image.url, "caption": "", "credit": "", "url": ""})
+    seen = {x["src"] for x in slides}
+    for p in photos:
+        if len(slides) >= 5:
+            break
+        if p["src"] not in seen:
+            slides.append({**p, "credit": ""})
+            seen.add(p["src"])
+    slides = slides[:5]
 
     used_focus = {f for m in member_list for f in (m["focus"] if isinstance(m, dict) else m.focus)}
     partners = Partner.objects.filter(is_active=True)
@@ -98,12 +117,12 @@ def _home_context():
             (a for a in activities if list(a.photos.all())), None)
 
     return {
-        "hero_image": site.hero_image.url if site.hero_image else pick(0, "placeholder-1.svg"),
-        "about_image": site.about_image.url if site.about_image else pick(1, "placeholder-2.svg"),
+        "hero_slides": slides,
+        "about_image": site.about_image.url if site.about_image else pick(1),
         "stats": content.STATS,
         "values": content.VALUES,
         "programs": content.PROGRAMS,
-        "program_areas": [{**a, "image": pick(i + 2, f"placeholder-{i % 8 + 1}.svg")}
+        "program_areas": [{**a, "image": pick(i + 2)}
                           for i, a in enumerate(content.PROGRAM_AREAS)],
         "membership": content.MEMBERSHIP,
         "tau_matan_duties": content.TAU_MATAN_DUTIES,
@@ -122,8 +141,7 @@ def _home_context():
         "partner_logos": list(partners),
         "partner_fallback": content.MEMBER_ORGS_KNOWN,
         "impact": impact,
-        "impact_photo": (list(impact.photos.all())[0].image.url if impact and list(impact.photos.all())
-                         else static("img/placeholder-4.svg")),
+        "impact_photo": (list(impact.photos.all())[0].image.url if impact and list(impact.photos.all()) else ""),
         "contact_form": ContactForm(),
     }
 
