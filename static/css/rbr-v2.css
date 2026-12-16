@@ -607,3 +607,77 @@ section.rbr-partners { display: block; overflow: hidden; }
   [data-aos] .rbr-title--bar::after, .rbr-title--bar[data-aos]::after { transform: none !important; }
 }
 .no-js .rbr-title--bar::after, .aos-off .rbr-title--bar::after { transform: none !important; }
+
+/* Pájina erru 404 */
+.rbr-errorpage { min-height: 60vh; display: flex; align-items: center; }
+.rbr-errorpage__code { font-family: var(--rbr-font-display); font-weight: 800; font-size: clamp(4rem, 18vw, 7rem); line-height: 1; color: var(--rbr-sand); margin: 0; -webkit-text-stroke: 2px var(--rbr-earth); }
+
+/* ==========================================================================
+   v3 — limite lista no tratamentu "editoriál" (la'ós template)
+   ========================================================================== */
+:root { --rbr-radius: 8px; --rbr-radius-lg: 10px; }
+
+/* Limite: item liu hatudu bainhira klik "Haree hotu" */
+.is-over { display: none !important; }
+.rbr-more { text-align: center; margin: 1.5rem 0 0; }
+.rbr-more[hidden] { display: none; }
+.rbr-seeall { margin: 1.25rem 0 0; font-weight: 700; font-size: .95rem; color: var(--rbr-muted); }
+.rbr-seeall a { color: var(--rbr-green); text-underline-offset: 3px; }
+
+/* Tipografia: label ki'ik sentence case, la'ós MAIÚSKULA ho espasu */
+.rbr-eyebrow { text-transform: none; letter-spacing: 0; font-size: .95rem; font-family: var(--rbr-font-body); }
+.rbr-hero__kicker { margin: 0; font-weight: 600; font-size: .98rem; color: #F6C28B; }
+.rbr-subtitle--sm { text-transform: none; letter-spacing: 0; font-size: 1.05rem; text-align: left; }
+
+/* Kabesa seksaun: hatuur ba karuk, lede iha sorin (desktop) */
+.rbr-sechead { text-align: left; max-width: none; margin: 0 0 clamp(1.75rem, 5vw, 2.5rem); }
+.rbr-sechead > p:last-child { max-width: 62ch; }
+@media (min-width: 992px) {
+  .rbr-sechead { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 3rem; align-items: end; }
+  .rbr-sechead .rbr-title { margin-bottom: 0; }
+  .rbr-sechead > p:last-child { margin-bottom: .35rem; }
+}
+.rbr-subtitle { text-align: left; }
+.rbr-values__list { justify-content: flex-start; }
+.rbr-chips--center { justify-content: flex-start; }
+
+/* Kartaun: liña fina, la iha sombra/hover saltu (fatin hotu hanesan = sente template) */
+.rbr-pillar, .rbr-vmcard, .rbr-mcard, .rbr-dcard, .rbr-kind, .rbr-progcard, .rbr-ncard, .rbr-formcard,
+.rbr-filterbox, .rbr-person, .rbr-logogrid li > * { box-shadow: none; border-radius: var(--rbr-radius); }
+.rbr-pillar:hover, .rbr-vmcard:hover, .rbr-mcard:hover, .rbr-dcard:hover, .rbr-kind:hover,
+.rbr-progcard:hover, .rbr-ncard:hover, .rbr-logogrid li > *:hover { transform: none; box-shadow: none; }
+.rbr-progcard, .rbr-ncard { border: 1px solid var(--rbr-line); }
+.rbr-progcard__media img { border-radius: 0; }
+.rbr-pillar { border-top: 3px solid var(--rbr-green); }
+.rbr-pillar:nth-child(n) .rbr-icon { width: 40px; height: 40px; font-size: 1.1rem; }
+.rbr-mcard:hover .rbr-mcard__mark { background: #F1EADF; color: var(--rbr-green); }
+.rbr-ncard:hover .rbr-ncard__title a, .rbr-dcard h3 a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.rbr-progcard--cta { background: var(--rbr-green); border-color: var(--rbr-green); }
+.rbr-ncard__cat { border-radius: 4px; }
+
+/* Testu naruk la estraga layout: limita liña */
+.rbr-ncard__title, .rbr-dcard h3 { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
+.rbr-ncard__excerpt, .rbr-progcard__body p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; overflow: hidden; }
+.rbr-dcard p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+.rbr-mcard__name { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+.rbr-ncard--feature .rbr-ncard__excerpt { -webkit-line-clamp: 5; line-clamp: 5; }
+.rbr-ncard__title { overflow-wrap: anywhere; }
+
+/* Lista notísia (pájina /notisia/) */
+.rbr-newsgrid--list { margin-bottom: 1rem; }
+.rbr-newsgrid--list .rbr-ncard__title { font-size: 1.05rem; }
+
+/* Artigu: imajen husi WordPress uluk + testu naruk */
+.rbr-article__body img { max-width: 100%; height: auto; border-radius: var(--rbr-radius); margin: .5rem 0; }
+.rbr-article__body { overflow-wrap: anywhere; }
+.rbr-article__body table { display: block; overflow-x: auto; }
+.rbr-article__lede { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; line-clamp: 4; overflow: hidden; }
+.rbr-filterbox__label { text-transform: none; letter-spacing: 0; font-family: var(--rbr-font-body); font-size: .85rem; }
+/* Sekretariadu: kolom 2 iha ponsel (kartaun la naruk liu) */
+@media (max-width: 575.98px) {
+  .rbr-team { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: .6rem !important; }
+  .rbr-person { padding: 1rem .6rem !important; }
+  .rbr-person__name { font-size: .9rem; }
+  .rbr-person__role { font-size: .75rem; }
+  .rbr-person__actions a { width: 36px; height: 36px; }
+}

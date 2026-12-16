@@ -1,0 +1,14 @@
+# systemd (VPS) — /etc/systemd/system/redebarai.service ; systemctl enable --now redebarai
+[Unit]
+Description=Rede ba Rai (Django + gunicorn)
+After=network.target
+
+[Service]
+User=www-data
+WorkingDirectory=/srv/redebarai
+EnvironmentFile=/srv/redebarai/.env
+ExecStart=/srv/redebarai/.venv/bin/gunicorn config.wsgi:application --bind 127.0.0.1:8001 --workers 3 --timeout 60
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

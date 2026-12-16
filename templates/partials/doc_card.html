@@ -10,7 +10,7 @@
         {% for l in langs %}<li>{{ l }}</li>{% endfor %}
       </ul>
       {% if url %}
-        <a class="rbr-doc__dl" href="{{ url }}" download><i class="bi bi-download" aria-hidden="true"></i> <span data-i18n="download">Download PDF</span></a>
+        <a class="rbr-doc__dl" href="{{ url }}" target="_blank" rel="noopener"><i class="bi bi-download" aria-hidden="true"></i> <span data-i18n="download">Download PDF</span></a>
       {% else %}
         <span class="rbr-doc__soon" data-i18n="soon">Sei publika</span>
       {% endif %}

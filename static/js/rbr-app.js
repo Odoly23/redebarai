@@ -311,7 +311,7 @@
   /* Kamus v2 (tema WordPress tuir referénsia) */
   var V2 = {
     id: {
-      members_note: "Daftar sebagian. Sekretariat akan melengkapi direktori 24 anggota.", all_activities: "Semua kegiatan", all_docs: "Semua publikasi", all_partners: "Lihat semua mitra", hero_badge: "Jaringan nasional sejak 2001", hero_title: "Tanah yang aman, masa depan yang baik bagi Timor-Leste",
+      show_all_members: "Lihat semua anggota", show_more_news: "Lihat berita lainnya", show_more_docs: "Lihat publikasi lainnya", show_less: "Tampilkan lebih sedikit", e404_title: "Halaman ini tidak ditemukan", e404_p: "Halaman ini sudah dipindah atau tidak ada. Mulai lagi dari beranda atau cari berita.", e404_home: "Kembali ke beranda", news_none: "Belum ada berita. Sekretariat akan menerbitkan kegiatan baru di sini.", act_see_news: "Lihat berita dari lapangan", members_note: "Daftar sebagian. Sekretariat akan melengkapi direktori 24 anggota.", all_activities: "Semua kegiatan", all_docs: "Semua publikasi", all_partners: "Lihat semua mitra", hero_badge: "Jaringan nasional sejak 2001", hero_title: "Tanah yang aman, masa depan yang baik bagi Timor-Leste",
       cta_work: "Lihat kerja kami", cta_report: "Baca laporan terbaru", cta_join: "Bergabung", nav_contact: "Kontak", nav_home: "Beranda", bb_news: "Berita",
       about_badge: "Bekerja untuk keadilan tanah", about_eyebrow: "Tentang kami", about_title: "Satu suara nasional untuk keadilan tanah",
       about_p1: "Rede ba Rai didirikan pada 12 Maret 2001 oleh organisasi masyarakat sipil yang melihat kisah yang sama terulang di seluruh negeri: keluarga tanpa sertifikat yang aman, komunitas yang digusur tanpa kompensasi adil, dan perempuan yang tidak dilibatkan dalam keputusan tentang tanah.",
@@ -339,7 +339,7 @@
       quick_links: "Tautan cepat", footer_about: "Jaringan advokasi nasional dari 24 organisasi masyarakat sipil untuk hak atas tanah, hak atas tempat tinggal dan keadilan sosial di Timor-Leste, sejak 12 Maret 2001.", rights: "Hak cipta dilindungi."
     },
     pt: {
-      members_note: "Lista parcial. O secretariado vai completar o diretório dos 24 membros.", all_activities: "Todas as atividades", all_docs: "Todas as publicações", all_partners: "Ver todos os parceiros", hero_badge: "Rede nacional desde 2001", hero_title: "Terra segura, um futuro melhor para Timor-Leste",
+      show_all_members: "Ver todos os membros", show_more_news: "Ver mais notícias", show_more_docs: "Ver mais publicações", show_less: "Mostrar menos", e404_title: "Não encontrámos esta página", e404_p: "A página mudou ou não existe. Volte ao início ou procure nas notícias.", e404_home: "Voltar ao início", news_none: "Ainda não há notícias. O secretariado vai publicar novas atividades aqui.", act_see_news: "Ver notícias do terreno", members_note: "Lista parcial. O secretariado vai completar o diretório dos 24 membros.", all_activities: "Todas as atividades", all_docs: "Todas as publicações", all_partners: "Ver todos os parceiros", hero_badge: "Rede nacional desde 2001", hero_title: "Terra segura, um futuro melhor para Timor-Leste",
       cta_work: "Conheça o nosso trabalho", cta_report: "Ler o relatório mais recente", cta_join: "Junte-se a nós", nav_contact: "Contacto", nav_home: "Início", bb_news: "Notícias",
       about_badge: "A trabalhar pela justiça da terra", about_eyebrow: "Sobre nós", about_title: "Uma voz nacional pela justiça da terra",
       about_p1: "A Rede ba Rai foi fundada a 12 de março de 2001 por organizações da sociedade civil que viam a mesma história repetir-se em todo o país: famílias sem título seguro, comunidades despejadas sem compensação justa e mulheres excluídas das decisões sobre a terra.",
@@ -367,7 +367,7 @@
       quick_links: "Ligações rápidas", footer_about: "Rede nacional de advocacia com 24 organizações da sociedade civil pelos direitos à terra e à habitação e pela justiça social em Timor-Leste, desde 12 de março de 2001.", rights: "Todos os direitos reservados."
     },
     en: {
-      members_note: "Partial list. The secretariat will complete the directory of all 24 members.", all_activities: "All activities", all_docs: "All publications", all_partners: "See all partners", hero_badge: "National network since 2001", hero_title: "Secure land, a brighter future for Timor-Leste",
+      show_all_members: "See all members", show_more_news: "See more news", show_more_docs: "See more publications", show_less: "Show less", e404_title: "We couldn't find this page", e404_p: "This page has moved or no longer exists. Start again from the home page or browse the news.", e404_home: "Back to home", news_none: "No news yet. The secretariat will publish new activities here.", act_see_news: "See news from the field", members_note: "Partial list. The secretariat will complete the directory of all 24 members.", all_activities: "All activities", all_docs: "All publications", all_partners: "See all partners", hero_badge: "National network since 2001", hero_title: "Secure land, a brighter future for Timor-Leste",
       cta_work: "See our work", cta_report: "Read our latest report", cta_join: "Join us", nav_contact: "Contact", nav_home: "Home", bb_news: "News",
       about_badge: "Working for land justice", about_eyebrow: "About us", about_title: "A national voice for land justice",
       about_p1: "Rede ba Rai was founded on 12 March 2001 by civil society organisations that saw the same story repeating across the country: families without secure title, communities evicted without fair compensation, and women left out of decisions about land.",
@@ -549,6 +549,7 @@
       });
       var c = $("[data-dir-count]", dir); if (c) c.textContent = shown;
       var e = $("[data-dir-empty]", dir); if (e) e.hidden = shown > 0;
+      if (window.rbrRefreshLimits) window.rbrRefreshLimits();
     };
     focusBtns.forEach(function (b) {
       b.addEventListener("click", function () { state.focus = b.getAttribute("data-dir-focus"); pressGroup(focusBtns, b); applyDir(); });
@@ -559,6 +560,48 @@
       b.addEventListener("click", function () { state.muni = b.getAttribute("data-dir-muni-btn"); pressGroup(muniBtns, b); applyDir(); });
     });
   }
+
+  /* ── 6b. Limite lista: hatudu item balun de'it, butaun "Haree hotu" ───
+     data-limit = desktop, data-limit-sm = ponsel (<768px). Bainhira filtru/buska
+     ativu (iha item hidden), limite la aplika atu rezultadu la subar. */
+  var mqSm = window.matchMedia("(max-width: 767.98px)");
+  var currentLang = function () { return document.documentElement.getAttribute("data-lang") || "tet"; };
+  var refreshLimits = function () {
+    $$("[data-limit],[data-limit-sm]").forEach(function (box) {
+      var attr = mqSm.matches && box.hasAttribute("data-limit-sm") ? "data-limit-sm" : "data-limit";
+      var n = box.hasAttribute(attr) ? parseInt(box.getAttribute(attr), 10) : Infinity;
+      var kids = Array.prototype.slice.call(box.children);
+      var filtering = kids.some(function (c) { return c.hidden; });
+      var expanded = box.classList.contains("is-expanded");
+      var over = 0;
+      kids.forEach(function (c, i) {
+        var hide = !filtering && !expanded && i >= n;
+        c.classList.toggle("is-over", hide);
+        if (hide) over++;
+      });
+      var btn = $('[data-limit-more="' + box.id + '"]');
+      if (btn) {
+        var wrap = btn.parentElement;
+        wrap.hidden = filtering || (over === 0 && !expanded) || kids.length <= n;
+        btn.setAttribute("aria-expanded", expanded ? "true" : "false");
+      }
+    });
+  };
+  $$("[data-limit-more]").forEach(function (btn) {
+    var box = document.getElementById(btn.getAttribute("data-limit-more"));
+    if (!box) return;
+    var label = btn.innerHTML;
+    btn.addEventListener("click", function () {
+      var open = box.classList.toggle("is-expanded");
+      btn.innerHTML = open ? '<span data-i18n="show_less">' + (DICT[currentLang()] && DICT[currentLang()].show_less || "Hatudu uitoan") + "</span>" : label;
+      refreshLimits();
+      if (!open) box.scrollIntoView({ block: "start", behavior: "smooth" });
+      if (window.AOS) window.AOS.refresh();
+    });
+  });
+  if (mqSm.addEventListener) mqSm.addEventListener("change", refreshLimits);
+  window.rbrRefreshLimits = refreshLimits;
+  refreshLimits();
 
   /* ── 7. Filtru publikasaun (uma pájina) ─────────────────────────────── */
   var docBtns = $$("[data-doc-cat]");
@@ -572,6 +615,7 @@
       });
       var e = $("[data-doc-empty]"); if (e) e.hidden = shown > 0;
       pressGroup(docBtns, b);
+      refreshLimits();
     });
   });
 
@@ -591,6 +635,7 @@
         if (ok) shown++;
       });
       var e = $("[data-news-empty]"); if (e) e.hidden = shown > 0;
+      refreshLimits();
     };
     if (newsInput) newsInput.addEventListener("input", function () { newsState.q = norm(newsInput.value.trim()); applyNews(); });
     newsBtns.forEach(function (b) {

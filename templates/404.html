@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Pájina la iha — Rede ba Rai{% endblock %}
+{% block content %}
+<section class="rbr-sec rbr-errorpage">
+  <div class="container">
+    <p class="rbr-errorpage__code">404</p>
+    <h1 class="rbr-title" data-i18n="e404_title">Ami la hetan pájina ne'e</h1>
+    <p data-i18n="e404_p">Pájina ne'e muda ona ka la iha. Hahú fali husi uma pájina ka buka notísia.</p>
+    <p class="d-flex flex-wrap gap-2 mt-4">
+      <a class="btn rbr-btn-accent" href="{% url 'core:home' %}" data-i18n="e404_home">Fila ba uma pájina</a>
+      <a class="btn rbr-btn-outline" href="{% url 'core:news' %}" data-i18n="nav_news">Notísia</a>
+    </p>
+  </div>
+</section>
+{% endblock %}

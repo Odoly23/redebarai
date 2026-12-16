@@ -15,11 +15,8 @@
       {% for activity in page_obj %}
         {% include "partials/activity_card.html" with a=activity fallback=False %}
       {% empty %}
-        {% for activity in fallback_activities %}
-          {% include "partials/activity_card.html" with a=activity fallback=True %}
-        {% empty %}
-          <p class="rbr-empty" data-i18n="act_empty">Seidauk iha atividade iha kategoria ne'e.</p>
-        {% endfor %}
+        <p class="rbr-empty"><span data-i18n="act_empty">Seidauk iha atividade iha kategoria ne'e.</span>
+          <a href="{% url 'core:news' %}" data-i18n="act_see_news">Haree notísia husi terenu</a></p>
       {% endfor %}
     </div>
     {% include "partials/pagination.html" %}

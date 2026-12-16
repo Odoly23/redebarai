@@ -1,5 +1,5 @@
 {# Kartaun publikasaun (uma pájina). Parámetru: title, cat, cat_label, summary, langs, url, date, aos_delay #}
-<article class="rbr-dcard" data-cat="{{ cat }}" data-aos="fade-up"{% if aos_delay %} data-aos-delay="{{ aos_delay }}"{% endif %}>
+<article class="rbr-dcard" data-cat="{{ cat }}">
   <span class="rbr-dcard__icon" aria-hidden="true"><i class="bi bi-file-earmark-text"></i><small>PDF</small></span>
   <div class="rbr-dcard__body">
     <p class="rbr-dcard__meta"><span>{{ cat_label }}</span> {% for l in langs %}<span class="rbr-langtag">{{ l }}</span>{% endfor %}</p>

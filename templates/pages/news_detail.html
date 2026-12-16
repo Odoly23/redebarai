@@ -18,7 +18,7 @@
     <header class="rbr-article__head">
       <p class="rbr-news__meta">{% if post.category %}<span class="rbr-tag">{{ post.category }}</span> {% endif %}<time datetime="{{ post.published_on|date:'Y-m-d' }}">{{ post.published_on|date:"d/m/Y" }}</time>{% if post.municipality %}, {{ post.municipality }}{% endif %}</p>
       <h1 class="rbr-article__title">{{ post.title }}</h1>
-      <p class="rbr-article__lede">{{ post.excerpt }}</p>
+      {% if not post.wp_id %}<p class="rbr-article__lede">{{ post.excerpt }}</p>{% endif %}
     </header>
     {% if post.image_src %}<img src="{{ post.image_src }}" alt="" class="rbr-article__img">{% endif %}
     <div class="rbr-article__body">{{ post.body|richtext }}</div>

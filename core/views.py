@@ -44,7 +44,7 @@ def _safe_next(request, default):
     return default
 
 
-def _news_feed(limit=7):
+def _news_feed(limit=5):
     """Atividade + Notísia kahur, foun liu uluk. Kartaun dahuluk (boot) presiza foto."""
     items = []
     for a in _activities()[:limit]:
@@ -77,6 +77,8 @@ def _home_context():
     site = SiteProfile.load()
     activities = list(_activities()[:12])
     photo_pool = [p.image.url for a in activities for p in list(a.photos.all())[:1]]
+    photo_pool += [n.image_src for n in NewsPost.objects.filter(is_published=True).exclude(image="", image_url="")[:12]
+                   if n.image_src]
 
     def pick(i, fallback):
         return photo_pool[i] if i < len(photo_pool) else static(f"img/{fallback}")
@@ -112,9 +114,7 @@ def _home_context():
         "focus_labels": content.FOCUS_LABELS,
         "news_feed": feed,
         "news_categories": sorted({(i["cat"], i["cat_label"]) for i in feed}, key=lambda x: x[1]),
-        "fallback_activities": [] if feed else content.FALLBACK_ACTIVITIES,
-        "documents": Document.objects.filter(is_published=True).order_by("-id")[:6],  # foun liu iha website
-        "fallback_documents": content.FALLBACK_DOCUMENTS,
+        "documents": Document.objects.filter(is_published=True).order_by("-id")[:5],  # foun liu iha website
         "document_categories": Document.Category.choices,
         "land_law": content.LAND_LAW,
         "secretariat": content.SECRETARIAT,
@@ -187,7 +187,6 @@ def activities(request):
         "page_obj": page,
         "categories": Activity.Category.choices,
         "current": current,
-        "fallback_activities": content.FALLBACK_ACTIVITIES if not Activity.objects.exists() else [],
     })
 
 

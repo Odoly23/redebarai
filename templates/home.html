@@ -10,11 +10,11 @@
   <div class="rbr-hero__bg" aria-hidden="true"><img src="{{ hero_image }}" alt="" fetchpriority="high"></div>
   <div class="container rbr-hero__inner">
     <div class="rbr-hero__content">
-      <p class="rbr-pill" data-aos="fade-up"><span class="rbr-dot" aria-hidden="true"></span> <span data-i18n="hero_badge">Rede nasionál dezde 2001</span></p>
+      <p class="rbr-hero__kicker" data-aos="fade-up" data-i18n="hero_badge">Rede nasionál dezde 2001</p>
       <h1 id="hero-title" class="rbr-hero__title" data-aos="fade-up" data-aos-delay="100" data-i18n="hero_title">Rai seguru, futuru di'ak ba Timor-Leste</h1>
       <p class="rbr-hero__lead" data-aos="fade-up" data-aos-delay="200" data-i18n="vision">Povu Timor-Leste ne’ebé moris nafatin ho direitu no asesu ba rai no hela fatin ne’ebé maka justu no sustentavel.</p>
       <div class="rbr-hero__cta" data-aos="fade-up" data-aos-delay="300">
-        <a class="btn rbr-btn-accent btn-lg" href="#programa"><span data-i18n="cta_work">Haree ami-nia servisu</span> <i class="bi bi-arrow-right rbr-arrow" aria-hidden="true"></i></a>
+        <a class="btn rbr-btn-accent btn-lg" href="#programa"><span data-i18n="cta_work">Haree ami-nia servisu</span> <i class="bi bi-arrow-down-short" aria-hidden="true"></i></a>
         <a class="btn rbr-btn-outline-light btn-lg" href="#publikasaun"><span data-i18n="cta_report">Lee relatóriu foun</span></a>
       </div>
     </div>
@@ -27,7 +27,7 @@
   <div class="container">
     <ul class="rbr-statband__grid">
       {% for s in stats %}
-        <li data-aos="zoom-in" data-aos-delay="{% widthratio forloop.counter0 1 100 %}">
+        <li>
           <span class="rbr-statband__num"><span data-count="{{ s.value }}">{{ s.value }}</span>{{ s.suffix }}</span>
           <span class="rbr-statband__label" data-i18n="{{ s.key }}">{{ s.label }}</span>
         </li>
@@ -68,12 +68,11 @@
       </div>
     </div>
 
-    <h3 class="rbr-subtitle" data-aos="fade-up" data-i18n="pillars_title">Pilar tolu</h3>
+    <h3 class="rbr-subtitle" data-i18n="pillars_title">Pilar tolu</h3>
     <div class="row g-3 g-lg-4">
       {% for p in programs %}
         <div class="col-md-4">
-          <article class="rbr-pillar h-100" data-aos="fade-up" data-aos-delay="{% widthratio forloop.counter0 1 120 %}">
-            <span class="rbr-pillar__num" aria-hidden="true">0{{ forloop.counter }}</span>
+          <article class="rbr-pillar h-100">
             <span class="rbr-icon"><i class="bi {{ p.icon }}" aria-hidden="true"></i></span>
             <h4 data-i18n="prog_{{ p.id }}">{{ p.title }}</h4>
             <p data-i18n="prog_{{ p.id }}_s">{{ p.summary }}</p>
@@ -83,7 +82,7 @@
       {% endfor %}
     </div>
 
-    <div class="rbr-values" data-aos="fade-up">
+    <div class="rbr-values">
       <h3 class="rbr-subtitle" data-i18n="values_title">Valor 9 ne'ebé matadalan ami</h3>
       <ul class="rbr-values__list">
         {% for v in values %}<li title="{{ v.1 }}"><span data-i18n="value{{ forloop.counter }}">{{ v.0 }}</span></li>{% endfor %}
@@ -96,14 +95,13 @@
 <section id="programa" class="rbr-sec rbr-sec--sand" aria-labelledby="prog-title">
   <div class="container">
     <header class="rbr-sechead" data-aos="fade-up">
-      <p class="rbr-eyebrow" data-i18n="prog_eyebrow">Ami-nia servisu</p>
-      <h2 id="prog-title" class="rbr-title rbr-title--bar rbr-title--center" data-i18n="prog_title">Programa ne'ebé proteje rai no uma</h2>
+      <h2 id="prog-title" class="rbr-title rbr-title--bar" data-i18n="prog_title">Programa ne'ebé proteje rai no uma</h2>
       <p data-i18n="prog_lede">Husi enkontru iha suku to'o debate polítika nasionál, ami-nia programa liga lian komunidade ho desizór sira.</p>
     </header>
     <div class="rbr-progrid">
       {% url 'core:activities' as act_url %}
       {% for a in program_areas %}
-        <article class="rbr-progcard" data-aos="fade-up" data-aos-delay="{% cycle 0 100 200 %}">
+        <article class="rbr-progcard">
           <a class="rbr-progcard__media" href="{{ act_url }}{% if a.category %}?kategoria={{ a.category }}{% endif %}" tabindex="-1" aria-hidden="true">
             <img src="{{ a.image }}" alt="" loading="lazy">
             <span class="rbr-icon rbr-icon--float"><i class="bi {{ a.icon }}"></i></span>
@@ -111,15 +109,15 @@
           <div class="rbr-progcard__body">
             <h3 data-i18n="area{{ forloop.counter }}">{{ a.title }}</h3>
             <p data-i18n="area{{ forloop.counter }}_t">{{ a.text }}</p>
-            <a class="rbr-link" href="{{ act_url }}{% if a.category %}?kategoria={{ a.category }}{% endif %}"><span data-i18n="learn_more">Lee liu</span> <i class="bi bi-arrow-right rbr-arrow" aria-hidden="true"></i></a>
+            <a class="rbr-link" href="{{ act_url }}{% if a.category %}?kategoria={{ a.category }}{% endif %}"><span data-i18n="learn_more">Lee liu</span></a>
           </div>
         </article>
       {% endfor %}
-      <article class="rbr-progcard rbr-progcard--cta" data-aos="fade-up" data-aos-delay="200">
+      <article class="rbr-progcard rbr-progcard--cta">
         <div class="rbr-progcard__body">
           <h3 data-i18n="join_title">Tama ba movimentu justisa rai</h3>
           <p data-i18n="join_p">Komunidade, ONG, doadór ka voluntáriu — ami hakarak rona husi ita.</p>
-          <a class="btn rbr-btn-accent" href="#kontaktu"><span data-i18n="cta_join">Hamutuk ho Ami</span> <i class="bi bi-arrow-right rbr-arrow" aria-hidden="true"></i></a>
+          <a class="btn rbr-btn-accent" href="#kontaktu"><span data-i18n="cta_join">Hamutuk ho Ami</span></a>
         </div>
       </article>
     </div>
@@ -130,13 +128,12 @@
 <section id="membru" class="rbr-sec" aria-labelledby="mem-title">
   <div class="container">
     <header class="rbr-sechead" data-aos="fade-up">
-      <p class="rbr-eyebrow" data-i18n="mem_eyebrow">Ami-nia membru</p>
-      <h2 id="mem-title" class="rbr-title rbr-title--bar rbr-title--center" data-i18n="mem_title">Organizasaun 24, rede ida</h2>
+      <h2 id="mem-title" class="rbr-title rbr-title--bar" data-i18n="mem_title">Organizasaun 24, rede ida</h2>
       <p data-i18n="mem_lede">Filtra organizasaun membru tuir munisípiu no área fokus.</p>
     </header>
 
     <div class="rbr-dir" data-directory>
-      <div class="rbr-filterbox" data-aos="fade-up">
+      <div class="rbr-filterbox">
         {% if member_municipalities %}
           <p class="rbr-filterbox__label" data-i18n="municipality">Munisípiu</p>
           <div class="rbr-chips" role="group" aria-label="Munisípiu">
@@ -152,9 +149,9 @@
       </div>
       <p class="rbr-dir__count" aria-live="polite"><span data-i18n="showing">Hatudu</span> <strong data-dir-count>{{ members|length }}</strong> / {{ members|length }} <span data-i18n="members_shown">membru</span></p>
 
-      <ul class="rbr-members">
+      <ul class="rbr-members" data-limit="8" data-limit-sm="6" id="lista-membru">
         {% for m in members %}
-          <li class="rbr-mcard" data-focus="{{ m.focus|join:' ' }}" data-muni="{{ m.municipality }}" data-aos="zoom-in" data-aos-delay="{% cycle 0 60 120 180 %}">
+          <li class="rbr-mcard" data-focus="{{ m.focus|join:' ' }}" data-muni="{{ m.municipality }}">
             {% if m.logo %}
               <img class="rbr-mcard__logo" src="{{ m.logo.url }}" alt="" loading="lazy">
             {% else %}
@@ -168,6 +165,7 @@
           </li>
         {% endfor %}
       </ul>
+      <p class="rbr-more"><button type="button" class="btn rbr-btn-outline" data-limit-more="lista-membru" aria-controls="lista-membru" aria-expanded="false"><span data-i18n="show_all_members">Haree membru hotu</span> ({{ members|length }})</button></p>
       <p class="rbr-empty" data-dir-empty hidden data-i18n="dir_empty">La iha membru ne'ebé tuir filtru ne'e.</p>
       {% if not members_real %}<p class="rbr-note small text-center mt-3" data-i18n="members_note">Lista parsiál. Sekretariadu sei kompleta diretóriu membru 24.</p>{% endif %}
     </div>
@@ -175,7 +173,7 @@
     <div class="row g-3 g-lg-4 mt-3">
       {% for t in membership %}
         <div class="col-md-4">
-          <article class="rbr-kind h-100" data-aos="fade-up" data-aos-delay="{% widthratio forloop.counter0 1 100 %}">
+          <article class="rbr-kind h-100">
             <span class="rbr-icon rbr-icon--soft"><i class="bi {{ t.icon }}" aria-hidden="true"></i></span>
             <h3 data-i18n="kind_{{ t.key }}">{{ t.title }}</h3>
             <p data-i18n="kind_{{ t.key }}_t">{{ t.text }}</p>
@@ -183,7 +181,7 @@
         </div>
       {% endfor %}
     </div>
-    <div class="rbr-taumatan" data-aos="zoom-in-up">
+    <div class="rbr-taumatan">
       <span class="rbr-icon rbr-icon--accent"><i class="bi bi-eye" aria-hidden="true"></i></span>
       <div>
         <h3>Ekipa Tau Matan</h3>
@@ -201,12 +199,11 @@
 <section id="notisia" class="rbr-sec rbr-sec--sand" aria-labelledby="news-title">
   <div class="container">
     <header class="rbr-sechead" data-aos="fade-up">
-      <p class="rbr-eyebrow" data-i18n="news_eyebrow">Notísia &amp; atualizasaun</p>
-      <h2 id="news-title" class="rbr-title rbr-title--bar rbr-title--center" data-i18n="news_title">Foun husi terenu</h2>
+      <h2 id="news-title" class="rbr-title rbr-title--bar" data-i18n="news_title">Foun husi terenu</h2>
       <p data-i18n="news_lede">Workshop, komunikadu imprensa no advokasia husi ami-nia rede.</p>
     </header>
 
-    <div class="rbr-newsbar" data-aos="fade-up">
+    <div class="rbr-newsbar">
       <label class="rbr-searchbox">
         <i class="bi bi-search" aria-hidden="true"></i>
         <span class="visually-hidden" data-i18n="search_news">Buka notísia</span>
@@ -218,9 +215,9 @@
       </div>
     </div>
 
-    <div class="rbr-newsgrid" data-news-list>
+    <div class="rbr-newsgrid" data-news-list data-limit-sm="3" id="lista-notisia">
       {% for n in news_feed %}
-        <article class="rbr-ncard{% if forloop.first %} rbr-ncard--feature{% endif %}" data-cat="{{ n.cat }}" data-search="{{ n.title|lower }} {{ n.excerpt|lower|truncatewords:40 }} {{ n.place|lower }}" data-aos="fade-up" data-aos-delay="{% cycle 0 80 160 %}">
+        <article class="rbr-ncard{% if forloop.first %} rbr-ncard--feature{% endif %}" data-cat="{{ n.cat }}" data-search="{{ n.title|lower }} {{ n.excerpt|lower|truncatewords:40 }} {{ n.place|lower }}">
           <a class="rbr-ncard__media" href="{{ n.url }}" tabindex="-1" aria-hidden="true">
             {% if n.image %}<img src="{{ n.image }}" alt="" loading="lazy">{% else %}<span class="rbr-ncard__ph"><i class="bi bi-newspaper"></i></span>{% endif %}
             <span class="rbr-ncard__cat">{{ n.cat_label }}</span>
@@ -232,27 +229,16 @@
             </p>
             <h3 class="rbr-ncard__title"><a href="{{ n.url }}">{{ n.title }}</a></h3>
             <p class="rbr-ncard__excerpt">{% if forloop.first %}{{ n.excerpt|truncatewords:40 }}{% else %}{{ n.excerpt|truncatewords:22 }}{% endif %}</p>
-            <span class="rbr-link"><span data-i18n="read_more">Lee kompletu</span> <i class="bi bi-arrow-right rbr-arrow" aria-hidden="true"></i></span>
+            <span class="rbr-link"><span data-i18n="read_more">Lee kompletu</span></span>
           </div>
         </article>
       {% empty %}
-        {% for f in fallback_activities %}
-          <article class="rbr-ncard{% if forloop.first %} rbr-ncard--feature{% endif %}" data-cat="" data-search="{{ f.title|lower }}" data-aos="fade-up">
-            <span class="rbr-ncard__media"><img src="{% static f.photos.0.0 %}" alt="" loading="lazy"><span class="rbr-ncard__cat">{{ f.category }}</span></span>
-            <div class="rbr-ncard__body">
-              <p class="rbr-ncard__meta"><span><i class="bi bi-geo-alt" aria-hidden="true"></i> {{ f.suku }}, {{ f.municipality }}</span><span class="rbr-tag rbr-tag--sample" data-i18n="sample">Ezemplu</span></p>
-              <h3 class="rbr-ncard__title">{{ f.title }}</h3>
-              <p class="rbr-ncard__excerpt">{{ f.findings }}</p>
-            </div>
-          </article>
-        {% endfor %}
+        <p class="rbr-empty" data-i18n="news_none">Seidauk iha notísia. Sekretariadu sei publika atividade foun iha ne'e.</p>
       {% endfor %}
     </div>
     <p class="rbr-empty text-center" data-news-empty hidden data-i18n="news_empty">La iha notísia ne'ebé tuir buska ne'e.</p>
-    <div class="d-flex flex-wrap justify-content-center gap-2 mt-4" data-aos="fade-up">
-      <a class="btn rbr-btn-outline" href="{% url 'core:activities' %}"><span data-i18n="all_activities">Atividade hotu</span> <i class="bi bi-arrow-right rbr-arrow" aria-hidden="true"></i></a>
-      <a class="btn rbr-btn-outline" href="{% url 'core:news' %}"><span data-i18n="archive">Haree arkivu tomak</span> <i class="bi bi-arrow-right rbr-arrow" aria-hidden="true"></i></a>
-    </div>
+    <p class="rbr-more"><button type="button" class="btn rbr-btn-outline" data-limit-more="lista-notisia" aria-controls="lista-notisia" aria-expanded="false" data-i18n="show_more_news">Haree notísia barak liu</button></p>
+    <p class="rbr-seeall"><a href="{% url 'core:news' %}" data-i18n="archive">Haree arkivu tomak</a> <span aria-hidden="true">/</span> <a href="{% url 'core:activities' %}" data-i18n="all_activities">Atividade hotu</a></p>
   </div>
 </section>
 
@@ -260,17 +246,16 @@
 <section id="publikasaun" class="rbr-sec" aria-labelledby="pub-title">
   <div class="container">
     <header class="rbr-sechead" data-aos="fade-up">
-      <p class="rbr-eyebrow" data-i18n="pub_eyebrow">Rekursu &amp; publikasaun</p>
-      <h2 id="pub-title" class="rbr-title rbr-title--bar rbr-title--center" data-i18n="pub_title">Download relatóriu no matadalan</h2>
+      <h2 id="pub-title" class="rbr-title rbr-title--bar" data-i18n="pub_title">Download relatóriu no matadalan</h2>
       <p data-i18n="pub_lede">Materiál gratuitu ba komunidade, advogadu, jornalista no desizór polítika.</p>
     </header>
-    <div class="rbr-chips rbr-chips--center mb-4" role="group" aria-label="Tipu" data-aos="fade-up">
+    <div class="rbr-chips rbr-chips--center mb-4" role="group" aria-label="Tipu">
       <button type="button" class="rbr-chip is-active" data-doc-cat="all" aria-pressed="true" data-i18n="all_types">Tipu hotu</button>
       <button type="button" class="rbr-chip" data-doc-cat="lei" aria-pressed="false" data-i18n="doc_law">Rezumu lei</button>
       {% for key, label in document_categories %}<button type="button" class="rbr-chip" data-doc-cat="{{ key }}" aria-pressed="false">{{ label }}</button>{% endfor %}
     </div>
-    <div class="rbr-docgrid" data-doc-list>
-      <article class="rbr-dcard" data-cat="lei" data-aos="fade-up">
+    <div class="rbr-docgrid" data-doc-list data-limit-sm="3" id="lista-publikasaun">
+      <article class="rbr-dcard" data-cat="lei">
         <span class="rbr-dcard__icon" aria-hidden="true"><i class="bi bi-file-earmark-text"></i><small>PDF</small></span>
         <div class="rbr-dcard__body">
           <p class="rbr-dcard__meta"><span data-i18n="doc_law">Rezumu lei</span> <span class="rbr-langtag">TET</span></p>
@@ -285,14 +270,11 @@
       {% for d in documents %}
         {% cycle 100 0 as dly silent %}
         {% include "partials/dcard.html" with title=d.title cat=d.category cat_label=d.get_category_display summary=d.summary langs=d.language_codes url=d.url date=d.published_on|date:"Y" aos_delay=dly %}
-      {% empty %}
-        {% for d in fallback_documents %}
-          {% include "partials/dcard.html" with title=d.title cat=d.category cat_label=d.category_label summary=d.summary langs=d.languages url="" date="" %}
-        {% endfor %}
       {% endfor %}
     </div>
     <p class="rbr-empty text-center" data-doc-empty hidden data-i18n="doc_empty">Seidauk iha publikasaun iha kategoria ne'e.</p>
-    <p class="text-center mt-4" data-aos="fade-up"><a class="btn rbr-btn-outline" href="{% url 'core:documents' %}"><span data-i18n="all_docs">Publikasaun hotu</span> <i class="bi bi-arrow-right rbr-arrow" aria-hidden="true"></i></a></p>
+    <p class="rbr-more"><button type="button" class="btn rbr-btn-outline" data-limit-more="lista-publikasaun" aria-controls="lista-publikasaun" aria-expanded="false" data-i18n="show_more_docs">Haree publikasaun barak liu</button></p>
+    <p class="rbr-seeall"><a href="{% url 'core:documents' %}" data-i18n="all_docs">Publikasaun hotu</a></p>
   </div>
 </section>
 
@@ -300,12 +282,11 @@
 <section id="parseiru" class="rbr-sec rbr-sec--sand rbr-partners" aria-labelledby="partners-title">
   <div class="container">
     <header class="rbr-sechead" data-aos="fade-up">
-      <p class="rbr-eyebrow" data-i18n="partners_eyebrow">Parseiru &amp; doadór</p>
-      <h2 id="partners-title" class="rbr-title rbr-title--bar rbr-title--center" data-i18n="partners_title">Hamutuk ho sira ne'ebé apoia ami</h2>
+      <h2 id="partners-title" class="rbr-title rbr-title--bar" data-i18n="partners_title">Hamutuk ho sira ne'ebé apoia ami</h2>
       <p data-i18n="partners_lede">Doadór, parseiru implementasaun no rede ne'ebé halo ami-nia servisu posivel.</p>
     </header>
   </div>
-  <div class="rbr-marquee" data-aos="fade-up" aria-label="Logo parseiru no doadór">
+  <div class="rbr-marquee" aria-label="Logo parseiru no doadór">
     <div class="rbr-marquee__track">
       {% for loop in "ab" %}
         <ul{% if forloop.last %} aria-hidden="true"{% endif %}>
@@ -328,7 +309,7 @@
         <h3 class="rbr-subtitle rbr-subtitle--sm" data-i18n="{{ key }}">{{ label }}</h3>
         <ul class="rbr-logogrid">
           {% for p in items %}
-            <li data-aos="zoom-in" data-aos-delay="{% cycle 0 50 100 150 200 250 %}">
+            <li>
               {% if p.website %}<a href="{{ p.website }}" target="_blank" rel="noopener" title="{{ p.name }}">{% else %}<span title="{{ p.name }}">{% endif %}
                 {% if p.logo %}<img src="{{ p.logo.url }}" alt="{{ p.name }}" loading="lazy">{% else %}<span class="rbr-wordmark">{{ p.name }}</span>{% endif %}
               {% if p.website %}</a>{% else %}</span>{% endif %}
@@ -337,9 +318,9 @@
         </ul>
       {% endif %}
     {% endfor %}
-    <div class="d-flex flex-wrap justify-content-center gap-2 mt-4" data-aos="fade-up">
-      <a class="btn rbr-btn-outline" href="{% url 'core:partners' %}"><span data-i18n="all_partners">Haree parseiru hotu</span> <i class="bi bi-arrow-right rbr-arrow" aria-hidden="true"></i></a>
-      <a class="btn rbr-btn-accent" href="#kontaktu"><span data-i18n="become_partner">Sai parseiru ka doadór</span> <i class="bi bi-arrow-right rbr-arrow" aria-hidden="true"></i></a>
+    <div class="d-flex flex-wrap gap-2 mt-4">
+      <a class="btn rbr-btn-outline" href="{% url 'core:partners' %}"><span data-i18n="all_partners">Haree parseiru hotu</span></a>
+      <a class="btn rbr-btn-accent" href="#kontaktu"><span data-i18n="become_partner">Sai parseiru ka doadór</span></a>
     </div>
   </div>
 </section>
@@ -353,7 +334,7 @@
         <p class="rbr-eyebrow rbr-eyebrow--light" data-i18n="impact_eyebrow">Istória impaktu</p>
         <h2 id="impact-title" class="rbr-title rbr-title--bar rbr-title--light">{{ impact.title }}</h2>
         <p>{{ impact.findings|truncatewords:70 }}</p>
-        <a class="btn rbr-btn-accent mt-2" href="{{ impact.get_absolute_url }}"><span data-i18n="read_story">Lee istória tomak</span> <i class="bi bi-arrow-right rbr-arrow" aria-hidden="true"></i></a>
+        <a class="btn rbr-btn-accent mt-2" href="{{ impact.get_absolute_url }}"><span data-i18n="read_story">Lee istória tomak</span></a>
       </div>
       <div class="col-lg-6" data-aos="fade-left">
         <figure class="rbr-impact__media">
@@ -376,12 +357,11 @@
 <section id="sekretariadu" class="rbr-sec" aria-labelledby="sek-title">
   <div class="container">
     <header class="rbr-sechead" data-aos="fade-up">
-      <p class="rbr-eyebrow" data-i18n="sek_eyebrow">Ekipa</p>
-      <h2 id="sek-title" class="rbr-title rbr-title--bar rbr-title--center" data-i18n="sek_title">Sekretariadu Rede ba Rai</h2>
+      <h2 id="sek-title" class="rbr-title rbr-title--bar" data-i18n="sek_title">Sekretariadu Rede ba Rai</h2>
     </header>
     <ul class="rbr-team">
       {% for p in secretariat %}
-        <li class="rbr-person" data-aos="zoom-in-up" data-aos-delay="{% widthratio forloop.counter0 1 80 %}">
+        <li class="rbr-person">
           <span class="rbr-person__mark" aria-hidden="true">{{ p.name|first }}</span>
           <h3 class="rbr-person__name">{{ p.name }}</h3>
           <p class="rbr-person__role">{{ p.role }}<br><span lang="en">{{ p.role_en }}</span></p>
@@ -404,8 +384,7 @@
 <section id="kontaktu" class="rbr-sec rbr-sec--cream" aria-labelledby="contact-title">
   <div class="container">
     <header class="rbr-sechead" data-aos="fade-up">
-      <p class="rbr-eyebrow" data-i18n="contact_eyebrow">Kontaktu &amp; partisipa</p>
-      <h2 id="contact-title" class="rbr-title rbr-title--bar rbr-title--center" data-i18n="contact_title">Tama ba movimentu justisa rai</h2>
+      <h2 id="contact-title" class="rbr-title rbr-title--bar" data-i18n="contact_title">Tama ba movimentu justisa rai</h2>
       <p data-i18n="join_p">Komunidade, ONG, doadór ka voluntáriu — ami hakarak rona husi ita.</p>
     </header>
     <div class="row g-4">
@@ -433,7 +412,7 @@
               <textarea class="form-control" id="c_msg" name="message" rows="5" required></textarea>
             </div>
           </div>
-          <button type="submit" class="btn rbr-btn-accent mt-4"><span data-i18n="send_msg">Haruka mensajen</span> <i class="bi bi-arrow-right rbr-arrow" aria-hidden="true"></i></button>
+          <button type="submit" class="btn rbr-btn-accent mt-4"><span data-i18n="send_msg">Haruka mensajen</span></button>
         </form>
       </div>
       <div class="col-lg-5" data-aos="fade-left">
@@ -467,7 +446,7 @@
       </div>
     </div>
 
-    <div class="rbr-map" data-aos="fade-up">
+    <div class="rbr-map">
       <a class="rbr-map__open" href="{{ site.map_link }}" target="_blank" rel="noopener"><span data-i18n="open_maps">Loke iha Google Maps</span> <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a>
       <iframe src="{{ site.map_embed_url }}" title="Mapa: Sekretariadu Rede ba Rai iha Fundasaun Haburas, Farol, Díli" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
     </div>

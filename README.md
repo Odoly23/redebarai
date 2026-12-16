@@ -9,6 +9,7 @@ Dezeñu v3 (Dezembru 2026) hanesan tema WordPress v2 iha `wordpress-theme/`.
 ```bash
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
+echo "DJANGO_DEBUG=1" > .env          # dezenvolvimentu de'it
 python manage.py migrate
 python manage.py createsuperuser
 python manage.py runserver
@@ -115,6 +116,23 @@ export DJANGO_DB_ENGINE=mysql DJANGO_DB_NAME=redebarai DJANGO_DB_USER=redebarai 
 python manage.py migrate
 ```
 Database tenke `utf8mb4`. Se la define `DJANGO_DB_ENGINE`, Django uza SQLite (`db.sqlite3`).
+
+## Deploy (produsaun)
+
+1. Kopia `.env.example` → `.env`, prenche `DJANGO_SECRET_KEY` (`python -c "import secrets;print(secrets.token_urlsafe(50))"`),
+   database MySQL, email SMTP. `DJANGO_DEBUG=0`.
+2. `pip install -r requirements.txt mysqlclient`
+3. `python manage.py migrate && python manage.py collectstatic --noinput && python manage.py createsuperuser`
+4. `python manage.py check --deploy` (tenke la iha erru).
+
+**cPanel ("Setup Python App")**: Application root = folder projetu, startup file `passenger_wsgi.py`,
+entry point `application`. Variavel ambiente husi `.env.example`. Folder `media/` tenke serve husi
+`public_html/media` (symlink) ka subdomínio. Static serve husi WhiteNoise (la presiza konfigura).
+
+**VPS**: `deploy/redebarai.service` (gunicorn + systemd) no `deploy/nginx-redebarai.conf` (HTTPS, /media/).
+
+Seguransa ativu bainhira `DJANGO_DEBUG=0`: redirect HTTPS, HSTS 1 tinan, cookie seguru, `X-Frame-Options: DENY`,
+nosniff, referrer policy, limite formuláriu públiku, pájina 404/500, `robots.txt` no `sitemap.xml`.
 
 ## Produsaun
 

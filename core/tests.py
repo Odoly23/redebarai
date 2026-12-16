@@ -34,11 +34,12 @@ class HomeTests(TestCase):
                        "google.com/maps/embed", "Haburas%20Foundation", "rbr-marquee", 'action="/newsletter/"']:
             self.assertContains(r, marker)
 
-    def test_fallback_news_when_empty(self):
+    def test_no_fake_examples_when_empty(self):
         r = self.client.get(reverse("core:home"))
-        self.assertContains(r, "Suku Uma-Quic")
-        self.assertContains(r, "Lissadila")
-        self.assertContains(r, "rbr-tag--sample")
+        self.assertNotContains(r, "Suku Uma-Quic")
+        self.assertNotContains(r, "rbr-tag--sample")
+        self.assertContains(r, 'data-i18n="news_none"')
+        self.assertNotContains(self.client.get(reverse("core:activities")), "Ezemplu")
 
     def test_program_coordinators(self):
         r = self.client.get(reverse("core:home"))
