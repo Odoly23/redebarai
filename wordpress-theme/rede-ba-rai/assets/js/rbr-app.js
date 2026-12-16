@@ -586,7 +586,7 @@
       var shown = 0;
       $$("[data-search]", newsList).forEach(function (card) {
         var ok = (newsState.cat === "all" || card.getAttribute("data-cat") === newsState.cat) &&
-                 (!newsState.q || card.getAttribute("data-search").indexOf(newsState.q) > -1);
+                 (!newsState.q || norm(card.getAttribute("data-search")).indexOf(newsState.q) > -1);
         card.hidden = !ok;
         if (ok) shown++;
       });

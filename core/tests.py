@@ -4,7 +4,12 @@ from django.core.files.uploadedfile import SimpleUploadedFile
 from django.test import TestCase, override_settings
 from django.urls import reverse
 
-from .models import Activity, ActivityPhoto, CaseReport, ContactMessage, Document, Member, NewsPost, Partner, SiteProfile
+from django.core.exceptions import ValidationError
+
+from .models import (
+    Activity, ActivityPhoto, CaseReport, ContactMessage, Document, Member, NewsletterSubscriber, NewsPost,
+    Partner, SiteProfile,
+)
 
 GIF = (b"GIF89a\x01\x00\x01\x00\x80\x00\x00\x00\x00\x00\xff\xff\xff!\xf9\x04\x01\x00\x00\x00\x00,"
        b"\x00\x00\x00\x00\x01\x00\x01\x00\x00\x02\x02D\x01\x00;")
@@ -22,18 +27,18 @@ class HomeTests(TestCase):
 
     def test_home_has_all_sections_and_mobile_ui(self):
         r = self.client.get(reverse("core:home"))
-        for marker in ['id="uma"', 'id="kona-ba-ami"', 'id="programa"', 'id="membru"', 'id="atividade"',
-                       'id="publikasaun"', 'id="sekretariadu"', "offcanvas-end", "rbr-bottombar",
-                       "rbrCaseModal", "rbrLightbox", "aos@2.3.1", "Lei N.º 13/2017", "180", "Rai mak dignidade"]:
+        for marker in ['<!DOCTYPE html>', 'id="uma"', 'id="kona-ba-ami"', 'id="programa"', 'id="membru"',
+                       'id="notisia"', 'id="publikasaun"', 'id="parseiru"', 'id="sekretariadu"', 'id="kontaktu"',
+                       "offcanvas-end", "rbr-bottombar", "rbrCaseModal", "rbrLightbox", "bootstrap@5.3.9",
+                       "aos@2.3.4", "data-totop", "Lei N.º 13/2017", "180", "Rai mak dignidade",
+                       "google.com/maps/embed", "Haburas%20Foundation", "rbr-marquee", 'action="/newsletter/"']:
             self.assertContains(r, marker)
 
-    def test_fallback_activity_has_five_photos_and_share(self):
+    def test_fallback_news_when_empty(self):
         r = self.client.get(reverse("core:home"))
         self.assertContains(r, "Suku Uma-Quic")
         self.assertContains(r, "Lissadila")
-        self.assertContains(r, "facebook.com/sharer/sharer.php")
-        self.assertContains(r, "api.whatsapp.com/send")
-        self.assertGreaterEqual(r.content.decode().count("data-lb-src="), 10)
+        self.assertContains(r, "rbr-tag--sample")
 
     def test_program_coordinators(self):
         r = self.client.get(reverse("core:home"))
@@ -59,8 +64,11 @@ class ContentTests(TestCase):
         r = self.client.get(reverse("core:home"))
         self.assertContains(r, "Treinamentu Ermera")
         self.assertNotContains(r, "Suku Uma-Quic")
-        self.assertEqual(r.content.decode().count('data-lb-group="act-treinamentu-ermera"'), 1)
-        self.assertContains(self.client.get(a.get_absolute_url()), "KSI, MDI")
+        self.assertContains(r, "rbr-ncard--feature")
+        self.assertContains(r, "/media/atividade/")
+        d = self.client.get(a.get_absolute_url())
+        self.assertContains(d, "KSI, MDI")
+        self.assertEqual(d.content.decode().count('data-lb-group="act-treinamentu-ermera"'), 1)
 
     def test_member_directory(self):
         Member.objects.create(name="Fundasaun Teste", municipality="Baukau", focus_kazu=True)
@@ -102,3 +110,46 @@ class FormTests(TestCase):
         self.client.post(reverse("core:contact"), {"name": "Ana", "contact": "a@x.org", "subject": "S", "message": "M"})
         self.client.post(reverse("core:contact"), {"name": "Bot", "contact": "x", "subject": "x", "message": "x", "website": "spam"})
         self.assertEqual(ContactMessage.objects.count(), 1)
+
+
+class V3Tests(TestCase):
+    def test_newsletter_subscribe_and_honeypot(self):
+        r = self.client.post(reverse("core:newsletter"), {"email": "Ana@Example.org", "next": "/#kontaktu"})
+        self.assertRedirects(r, "/#kontaktu", fetch_redirect_response=False)
+        self.assertTrue(NewsletterSubscriber.objects.filter(email="ana@example.org").exists())
+        self.client.post(reverse("core:newsletter"), {"email": "bot@example.org", "website": "x"})
+        self.assertFalse(NewsletterSubscriber.objects.filter(email="bot@example.org").exists())
+
+    def test_newsletter_rejects_external_next(self):
+        r = self.client.post(reverse("core:newsletter"), {"email": "b@example.org", "next": "https://evil.example/"})
+        self.assertEqual(r["Location"], "/#kontaktu")
+
+    def test_home_contact_form_saves(self):
+        r = self.client.post(reverse("core:contact"), {
+            "name": "Ana", "contact": "ana@example.org", "organization": "", "subject": "Mensajen husi uma pájina",
+            "message": "Bondia", "next": "/#kontaktu"})
+        self.assertRedirects(r, "/#kontaktu", fetch_redirect_response=False)
+        self.assertEqual(ContactMessage.objects.count(), 1)
+
+    def test_map_embed_accepts_iframe_and_rejects_other_hosts(self):
+        site = SiteProfile.load()
+        site.map_embed = '<iframe src="https://www.google.com/maps/embed?pb=!1m18!abc" width="600"></iframe>'
+        site.clean()
+        self.assertEqual(site.map_embed, "https://www.google.com/maps/embed?pb=!1m18!abc")
+        site.map_embed = "https://evil.example/maps/embed?pb=1"
+        with self.assertRaises(ValidationError):
+            site.clean()
+
+    @override_settings(MEDIA_ROOT="/tmp/rbr-test-media")
+    def test_partner_logos_on_home(self):
+        Partner.objects.create(name="Doadór Logo", kind="doador", logo=img("logo.gif"), website="https://example.org")
+        r = self.client.get(reverse("core:home"))
+        self.assertContains(r, 'alt="Doadór Logo"')
+        self.assertContains(r, "rbr-logogrid")
+
+    def test_member_new_focus(self):
+        Member.objects.create(name="Grupu Feto Baukau", municipality="Baukau", focus_feto=True)
+        r = self.client.get(reverse("core:home"))
+        self.assertContains(r, 'data-dir-muni-btn="Baukau"')
+        self.assertContains(r, 'data-dir-focus="feto"')
+        self.assertContains(r, ">GFB<")

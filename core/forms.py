@@ -97,3 +97,13 @@ class CaseReportForm(forms.ModelForm):
                 w = self.fields[name].widget
                 w.attrs["class"] = w.attrs.get("class", "") + " is-invalid"
                 w.attrs["aria-invalid"] = "true"
+
+
+class NewsletterForm(forms.Form):
+    email = forms.EmailField(max_length=254)
+    website = forms.CharField(required=False)  # honeypot
+
+    def clean_website(self):
+        if self.cleaned_data.get("website"):
+            raise forms.ValidationError("Spam.")
+        return ""

@@ -15,6 +15,7 @@ urlpatterns = [
     path("notisia/<slug:slug>/", views.news_detail, name="news_detail"),
     path("parseiru-no-doador/", views.partners, name="partners"),
     path("kontaktu/", views.contact, name="contact"),
+    path("newsletter/", views.newsletter, name="newsletter"),
     # URL uluk (versaun anterior) → redirect
     path("kona-ba-ami/", RedirectView.as_view(url="/#kona-ba-ami", permanent=True)),
     path("galeria/", RedirectView.as_view(pattern_name="core:activities", permanent=True)),

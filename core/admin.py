@@ -1,8 +1,9 @@
 from django.contrib import admin
+from django.utils.html import format_html
 
 from .models import (
     Activity, ActivityPhoto, CaseReport, ContactMessage, Document, HeroSlide, Member, NewsPost,
-    Partner, SiteProfile,
+    NewsletterSubscriber, Partner, SiteProfile,
 )
 
 admin.site.site_header = "Rede ba Rai — Administrasaun website"
@@ -12,8 +13,10 @@ admin.site.site_title = "Rede ba Rai"
 @admin.register(SiteProfile)
 class SiteProfileAdmin(admin.ModelAdmin):
     fieldsets = (
-        ("Lokasi", {"fields": ("address", "latitude", "longitude", "office_hours"),
-                    "description": "Atu hetan koordenada: loke openstreetmap.org, klik-loos iha fatin → 'Show address'."}),
+        ("Lokasi & mapa", {"fields": ("address", "office_hours", "map_embed", "maps_link", "latitude", "longitude"),
+                           "description": "Google Maps → buka fatin → Fahe (Share) → Tama mapa (Embed a map) → kopia HTML no "
+                                          "kola iha 'Google Maps embed'. Latitude/longitude uza de'it se embed mamuk."}),
+        ("Uma pájina", {"fields": ("hero_image", "about_image", "impact_activity", "impact_quote", "impact_quote_by")}),
         ("Kontaktu & WhatsApp", {"fields": ("phone", "email", "whatsapp_1", "whatsapp_2")}),
         ("Média sosiál", {"fields": ("facebook_url", "youtube_url", "instagram_url")}),
     )
@@ -54,17 +57,25 @@ class ActivityAdmin(admin.ModelAdmin):
 @admin.register(Member)
 class MemberAdmin(admin.ModelAdmin):
     list_display = ("name", "acronym", "kind", "municipality", "focus_kazu", "focus_legal", "focus_edukasaun", "is_active")
-    list_filter = ("kind", "municipality", "focus_kazu", "focus_legal", "focus_edukasaun")
+    list_filter = ("kind", "municipality", "focus_kazu", "focus_legal", "focus_edukasaun",
+                   "focus_feto", "focus_agrikultura", "focus_ambiente")
     list_editable = ("focus_kazu", "focus_legal", "focus_edukasaun", "is_active")
     search_fields = ("name", "acronym")
 
 
 @admin.register(Partner)
 class PartnerAdmin(admin.ModelAdmin):
-    list_display = ("name", "kind", "since_year", "order", "is_active")
+    list_display = ("logo_preview", "name", "kind", "since_year", "order", "is_active")
+    list_display_links = ("logo_preview", "name")
     list_filter = ("kind", "is_active")
     list_editable = ("order", "is_active")
     search_fields = ("name",)
+
+    @admin.display(description="Logo")
+    def logo_preview(self, obj):
+        if obj.logo:
+            return format_html('<img src="{}" alt="" style="height:36px;max-width:110px;object-fit:contain">', obj.logo.url)
+        return "—"
 
 
 @admin.register(Document)
@@ -96,3 +107,11 @@ class ContactMessageAdmin(admin.ModelAdmin):
     list_filter = ("answered",)
     list_editable = ("answered",)
     readonly_fields = ("name", "contact", "organization", "subject", "message", "created_at")
+
+
+@admin.register(NewsletterSubscriber)
+class NewsletterSubscriberAdmin(admin.ModelAdmin):
+    list_display = ("email", "created_at", "is_active")
+    list_filter = ("is_active",)
+    search_fields = ("email",)
+    readonly_fields = ("email", "created_at")

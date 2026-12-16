@@ -155,11 +155,35 @@ EXTERNAL_LINKS = [
 ]
 
 STATS = [
-    {"value": 24, "suffix": "", "label": "Organizasaun Membru", "key": "stat_members"},
+    {"value": 24, "suffix": "+", "label": "Organizasaun Membru", "key": "stat_members"},
     {"value": 13, "suffix": "", "label": "Munisípiu", "key": "stat_munis"},
     {"value": 180, "suffix": "+", "label": "Kazu Rai Dokumentadu", "key": "stat_cases"},
-    {"value": 2001, "suffix": "", "label": "Tinan Hari'i (12 Marsu 2001)", "key": "stat_year"},
+    {"value": 2001, "suffix": "", "label": "Tinan Hari'i", "key": "stat_year"},
 ]
+
+# Área programa (kartaun ho foto iha uma pájina). (ikon, títulu, testu, kategoria atividade ba "Lee liu")
+PROGRAM_AREAS = [
+    {"icon": "bi-megaphone", "title": "Disemina Lei Rai iha Suku", "category": "treinamentu",
+     "text": "Workshop, radiu no treinamentu mediasaun ne'ebé lori Lei N.º 13/2017 ba komunidade ne'ebé hetan impaktu boot liu."},
+    {"icon": "bi-gender-female", "title": "Direitu Feto ba Rai", "category": "",
+     "text": "Promove títulu hamutuk, direitu ba heransa no lideransa feto iha desizaun kona-ba rai."},
+    {"icon": "bi-house-exclamation", "title": "Monitoriza Despeju", "category": "kazu",
+     "text": "Dokumenta kazu, apoia família afetadu no ezije prosesu justu, konsulta no kompensasaun."},
+    {"icon": "bi-map", "title": "Monitoriza Sistema Kadastru Nasionál", "category": "konsultasaun",
+     "text": "Akompaña rejistu rai atu levantamentu kadastrál transparente, asesivel no la husik ema kiak."},
+    {"icon": "bi-bar-chart-line", "title": "Peskiza no Polítika", "category": "advokasia",
+     "text": "Estudu no info sheet ho evidénsia ba deputadu, média no parseiru sira."},
+]
+
+# Área fokus membru: xave → (xave i18n, etiketa Tetun, klase kór)
+FOCUS_LABELS = {
+    "kazu": ("focus_kazu", "Kazu", "is-earth"),
+    "lei": ("focus_lei", "Lei & polítika", "is-green"),
+    "edukasaun": ("focus_edu", "Edukasaun", "is-ochre"),
+    "feto": ("focus_feto", "Feto", "is-rose"),
+    "agrikultura": ("focus_agri", "Agrikultura", "is-brown"),
+    "ambiente": ("focus_env", "Ambiente", "is-teal"),
+}
 
 # Lei Rai prinsipál ne'ebé Rede ba Rai monitoriza.
 LAND_LAW = {
@@ -169,6 +193,14 @@ LAND_LAW = {
     "title_pt": "Regime Especial para a Definição da Titularidade dos Bens Imóveis",
     "url": "https://www.mj.gov.tl/jornal/public/docs/2017/traducao/TRADUSAUN_REJIME_ESPESIAL_BA_DEFINISAUN_TITULARIDADE_BEIN_IMOVEL_Lei_NO_13_2017_2.pdf",
 }
+
+
+def _mark(name):
+    import re
+    words = [w for w in re.split(r"[\s'’]+", name) if w]
+    if len(words) > 1:
+        return "".join(w[0] for w in words[:3]).upper()
+    return name[:3].upper()
 
 
 def known_members():
@@ -183,7 +215,8 @@ def known_members():
         for org in p["team"]:
             focus.setdefault(alias.get(org, org), set()).add(p["id"])
     return [
-        {"name": name, "focus": sorted(focus.get(name, [])), "kind": "permanente"}
+        {"name": name, "focus": sorted(focus.get(name, [])), "kind": "permanente",
+         "mark": _mark(name), "municipality": "", "website": "", "logo": None}
         for name in MEMBER_ORGS_KNOWN
     ]
 

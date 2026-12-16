@@ -307,6 +307,95 @@
       read_more: "Read more", js_copied: "Link copied", js_copy_fail: "Could not copy the link"
     }
   };
+
+  /* Kamus v2 (tema WordPress tuir referénsia) */
+  var V2 = {
+    id: {
+      members_note: "Daftar sebagian. Sekretariat akan melengkapi direktori 24 anggota.", all_activities: "Semua kegiatan", all_docs: "Semua publikasi", all_partners: "Lihat semua mitra", hero_badge: "Jaringan nasional sejak 2001", hero_title: "Tanah yang aman, masa depan yang baik bagi Timor-Leste",
+      cta_work: "Lihat kerja kami", cta_report: "Baca laporan terbaru", cta_join: "Bergabung", nav_contact: "Kontak", nav_home: "Beranda", bb_news: "Berita",
+      about_badge: "Bekerja untuk keadilan tanah", about_eyebrow: "Tentang kami", about_title: "Satu suara nasional untuk keadilan tanah",
+      about_p1: "Rede ba Rai didirikan pada 12 Maret 2001 oleh organisasi masyarakat sipil yang melihat kisah yang sama terulang di seluruh negeri: keluarga tanpa sertifikat yang aman, komunitas yang digusur tanpa kompensasi adil, dan perempuan yang tidak dilibatkan dalam keputusan tentang tanah.",
+      about_p2: "Kini 24 organisasi anggota bekerja bersama dalam pendampingan kasus, pemantauan hukum dan kebijakan, serta pendidikan hukum, untuk berbicara dengan satu suara kepada Pemerintah, Parlemen Nasional dan mitra pembangunan.",
+      pillars_title: "Tiga pilar", stat_year: "Tahun berdiri",
+      prog_eyebrow: "Kerja kami", prog_title: "Program yang melindungi tanah dan rumah", prog_lede: "Dari pertemuan di suku hingga debat kebijakan nasional, program kami menghubungkan suara komunitas dengan para pengambil keputusan.",
+      area1: "Sosialisasi Undang-Undang Tanah di Suku", area1_t: "Lokakarya, radio dan pelatihan mediasi yang membawa UU No. 13/2017 kepada komunitas yang paling terdampak.",
+      area2: "Hak Perempuan atas Tanah", area2_t: "Mendorong sertifikat bersama, hak waris dan kepemimpinan perempuan dalam keputusan tentang tanah.",
+      area3: "Pemantauan Penggusuran", area3_t: "Mendokumentasikan kasus, mendampingi keluarga terdampak dan menuntut proses yang adil, konsultasi dan kompensasi.",
+      area4: "Pemantauan Sistem Kadaster Nasional", area4_t: "Mengawal pendaftaran tanah agar survei kadaster transparan, mudah diakses dan tidak meninggalkan warga miskin.",
+      area5: "Riset dan Kebijakan", area5_t: "Kajian dan lembar info berbasis bukti untuk anggota parlemen, media dan mitra.",
+      learn_more: "Selengkapnya", join_title: "Bergabunglah dalam gerakan keadilan tanah", join_p: "Komunitas, LSM, donor atau relawan — kami ingin mendengar dari Anda.",
+      mem_eyebrow: "Anggota kami", mem_title: "24 organisasi, satu jaringan", mem_lede: "Saring organisasi anggota menurut munisípiu dan bidang fokus.",
+      focus_area: "Bidang fokus", showing: "Menampilkan", focus_feto: "Perempuan", focus_agri: "Pertanian", focus_env: "Lingkungan",
+      news_eyebrow: "Berita & kabar terbaru", news_title: "Kabar dari lapangan", news_lede: "Lokakarya, siaran pers dan advokasi dari jaringan kami.",
+      search_news: "Cari berita", search_news_ph: "Cari berita…", all_cats: "Semua kategori", news_empty: "Tidak ada berita yang cocok.", archive: "Lihat arsip lengkap",
+      pub_eyebrow: "Sumber & publikasi", pub_title: "Unduh laporan dan panduan", pub_lede: "Materi gratis untuk komunitas, pengacara, jurnalis dan pembuat kebijakan.",
+      all_types: "Semua jenis", doc_law: "Ringkasan hukum", request_email: "Minta lewat email",
+      partners_eyebrow: "Mitra & donor", partners_title: "Bersama mereka yang mendukung kami", partners_lede: "Donor, mitra pelaksana dan jaringan yang memungkinkan kerja kami.",
+      donors: "Donor", partners: "Mitra", networks: "Jaringan", become_partner: "Jadi mitra atau donor",
+      impact_eyebrow: "Kisah dampak", read_story: "Baca kisah lengkap", sek_eyebrow: "Tim", sek_title: "Sekretariat Rede ba Rai",
+      contact_eyebrow: "Kontak & keterlibatan", contact_title: "Bergabunglah dalam gerakan keadilan tanah",
+      f_name: "Nama", f_org: "Organisasi", f_msg: "Pesan", send_msg: "Kirim pesan", address: "Alamat", open_maps: "Buka di Google Maps",
+      hours: "Jam kerja", follow: "Ikuti kami", newsletter: "Buletin", newsletter_p: "Terima berita dan publikasi terbaru di email Anda.", subscribe: "Berlangganan",
+      quick_links: "Tautan cepat", footer_about: "Jaringan advokasi nasional dari 24 organisasi masyarakat sipil untuk hak atas tanah, hak atas tempat tinggal dan keadilan sosial di Timor-Leste, sejak 12 Maret 2001.", rights: "Hak cipta dilindungi."
+    },
+    pt: {
+      members_note: "Lista parcial. O secretariado vai completar o diretório dos 24 membros.", all_activities: "Todas as atividades", all_docs: "Todas as publicações", all_partners: "Ver todos os parceiros", hero_badge: "Rede nacional desde 2001", hero_title: "Terra segura, um futuro melhor para Timor-Leste",
+      cta_work: "Conheça o nosso trabalho", cta_report: "Ler o relatório mais recente", cta_join: "Junte-se a nós", nav_contact: "Contacto", nav_home: "Início", bb_news: "Notícias",
+      about_badge: "A trabalhar pela justiça da terra", about_eyebrow: "Sobre nós", about_title: "Uma voz nacional pela justiça da terra",
+      about_p1: "A Rede ba Rai foi fundada a 12 de março de 2001 por organizações da sociedade civil que viam a mesma história repetir-se em todo o país: famílias sem título seguro, comunidades despejadas sem compensação justa e mulheres excluídas das decisões sobre a terra.",
+      about_p2: "Hoje, 24 organizações membro trabalham juntas no acompanhamento de casos, na monitorização da lei e das políticas e na educação jurídica, para falar a uma só voz com o Governo, o Parlamento Nacional e os parceiros de desenvolvimento.",
+      pillars_title: "Três pilares", stat_year: "Ano de fundação",
+      prog_eyebrow: "O nosso trabalho", prog_title: "Programas que protegem a terra e a habitação", prog_lede: "Das reuniões nos sucos aos debates políticos nacionais, os nossos programas ligam a voz das comunidades aos decisores.",
+      area1: "Divulgação da Lei de Terras nos Sucos", area1_t: "Workshops, rádio e formação em mediação que levam a Lei n.º 13/2017 às comunidades mais afetadas.",
+      area2: "Direito das Mulheres à Terra", area2_t: "Promover títulos conjuntos, direitos de herança e a liderança das mulheres nas decisões sobre a terra.",
+      area3: "Monitorização de Despejos", area3_t: "Documentar casos, apoiar famílias afetadas e exigir processo justo, consulta e compensação.",
+      area4: "Monitorização do Sistema Nacional de Cadastro", area4_t: "Acompanhar o registo de terras para que o levantamento cadastral seja transparente, acessível e não exclua os pobres.",
+      area5: "Investigação e Políticas", area5_t: "Estudos e fichas informativas com evidências para deputados, comunicação social e parceiros.",
+      learn_more: "Saber mais", join_title: "Junte-se ao movimento pela justiça da terra", join_p: "Comunidade, ONG, doador ou voluntário — queremos ouvi-lo.",
+      mem_eyebrow: "Os nossos membros", mem_title: "24 organizações, uma rede", mem_lede: "Filtre as organizações membro por município e área de trabalho.",
+      focus_area: "Área de trabalho", showing: "A mostrar", focus_feto: "Mulheres", focus_agri: "Agricultura", focus_env: "Ambiente",
+      news_eyebrow: "Notícias & atualizações", news_title: "Do terreno", news_lede: "Workshops, comunicados de imprensa e advocacia da nossa rede.",
+      search_news: "Pesquisar notícias", search_news_ph: "Pesquisar notícias…", all_cats: "Todas as categorias", news_empty: "Nenhuma notícia corresponde à pesquisa.", archive: "Ver arquivo completo",
+      pub_eyebrow: "Recursos & publicações", pub_title: "Descarregue relatórios e guias", pub_lede: "Materiais gratuitos para comunidades, advogados, jornalistas e decisores.",
+      all_types: "Todos os tipos", doc_law: "Resumo da lei", request_email: "Pedir por email",
+      partners_eyebrow: "Parceiros & doadores", partners_title: "Com quem nos apoia", partners_lede: "Doadores, parceiros de implementação e redes que tornam o nosso trabalho possível.",
+      donors: "Doadores", partners: "Parceiros", networks: "Redes", become_partner: "Torne-se parceiro ou doador",
+      impact_eyebrow: "História de impacto", read_story: "Ler a história completa", sek_eyebrow: "Equipa", sek_title: "Secretariado da Rede ba Rai",
+      contact_eyebrow: "Contacto & participação", contact_title: "Junte-se ao movimento pela justiça da terra",
+      f_name: "Nome", f_org: "Organização", f_msg: "Mensagem", send_msg: "Enviar mensagem", address: "Morada", open_maps: "Abrir no Google Maps",
+      hours: "Horário", follow: "Siga-nos", newsletter: "Newsletter", newsletter_p: "Receba notícias e publicações no seu email.", subscribe: "Subscrever",
+      quick_links: "Ligações rápidas", footer_about: "Rede nacional de advocacia com 24 organizações da sociedade civil pelos direitos à terra e à habitação e pela justiça social em Timor-Leste, desde 12 de março de 2001.", rights: "Todos os direitos reservados."
+    },
+    en: {
+      members_note: "Partial list. The secretariat will complete the directory of all 24 members.", all_activities: "All activities", all_docs: "All publications", all_partners: "See all partners", hero_badge: "National network since 2001", hero_title: "Secure land, a brighter future for Timor-Leste",
+      cta_work: "See our work", cta_report: "Read our latest report", cta_join: "Join us", nav_contact: "Contact", nav_home: "Home", bb_news: "News",
+      about_badge: "Working for land justice", about_eyebrow: "About us", about_title: "A national voice for land justice",
+      about_p1: "Rede ba Rai was founded on 12 March 2001 by civil society organisations that saw the same story repeating across the country: families without secure title, communities evicted without fair compensation, and women left out of decisions about land.",
+      about_p2: "Today 24 member organisations work together on case accompaniment, law and policy monitoring, and legal education, speaking with one voice to Government, the National Parliament and development partners.",
+      pillars_title: "Our three pillars", stat_year: "Year founded",
+      prog_eyebrow: "Our work", prog_title: "Programmes that protect land and homes", prog_lede: "From suco meetings to national policy debates, our programmes connect community voices with decision-makers.",
+      area1: "Land Law Dissemination in Sucos", area1_t: "Workshops, radio and mediation training that bring Law No. 13/2017 to the communities it affects most.",
+      area2: "Women's Land Rights", area2_t: "Promoting joint titling, inheritance rights and women's leadership in land decision-making.",
+      area3: "Monitoring Evictions", area3_t: "Documenting cases, supporting affected families and demanding due process, consultation and fair compensation.",
+      area4: "National Cadastral System Monitoring", area4_t: "Tracking land registration so that surveys are transparent, accessible and do not exclude the poor.",
+      area5: "Research & Policy", area5_t: "Evidence-based studies and info sheets for lawmakers, media and partners.",
+      learn_more: "Learn more", join_title: "Join the movement for land justice", join_p: "Whether you are a community, an NGO, a donor or a volunteer, we would like to hear from you.",
+      mem_eyebrow: "Our members", mem_title: "24 organisations, one network", mem_lede: "Filter our member organisations by municipality and area of focus.",
+      focus_area: "Focus area", showing: "Showing", focus_feto: "Women", focus_agri: "Agriculture", focus_env: "Environment",
+      news_eyebrow: "News & updates", news_title: "Latest from the field", news_lede: "Workshops, press releases and advocacy updates from our network.",
+      search_news: "Search news", search_news_ph: "Search news…", all_cats: "All categories", news_empty: "No news matches your search.", archive: "Visit full archive",
+      pub_eyebrow: "Resources & publications", pub_title: "Download our reports and guides", pub_lede: "Free, practical materials for communities, lawyers, journalists and policy makers.",
+      all_types: "All types", doc_law: "Law summary", request_email: "Request by email",
+      partners_eyebrow: "Partners & donors", partners_title: "Together with those who support us", partners_lede: "Donors, implementing partners and networks that make our work possible.",
+      donors: "Donors", partners: "Partners", networks: "Networks", become_partner: "Become a partner or donor",
+      impact_eyebrow: "Impact story", read_story: "Read the full story", sek_eyebrow: "Team", sek_title: "Rede ba Rai Secretariat",
+      contact_eyebrow: "Contact & get involved", contact_title: "Join the movement for land justice",
+      f_name: "Name", f_org: "Organisation", f_msg: "Message", send_msg: "Send message", address: "Address", open_maps: "Open in Google Maps",
+      hours: "Office hours", follow: "Follow us", newsletter: "Newsletter", newsletter_p: "Get news and new publications in your inbox.", subscribe: "Subscribe",
+      quick_links: "Quick links", footer_about: "A national advocacy network of 24 civil society organisations working for land rights, housing rights and social justice in Timor-Leste since 12 March 2001.", rights: "All rights reserved."
+    }
+  };
+  ["id", "pt", "en"].forEach(function (l) { for (var k in V2[l]) { DICT[l][k] = V2[l][k]; } });
   DICT.tet = { js_copied: "Link kopia ona", js_copy_fail: "La konsege kopia link" };
 
   var LANGS = ["tet", "id", "pt", "en"];
@@ -327,6 +416,12 @@
       var tet = el.getAttribute("data-i18n-tet");
       if (tet === null) { tet = el.textContent.trim(); el.setAttribute("data-i18n-tet", tet); }
       el.textContent = lang === "tet" ? tet : (d[key] || tet);
+    });
+    $$("[data-i18n-ph]").forEach(function (el) {
+      var key = el.getAttribute("data-i18n-ph");
+      var tet = el.getAttribute("data-i18n-ph-tet");
+      if (tet === null) { tet = el.getAttribute("placeholder") || ""; el.setAttribute("data-i18n-ph-tet", tet); }
+      el.setAttribute("placeholder", lang === "tet" ? tet : (d[key] || tet));
     });
     var root = document.documentElement;
     root.setAttribute("lang", lang);
@@ -368,6 +463,8 @@
 
   /* ── 3. Progress scroll + seksaun ativu ─────────────────────────────── */
   var bar = $(".rbr-progress span");
+  var headerEl = $("[data-header]");
+  var toTop = $("[data-totop]");
   var ticking = false;
   function onScroll() {
     if (ticking) return;
@@ -376,6 +473,8 @@
       var h = document.documentElement;
       var max = h.scrollHeight - h.clientHeight;
       if (bar) bar.style.setProperty("--p", max > 0 ? (h.scrollTop / max).toFixed(4) : 0);
+      if (headerEl) headerEl.classList.toggle("is-scrolled", h.scrollTop > 40);
+      if (toTop) toTop.classList.toggle("is-visible", h.scrollTop > 700);
       ticking = false;
     });
   }
@@ -383,7 +482,7 @@
   onScroll();
 
   if ("IntersectionObserver" in window) {
-    var sectionIds = ["uma", "kona-ba-ami", "programa", "membru", "atividade", "publikasaun", "sekretariadu"];
+    var sectionIds = ["uma", "kona-ba-ami", "programa", "membru", "atividade", "notisia", "publikasaun", "parseiru", "sekretariadu", "kontaktu"];
     var spy = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
         if (!en.isIntersecting) return;
@@ -437,7 +536,7 @@
   if (dir) {
     var focusBtns = $$("[data-dir-focus]", dir);
     var muniSel = $("[data-dir-muni]", dir);
-    var items = $$(".rbr-member", dir);
+    var items = $$(".rbr-member, .rbr-mcard", dir);
     var state = { focus: "all", muni: "all" };
     var applyDir = function () {
       var shown = 0;
@@ -455,6 +554,10 @@
       b.addEventListener("click", function () { state.focus = b.getAttribute("data-dir-focus"); pressGroup(focusBtns, b); applyDir(); });
     });
     if (muniSel) muniSel.addEventListener("change", function () { state.muni = muniSel.value; applyDir(); });
+    var muniBtns = $$("[data-dir-muni-btn]", dir);
+    muniBtns.forEach(function (b) {
+      b.addEventListener("click", function () { state.muni = b.getAttribute("data-dir-muni-btn"); pressGroup(muniBtns, b); applyDir(); });
+    });
   }
 
   /* ── 7. Filtru publikasaun (uma pájina) ─────────────────────────────── */
@@ -463,7 +566,7 @@
   docBtns.forEach(function (b) {
     b.addEventListener("click", function () {
       var cat = b.getAttribute("data-doc-cat"), shown = 0;
-      $$(".rbr-doc", docList).forEach(function (d) {
+      $$("[data-cat]", docList).forEach(function (d) {
         var ok = cat === "all" || d.getAttribute("data-cat") === cat;
         d.hidden = !ok; if (ok) shown++;
       });
@@ -471,6 +574,29 @@
       pressGroup(docBtns, b);
     });
   });
+
+  /* ── 7b. Filtru notísia: buska + kategoria ─────────────────────────── */
+  var newsList = $("[data-news-list]");
+  if (newsList) {
+    var newsInput = $("[data-news-search]");
+    var newsBtns = $$("[data-news-cat]");
+    var newsState = { q: "", cat: "all" };
+    var norm = function (t) { return (t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); };
+    var applyNews = function () {
+      var shown = 0;
+      $$("[data-search]", newsList).forEach(function (card) {
+        var ok = (newsState.cat === "all" || card.getAttribute("data-cat") === newsState.cat) &&
+                 (!newsState.q || norm(card.getAttribute("data-search")).indexOf(newsState.q) > -1);
+        card.hidden = !ok;
+        if (ok) shown++;
+      });
+      var e = $("[data-news-empty]"); if (e) e.hidden = shown > 0;
+    };
+    if (newsInput) newsInput.addEventListener("input", function () { newsState.q = norm(newsInput.value.trim()); applyNews(); });
+    newsBtns.forEach(function (b) {
+      b.addEventListener("click", function () { newsState.cat = b.getAttribute("data-news-cat"); pressGroup(newsBtns, b); applyNews(); });
+    });
+  }
 
   /* ── 9a. Fahe: kopia link ───────────────────────────────────────────── */
   function copyText(text) {

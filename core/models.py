@@ -1,6 +1,17 @@
+import re
+
+from django.core.exceptions import ValidationError
 from django.db import models
 from django.urls import reverse
 from django.utils import timezone
+
+
+DEFAULT_MAP_EMBED = (
+    "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2360.5945143046624!2d125.56662091580151"
+    "!3d-8.552167039098567!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2d01e787e508725b"
+    "%3A0x99f8d258c23d5d75!2sHaburas%20Foundation!5e1!3m2!1sen!2stl!4v1797404542496!5m2!1sen!2stl"
+)
+MAP_EMBED_RE = re.compile(r"^https://(www\.)?google\.com/maps/embed\?[^\s\"'<>]+$")
 
 
 class SiteProfile(models.Model):
@@ -15,8 +26,23 @@ class SiteProfile(models.Model):
         help_text="Enderesu kompletu ne'ebé mosu iha pájina Kontaktu no footer.",
     )
     # Koordenada aproximadu Farol, Díli — hadi'a iha admin ho fatin loos.
-    latitude = models.DecimalField("Latitude", max_digits=9, decimal_places=6, default=-8.554500)
-    longitude = models.DecimalField("Longitude", max_digits=9, decimal_places=6, default=125.564000)
+    latitude = models.DecimalField("Latitude", max_digits=9, decimal_places=6, default=-8.552167)
+    longitude = models.DecimalField("Longitude", max_digits=9, decimal_places=6, default=125.566621)
+    map_embed = models.TextField(
+        "Google Maps embed", blank=True, default=DEFAULT_MAP_EMBED,
+        help_text="Kola iframe tomak husi Google Maps (Fahe → Tama mapa) ka de'it URL https://www.google.com/maps/embed?... "
+                  "Se mamuk, uza OpenStreetMap ho latitude/longitude.",
+    )
+    maps_link = models.URLField("Link Google Maps", blank=True, default="https://maps.google.com/?cid=11094848960684973429")
+    hero_image = models.ImageField("Foto hero (uma pájina)", upload_to="site/", blank=True,
+                                   help_text="Foto horizontál, minimu 1600 px luan. Se mamuk, uza foto atividade foun.")
+    about_image = models.ImageField("Foto seksaun Kona-ba Ami", upload_to="site/", blank=True)
+    impact_activity = models.ForeignKey(
+        "Activity", verbose_name="Istória impaktu", null=True, blank=True, on_delete=models.SET_NULL,
+        related_name="+", help_text="Atividade ne'ebé hatudu iha seksaun 'Istória impaktu'.",
+    )
+    impact_quote = models.CharField("Sitasaun istória impaktu", max_length=300, blank=True)
+    impact_quote_by = models.CharField("Sé mak ko'alia", max_length=120, blank=True)
     office_hours = models.CharField(
         "Oras servisu", max_length=120, default="Segunda – Sesta, 08:30 – 17:00"
     )
@@ -53,8 +79,20 @@ class SiteProfile(models.Model):
             ("Instagram", "bi-instagram", self.instagram_url),
         ) if url]
 
+    def clean(self):
+        embed = (self.map_embed or "").strip()
+        if embed.startswith("<"):
+            m = re.search(r'src="([^"]+)"', embed)
+            embed = m.group(1) if m else ""
+        embed = embed.replace("&amp;", "&")
+        if embed and not MAP_EMBED_RE.match(embed):
+            raise ValidationError({"map_embed": "Aseita de'it iframe ka URL https://www.google.com/maps/embed?..."})
+        self.map_embed = embed
+
     @property
     def map_embed_url(self):
+        if self.map_embed and MAP_EMBED_RE.match(self.map_embed):
+            return self.map_embed
         lat, lng = float(self.latitude), float(self.longitude)
         d = 0.006
         return (
@@ -64,6 +102,8 @@ class SiteProfile(models.Model):
 
     @property
     def map_link(self):
+        if self.maps_link:
+            return self.maps_link
         return f"https://www.openstreetmap.org/?mlat={self.latitude}&mlon={self.longitude}#map=17/{self.latitude}/{self.longitude}"
 
 
@@ -188,6 +228,9 @@ class Member(models.Model):
     focus_kazu = models.BooleanField("Fokus: akompañamentu kazu", default=False)
     focus_legal = models.BooleanField("Fokus: lei no polítika", default=False)
     focus_edukasaun = models.BooleanField("Fokus: edukasaun & mobilizasaun", default=False)
+    focus_feto = models.BooleanField("Fokus: direitu feto", default=False)
+    focus_agrikultura = models.BooleanField("Fokus: agrikultura", default=False)
+    focus_ambiente = models.BooleanField("Fokus: ambiente", default=False)
     website = models.URLField("Website", blank=True)
     logo = models.ImageField("Logo", upload_to="membru/", blank=True)
     order = models.PositiveSmallIntegerField("Orden", default=0)
@@ -204,7 +247,18 @@ class Member(models.Model):
     @property
     def focus(self):
         return [k for k, on in (("kazu", self.focus_kazu), ("lei", self.focus_legal),
-                                ("edukasaun", self.focus_edukasaun)) if on]
+                                ("edukasaun", self.focus_edukasaun), ("feto", self.focus_feto),
+                                ("agrikultura", self.focus_agrikultura), ("ambiente", self.focus_ambiente)) if on]
+
+    @property
+    def mark(self):
+        """Sigla ba marka kartaun (ezemplu 'HAK'); se mamuk, letra dahuluk husi naran."""
+        if self.acronym:
+            return self.acronym[:4]
+        words = [w for w in re.split(r"[\s'’]+", self.name) if w]
+        if len(words) > 1:
+            return "".join(w[0] for w in words[:3]).upper()
+        return self.name[:3].upper()
 
 
 class Document(models.Model):
@@ -315,3 +369,19 @@ class CaseReport(models.Model):
 
     def __str__(self):
         return f"{self.get_case_type_display()} — {self.municipality}"
+
+
+class NewsletterSubscriber(models.Model):
+    """Ema ne'ebé subskreve newsletter husi uma pájina."""
+
+    email = models.EmailField("Email", unique=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    is_active = models.BooleanField("Ativu", default=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+        verbose_name = "Subskritór newsletter"
+        verbose_name_plural = "Newsletter"
+
+    def __str__(self):
+        return self.email

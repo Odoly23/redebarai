@@ -1,7 +1,8 @@
 # Rede ba Rai — Land Network Timor-Leste (redebarai.org)
 
-Portál informasaun & advokasia ofisiál Rede ba Rai. **Mobile-first**, HTML5, CSS3, Vanilla JS,
-**Bootstrap 5.3.9**, **AOS 2.3.1**, template **Django 5.2 LTS / 6.1**.
+Portál informasaun & advokasia ofisiál Rede ba Rai. **Mobile-first**, **HTML5**, CSS3, Vanilla JS,
+**Bootstrap 5.3.9** (versaun estável foun liu), Bootstrap Icons 1.13.2, **AOS 2.3.4**, **Django 5.2 LTS / 6.1**.
+Dezeñu v3 (Dezembru 2026) hanesan tema WordPress v2 iha `wordpress-theme/`.
 
 ## Hahú
 
@@ -19,32 +20,57 @@ Website: http://127.0.0.1:8000 · Admin: http://127.0.0.1:8000/admin · Testu: `
 
 | # | Seksaun | Âncora |
 |---|---------|--------|
-| 1 | Hero (vizaun) + slogan ticker 6 + fundu foto crossfade + orbit munisípiu 13 | `#uma` |
-| 2 | Stats: 24 membru, 13 munisípiu, 180+ kazu, 2001 (count-up) | — |
-| 3 | Kona-ba ami: simbolu Ai-to'os interativu, vizaun, misaun, valor 9 | `#kona-ba-ami` |
-| 4 | Programa prioridade 3 + koordenadór + organizasaun | `#programa` |
-| 5 | Diretóriu membru (filtru fokus & munisípiu), kategoria 3, kuota, Ekipa Tau Matan | `#membru` |
-| 6 | Atividade: kolajen foto 5, lightbox swipe `1 / 5`, fahe FB/WA/kopia link, média sosiál | `#atividade` |
-| 7 | Publikasaun PDF (filtru, lian TET/PT/EN) + Lei N.º 13/2017 | `#publikasaun` |
-| 8 | Sekretariadu 5 + sentru pengaduan (modal "Hato'o Kazu", WhatsApp, mapa) | `#sekretariadu` |
+| 1 | Hero foto tomak (Ken Burns) + butaun 2 | `#uma` |
+| 2 | Faixa estatístika: 24+, 13, 180+, 2001 (count-up) | `#estatistika` |
+| 3 | Kona-ba ami: foto + badge 2001, vizaun, misaun, pilar 3, valor 9 | `#kona-ba-ami` |
+| 4 | Programa: kartaun foto 5 + kartaun "Hamutuk ho Ami" | `#programa` |
+| 5 | Membru: filtru munisípiu + área fokus, kategoria 3, Ekipa Tau Matan | `#membru` |
+| 6 | Notísia: Atividade + Notísia, buska + filtru kategoria, kartaun boot | `#notisia` |
+| 7 | Publikasaun: Lei N.º 13/2017 + dokumentu (filtru) | `#publikasaun` |
+| 8 | Parseiru & doadór: karrosel logo animadu + grade tuir tipu | `#parseiru` |
+| 9 | Istória impaktu (atividade + sitasaun) | `#istoria` |
+| 10 | Sekretariadu 5 | `#sekretariadu` |
+| 11 | Kontaktu: formuláriu, info, newsletter, mapa Google (Fundasaun Haburas) | `#kontaktu` |
 
-Ponsel: menu **Offcanvas** (`offcanvas-end`, butaun ≥48px) no **bottom action bar** (`d-md-none fixed-bottom`):
-Uma · Atividade · Publikasaun · Hato'o Kazu.
+Ponsel: menu **Offcanvas** no **bottom bar** (`d-md-none fixed-bottom`): Uma · Notísia · Publikasaun · Hato'o Kazu.
+Header mihis bainhira scroll; butaun "fila ba leten". Animasaun: AOS + CSS (respeita `prefers-reduced-motion`).
 
-## Estrutura
+## Estrutura folder
 
 ```
-templates/base.html               CDN Bootstrap/Icons/AOS (SRI), meta SEO/OG, fallback AOS
-templates/partials/navbar.html    top bar + header sticky + lian 4 + offcanvas
-templates/partials/footer.html
-templates/partials/               bottom_bar, case_modal, lightbox, activity_card, share,
-                                  social_hub, doc_card, land_law, focus_pill, page_header…
-templates/pages/                  activities, activity_detail, documents, news_*, partners, contact
-static/css/rbr-custom.css         tema mobile-first (tokens iha :root)
-static/js/rbr-app.js              i18n 4 lian, AOS, lightbox, filtru, count-up, share, embed
-core/models.py                    SiteProfile, HeroSlide, Activity(+ActivityPhoto), Member, Partner,
-                                  Document, NewsPost, CaseReport, ContactMessage
-core/content.py                   konteúdu fiksu (valor, programa, sekretariadu, Lei 13/2017) + ezemplu
+redebarai/
+├── manage.py
+├── requirements.txt
+├── README.md
+├── config/                      # projetu Django
+│   ├── settings.py              # lian TET/ID/PT/EN, static, media, email
+│   ├── urls.py                  # admin/, i18n/, core
+│   ├── asgi.py · wsgi.py
+├── core/                        # app prinsipál
+│   ├── models.py                # SiteProfile, HeroSlide, Activity, ActivityPhoto, Member, Partner,
+│   │                            # Document, NewsPost, ContactMessage, CaseReport, NewsletterSubscriber
+│   ├── views.py                 # home, atividade, publikasaun, notísia, parseiru, kontaktu, newsletter, kazu
+│   ├── urls.py · forms.py · admin.py
+│   ├── content.py               # testu fiksu: valor, programa, área programa, sekretariadu, Lei 13/2017
+│   ├── context_processors.py    # `site` + `rbr` iha template hotu
+│   ├── middleware.py            # lian husi cookie (Tetum default)
+│   ├── tests.py
+│   └── migrations/ 0001 … 0004_v3_design.py
+├── templates/
+│   ├── base.html                # HTML5, Bootstrap 5.3.9 + Icons + AOS (CDN ho SRI), meta SEO/OG
+│   ├── home.html                # uma pájina (seksaun 11)
+│   ├── pages/                   # activities, activity_detail, documents, news_list, news_detail,
+│   │                            # partners, contact
+│   └── partials/                # navbar, footer, bottom_bar, case_modal, lightbox, dcard, doc_card,
+│                                # activity_card, page_header, pagination, share, land_law, …
+├── static/
+│   ├── css/rbr-custom.css       # baze (tokens, komponente)
+│   ├── css/rbr-v2.css           # dezeñu v3: header, hero, kartaun, logo, mapa, animasaun
+│   ├── js/rbr-app.js            # i18n 4 lian, filtru, buska, count-up, lightbox, header, to-top
+│   └── img/                     # logo-rbr*.png, apple-touch-icon.png, placeholder-1…8.svg
+├── locale/tet/LC_MESSAGES/
+├── media/                       # upload (foto, logo, PDF) — la iha git
+└── wordpress-theme/rede-ba-rai/ # tema WordPress ho dezeñu hanesan
 ```
 
 ## Lian 4 (TET default | ID | PT | EN)
@@ -55,11 +81,13 @@ ID/PT/EN iha `DICT` iha leten JS. Konteúdu husi admin (títulu atividade, dokum
 
 ## Admin — atu kompleta
 
-- **Perfil instituisaun:** enderesu, **koordenada mapa** (agora aproximadu ba Farol), WhatsApp, Facebook/YouTube/Instagram.
+- **Perfil instituisaun:** enderesu, **Google Maps embed** (default: Haburas Foundation), WhatsApp,
+  Facebook/YouTube/Instagram, **foto hero**, **foto Kona-ba Ami**, istória impaktu + sitasaun.
 - **Atividade:** upload foto 5 (foto orden 0 = foto boot). Bainhira mamuk, atividade *Ezemplu* mak mosu.
-- **Membru:** naran, kategoria, munisípiu, fokus (kazu / lei / edukasaun). Mamuk → lista membru husi ekipa servisu.
+- **Membru:** naran, sigla, kategoria, munisípiu, fokus (kazu / lei / edukasaun / feto / agrikultura / ambiente), logo.
+- **Parseiru no doadór:** naran, tipu (Doadór / Parseiru / Rede), **logo** (PNG transparente ~400×160), website.
+- **Newsletter:** lista email subskritór.
 - **Dokumentu:** kategoria + lian (`TET, PT, EN`) + PDF.
-- **Slide hero:** foto fundu hero.
 - **Pengaduan kazu:** simu husi modal; email ba `RBR_CASE_EMAIL`.
 
 ## Produsaun
