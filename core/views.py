@@ -8,6 +8,7 @@ from django.core.paginator import Paginator
 from django.db.models import Prefetch
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
+from django.utils.text import slugify
 from django.views.decorators.http import require_POST
 
 from . import content
@@ -57,8 +58,8 @@ def _news_feed(limit=7):
     for n in NewsPost.objects.filter(is_published=True)[:limit]:
         items.append({
             "title": n.title, "url": n.get_absolute_url(), "date": n.published_on,
-            "place": n.municipality, "excerpt": n.excerpt, "image": n.image.url if n.image else "",
-            "cat": "notisia", "cat_label": "Notísia",
+            "place": n.municipality, "excerpt": n.excerpt, "image": n.image_src,
+            "cat": slugify(n.category or "Notísia") or "notisia", "cat_label": n.category or "Notísia",
         })
     items.sort(key=lambda x: x["date"], reverse=True)
     items = items[:limit]

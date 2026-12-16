@@ -177,3 +177,31 @@ class ContactInfoTests(TestCase):
         self.assertContains(r, "mailto:info@redebarai.org")
         self.assertContains(r, "https://wa.me/67077163059")
         self.assertContains(r, "+670 77163059")
+
+
+class WordPressCleanTests(TestCase):
+    def test_hidden_spam_block_removed_and_html_sanitized(self):
+        from core.management.commands.import_wordpress import HIDDEN_BLOCK_RE, SPAM_RE, autop
+        from core.templatetags.rbr_tags import richtext
+        raw = ('<p>Feto Sira Nia Direitu ba Rai</p><!-- wp:html --><div style="position: fixed; top: -4568px; '
+               'left: -4039px;"><p><a href="https://x.example">casino online</a></p></div><!-- /wp:html -->')
+        cleaned = HIDDEN_BLOCK_RE.sub("", raw)
+        self.assertNotIn("casino", cleaned)
+        self.assertIn("Feto Sira Nia Direitu ba Rai", cleaned)
+        self.assertTrue(SPAM_RE.search("najnowsze kasyna online — wypłaty"))
+        self.assertIn("<p>Liña 1<br>liña 2</p>", autop("Liña 1\nliña 2\n\nParágrafu 2"))
+        out = str(richtext('<p onclick="x()">Ok <script>alert(1)</script><a href="javascript:x">l</a>'
+                           '<img src="https://redebarai.org/a.jpg" onerror="x()"></p>'))
+        for bad in ("onclick", "<script", "javascript:", "onerror"):
+            self.assertNotIn(bad, out)
+        self.assertIn('src="https://redebarai.org/a.jpg"', out)
+        self.assertEqual(str(richtext("Liña\n\nfoun")), "<p>Liña</p>\n\n<p>foun</p>")
+
+    def test_news_with_remote_image_and_category(self):
+        NewsPost.objects.create(title="Notísia WP", slug="notisia-wp", excerpt="Rezumu", body="<p>Testu <b>forte</b></p>",
+                                category="Workshop", image_url="https://redebarai.org/wp-content/uploads/a.jpg")
+        r = self.client.get(reverse("core:news_detail", args=["notisia-wp"]))
+        self.assertContains(r, "<b>forte</b>", html=False)
+        self.assertContains(r, 'src="https://redebarai.org/wp-content/uploads/a.jpg"')
+        h = self.client.get(reverse("core:home"))
+        self.assertContains(h, 'data-news-cat="workshop"')

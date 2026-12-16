@@ -309,11 +309,15 @@ class NewsPost(models.Model):
     body = models.TextField("Konteúdu", blank=True)
     municipality = models.CharField("Munisípiu", max_length=60, blank=True)
     image = models.ImageField("Imajen", upload_to="notisia/", blank=True)
+    image_url = models.URLField("Imajen (link)", max_length=500, blank=True,
+                                help_text="Uza de'it se la upload imajen (ezemplu imajen husi website WordPress uluk).")
+    category = models.CharField("Kategoria", max_length=60, blank=True, default="Notísia")
     published_on = models.DateField("Data", default=timezone.localdate)
     is_published = models.BooleanField("Publika", default=True)
+    wp_id = models.PositiveIntegerField("ID WordPress", null=True, blank=True, unique=True, editable=False)
 
     class Meta:
-        ordering = ["-published_on"]
+        ordering = ["-published_on", "-id"]
         verbose_name = "Notísia"
         verbose_name_plural = "Notísia"
 
@@ -322,6 +326,10 @@ class NewsPost(models.Model):
 
     def get_absolute_url(self):
         return reverse("core:news_detail", args=[self.slug])
+
+    @property
+    def image_src(self):
+        return self.image.url if self.image else self.image_url
 
 
 class ContactMessage(models.Model):

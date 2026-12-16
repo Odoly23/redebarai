@@ -1,5 +1,5 @@
 <article class="rbr-newsrow">
-  {% if post.image %}<img src="{{ post.image.url }}" alt="" class="rbr-newsrow__img" loading="lazy" width="320" height="200">{% endif %}
+  {% if post.image_src %}<img src="{{ post.image_src }}" alt="" class="rbr-newsrow__img" loading="lazy" width="320" height="200">{% endif %}
   <div>
     <p class="rbr-news__meta">
       <time datetime="{{ post.published_on|date:'Y-m-d' }}">{{ post.published_on|date:"d/m/Y" }}</time>{% if post.municipality %}, {{ post.municipality }}{% endif %}

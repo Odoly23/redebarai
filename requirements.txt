@@ -1,2 +1,7 @@
 Django>=5.2,<6.2
 Pillow>=10.0
+nh3>=0.2
+# Opsionál: atu importa husi database WordPress (manage.py import_wordpress)
+PyMySQL>=1.1
+# Opsionál: Django iha MySQL/MariaDB (DJANGO_DB_ENGINE=mysql)
+# mysqlclient>=2.2

@@ -90,6 +90,32 @@ ID/PT/EN iha `DICT` iha leten JS. Konteúdu husi admin (títulu atividade, dokum
 - **Dokumentu:** kategoria + lian (`TET, PT, EN`) + PDF.
 - **Pengaduan kazu:** simu husi modal; email ba `RBR_CASE_EMAIL`.
 
+## Importa notísia husi WordPress uluk
+
+```bash
+# 1. Importa dump phpMyAdmin (.sql) ba MySQL/MariaDB
+mysql -u root -p -e "CREATE DATABASE rederai_rederai CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci"
+mysql -u root -p rederai_rederai < rederai_rederai.sql
+# 2. Haree uluk (la rai buat ida), depois importa
+pip install pymysql nh3
+WP_DB_PASSWORD=... python manage.py import_wordpress --db rederai_rederai --user root --dry-run
+WP_DB_PASSWORD=... python manage.py import_wordpress --db rederai_rederai --user root \
+    --uploads /dalan/ba/wp-content/uploads     # opsionál: kopia imajen ba media/wp/
+```
+
+Importer lee de'it postajen publika; la foti users, komentáriu ka opsaun. Postajen spam (konta hacker,
+liafuan kazinu/aposta), blok HTML subar no duplikadu la tama. HTML hamoos ho `nh3` (la iha script/iframe/style).
+Bele hala'o dala barak (atualiza tuir `wp_id`). Se la iha `--uploads`, imajen uza link `https://redebarai.org/wp-content/uploads/…`.
+
+## Database MySQL/MariaDB (servidór)
+
+```bash
+pip install mysqlclient
+export DJANGO_DB_ENGINE=mysql DJANGO_DB_NAME=redebarai DJANGO_DB_USER=redebarai DJANGO_DB_PASSWORD=... DJANGO_DB_HOST=localhost
+python manage.py migrate
+```
+Database tenke `utf8mb4`. Se la define `DJANGO_DB_ENGINE`, Django uza SQLite (`db.sqlite3`).
+
 ## Produsaun
 
 `DJANGO_SECRET_KEY`, `DJANGO_DEBUG=0`, `DJANGO_ALLOWED_HOSTS`, `DJANGO_CSRF_TRUSTED_ORIGINS`,
