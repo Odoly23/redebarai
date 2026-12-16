@@ -11,6 +11,8 @@ import sys
 from pathlib import Path
 
 import django.conf.locale
+
+TESTING = len(sys.argv) > 1 and sys.argv[1] == "test"
 from django.core.exceptions import ImproperlyConfigured
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -160,7 +162,7 @@ SERVE_MEDIA = os.environ.get("DJANGO_SERVE_MEDIA", "0") == "1"
 STORAGES = {
     "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
     "staticfiles": {
-        "BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage" if DEBUG
+        "BACKEND": "django.contrib.staticfiles.storage.StaticFilesStorage" if (DEBUG or TESTING)
         else "whitenoise.storage.CompressedManifestStaticFilesStorage",
     },
 }
@@ -229,7 +231,6 @@ if not DEBUG:
     # Servidór iha kotuk proxy (nginx / cPanel) ne'ebé haruka X-Forwarded-Proto.
     SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
     # Saat `manage.py test`: klien tes uza HTTP → la redirect (produsaun la afeta).
-    TESTING = len(sys.argv) > 1 and sys.argv[1] == "test"
     SECURE_SSL_REDIRECT = os.environ.get("DJANGO_SSL_REDIRECT", "1") == "1" and not TESTING
     SESSION_COOKIE_SECURE = True
     CSRF_COOKIE_SECURE = True

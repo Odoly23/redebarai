@@ -84,8 +84,13 @@ def inline_css(context, path):
             with open(src, encoding="utf-8") as fh:
                 css = fh.read()
         else:
-            with staticfiles_storage.open(staticfiles_storage.stored_name(path)) as fh:
-                css = fh.read().decode("utf-8")
+            try:
+                with staticfiles_storage.open(staticfiles_storage.stored_name(path)) as fh:
+                    css = fh.read().decode("utf-8")
+            except (ValueError, FileNotFoundError):  # seidauk collectstatic → uza fail fonte
+                manifest = False
+                with open(finders.find(path), encoding="utf-8") as fh:
+                    css = fh.read()
         base = static(path).rsplit("/", 1)[0] + "/"
 
         def fix(m):
