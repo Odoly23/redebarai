@@ -112,7 +112,7 @@ def _home_context():
         "news_feed": feed,
         "news_categories": sorted({(i["cat"], i["cat_label"]) for i in feed}, key=lambda x: x[1]),
         "fallback_activities": [] if feed else content.FALLBACK_ACTIVITIES,
-        "documents": Document.objects.filter(is_published=True)[:6],
+        "documents": Document.objects.filter(is_published=True).order_by("-id")[:6],  # foun liu iha website
         "fallback_documents": content.FALLBACK_DOCUMENTS,
         "document_categories": Document.Category.choices,
         "land_law": content.LAND_LAW,

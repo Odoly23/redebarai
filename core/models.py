@@ -265,17 +265,18 @@ class Document(models.Model):
     """Submisaun, relatóriu peskiza no dokumentu advokasia."""
 
     class Category(models.TextChoices):
-        SUBMISAUN = "submisaun", "Submisaun Komisaun C / OJE"
+        SUBMISAUN = "submisaun", "Submisaun & pareser"
         CEDAW = "cedaw", "Relatóriu UN CEDAW"
-        PESKIZA = "peskiza", "Info Sheet Peskiza"
-        ADVOKASIA = "advokasia", "Advokasia Kazu"
+        PESKIZA = "peskiza", "Peskiza & info sheet"
+        ADVOKASIA = "advokasia", "Relatóriu despeju & advokasia"
 
     title = models.CharField("Títulu", max_length=255)
     category = models.CharField("Kategoria", max_length=20, choices=Category.choices)
     summary = models.TextField("Rezumu", blank=True)
-    published_on = models.DateField("Data publikasaun", default=timezone.localdate)
+    published_on = models.DateField("Data publikasaun", default=timezone.localdate, null=True, blank=True,
+                                    help_text="Husik mamuk se la hatene data.")
     language = models.CharField(
-        "Lian dokumentu", max_length=40, default="TET",
+        "Lian dokumentu", max_length=40, default="TET", blank=True,
         help_text="Kódigu lian separa ho vírgula: TET, PT, EN, ID",
     )
     file = models.FileField("Arkivu", upload_to="dokumentus/", blank=True)
@@ -283,7 +284,7 @@ class Document(models.Model):
     is_published = models.BooleanField("Publika", default=True)
 
     class Meta:
-        ordering = ["-published_on"]
+        ordering = [models.F("published_on").desc(nulls_last=True), "-id"]
         verbose_name = "Dokumentu"
         verbose_name_plural = "Dokumentus"
 

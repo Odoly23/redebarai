@@ -142,9 +142,12 @@ SECRETARIAT = [
      "phone": "77716158", "email": "Alvir.oliveira97@gmail.com"},
 ]
 
+# Lista membru husi redebarai.org/about-us/membru-rede-ba-rai/ (Dezembru 2026).
 MEMBER_ORGS_KNOWN = [
-    "Asosiasaun HAK", "Belun", "FTM", "Fundasaun Haburas", "JSMP", "Jurista Advokasia",
-    "KSI", "La'o Hamutuk", "Liberta", "MDI", "Oxfam", "Tahan", "Unaer",
+    "Asosiasaun HAK", "Belun", "AJAR", "Fokupers", "FONGTIL", "Rede Covalima", "Forum Tau Matan",
+    "ACbit", "Hasatil", "Reinu Oecusse", "JSMP", "KSI", "La'o Hamutuk", "MDI", "Liberta",
+    "Luta Hamutuk", "Mokatil", "RHTO", "Oxfam", "Permatil", "Rede Feto", "Fundasaun Mahein",
+    "UNAER", "Jurista Advokasia", "CGT",
 ]
 
 EXTERNAL_LINKS = [
@@ -209,7 +212,7 @@ def known_members():
     seidauk iha Member iha admin). Fokus hetan husi ekipa programa.
     Munisípiu seidauk hatene — kompleta iha admin.
     """
-    alias = {"HAK": "Asosiasaun HAK", "Ass. HAK": "Asosiasaun HAK"}
+    alias = {"HAK": "Asosiasaun HAK", "Ass. HAK": "Asosiasaun HAK", "Unaer": "UNAER", "FTM": "Forum Tau Matan"}
     focus = {}
     for p in PROGRAMS:
         for org in p["team"]:

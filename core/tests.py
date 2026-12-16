@@ -153,3 +153,17 @@ class V3Tests(TestCase):
         self.assertContains(r, 'data-dir-muni-btn="Baukau"')
         self.assertContains(r, 'data-dir-focus="feto"')
         self.assertContains(r, ">GFB<")
+
+
+class OfficialDataTests(TestCase):
+    """Migrasaun 0005 tama membru 25 no publikasaun husi redebarai.org."""
+
+    def test_members_and_documents_loaded(self):
+        self.assertEqual(Member.objects.count(), 25)
+        self.assertTrue(Member.objects.filter(acronym="KSI", focus_kazu=True).exists())
+        self.assertGreaterEqual(Document.objects.count(), 15)
+        r = self.client.get(reverse("core:home"))
+        self.assertContains(r, "Kdadalak Sulimutu Institute")
+        self.assertContains(r, "Infosheet husi Rede ba Rai")
+        self.assertContains(r, "drive.google.com/file/d/1ZSTy5qD67jkwh4ItknSx_ruuh7YSyJSW")
+        self.assertNotContains(r, "casino")
