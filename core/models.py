@@ -46,9 +46,9 @@ class SiteProfile(models.Model):
     office_hours = models.CharField(
         "Oras servisu", max_length=120, default="Segunda – Sesta, 08:30 – 17:00"
     )
-    phone = models.CharField("Telefone sekretariadu", max_length=30, default="77811481")
-    email = models.EmailField("Email sekretariadu", default="vieiraloivacho@gmail.com")
-    whatsapp_1 = models.CharField("WhatsApp hotline 1", max_length=20, default="77811481")
+    phone = models.CharField("Telefone sekretariadu", max_length=30, default="77163059")
+    email = models.EmailField("Email sekretariadu", default="info@redebarai.org")
+    whatsapp_1 = models.CharField("WhatsApp hotline 1", max_length=20, default="77163059")
     whatsapp_2 = models.CharField("WhatsApp hotline 2", max_length=20, default="77542969", blank=True)
     facebook_url = models.URLField("Facebook Page", blank=True,
                                    help_text="URL Facebook Page (mós uza ba embed). Ezemplu: https://www.facebook.com/RedebaRai")

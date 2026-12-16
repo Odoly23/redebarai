@@ -118,7 +118,7 @@ MEDIA_ROOT = BASE_DIR / "media"
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 # Where contact-form messages are e-mailed. Console backend in dev.
-RBR_CONTACT_EMAIL = os.environ.get("RBR_CONTACT_EMAIL", "vieiraloivacho@gmail.com")
+RBR_CONTACT_EMAIL = os.environ.get("RBR_CONTACT_EMAIL", "info@redebarai.org")
 # Pengaduan kazu husi modal "Hato'o Kazu" → Koordenadór Kazu.
 RBR_CASE_EMAIL = os.environ.get("RBR_CASE_EMAIL", "ameuredebarai@gmail.com")
 EMAIL_BACKEND = os.environ.get(

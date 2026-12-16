@@ -9,8 +9,8 @@ defined( 'ABSPATH' ) || exit;
 
 function rbr_option_defaults() {
 	return array(
-		'email'           => 'vieiraloivacho@gmail.com',
-		'whatsapp_1'      => '77811481',
+		'email'           => 'info@redebarai.org',
+		'whatsapp_1'      => '77163059',
 		'whatsapp_2'      => '77542969',
 		'address'         => "Fundasaun Haburas, Rua Celestino da Silva\nFarol, Díli, Timor-Leste",
 		'hours'           => 'Segunda – Sesta, 08:30 – 17:00',

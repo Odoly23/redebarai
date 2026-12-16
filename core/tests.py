@@ -167,3 +167,13 @@ class OfficialDataTests(TestCase):
         self.assertContains(r, "Infosheet husi Rede ba Rai")
         self.assertContains(r, "drive.google.com/file/d/1ZSTy5qD67jkwh4ItknSx_ruuh7YSyJSW")
         self.assertNotContains(r, "casino")
+
+
+class ContactInfoTests(TestCase):
+    def test_official_contact_everywhere(self):
+        site = SiteProfile.load()
+        self.assertEqual((site.email, site.phone, site.whatsapp_1), ("info@redebarai.org", "77163059", "77163059"))
+        r = self.client.get(reverse("core:home"))
+        self.assertContains(r, "mailto:info@redebarai.org")
+        self.assertContains(r, "https://wa.me/67077163059")
+        self.assertContains(r, "+670 77163059")
