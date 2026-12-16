@@ -1,0 +1,12 @@
+{# Mapa Google karrega de'it bainhira vizitante klik: la iha cookie terseiru no pájina lalais liu. #}
+<div class="rbr-map rbr-map--facade{% if tall %} rbr-map--tall{% endif %}" data-map-src="{{ site.map_embed_url }}">
+  <div class="rbr-map__facade">
+    <i class="bi bi-geo-alt-fill" aria-hidden="true"></i>
+    <p class="rbr-map__addr">{{ site.address|linebreaksbr }}</p>
+    <div class="d-flex flex-wrap justify-content-center gap-2">
+      <button type="button" class="btn rbr-btn-green" data-map-load><span data-i18n="show_map">Hatudu mapa</span></button>
+      <a class="btn rbr-btn-outline" href="{{ site.map_link }}" target="_blank" rel="noopener"><span data-i18n="open_maps">Loke iha Google Maps</span></a>
+    </div>
+    <p class="rbr-map__note" data-i18n="map_note">Mapa husi Google sei karrega bainhira ita klik.</p>
+  </div>
+</div>

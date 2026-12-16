@@ -1,5 +1,6 @@
 {# Modal pengaduan kazu rai. Funsiona mós sein JS (POST normal ba core:case_report). #}
 <div class="modal fade rbr-modal" id="rbrCaseModal" tabindex="-1" aria-labelledby="rbrCaseModalLabel" aria-hidden="true">
+  <template data-lazy>
   <div class="modal-dialog modal-lg modal-dialog-scrollable modal-fullscreen-sm-down">
     <form class="modal-content" method="post" action="{% url 'core:case_report' %}" novalidate>
       {% csrf_token %}
@@ -48,4 +49,5 @@
       </div>
     </form>
   </div>
+  </template>
 </div>

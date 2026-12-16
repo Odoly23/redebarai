@@ -311,7 +311,7 @@
   /* Kamus v2 (tema WordPress tuir referénsia) */
   var V2 = {
     id: {
-      show_all_members: "Lihat semua anggota", show_more_news: "Lihat berita lainnya", show_more_docs: "Lihat publikasi lainnya", show_less: "Tampilkan lebih sedikit", e404_title: "Halaman ini tidak ditemukan", e404_p: "Halaman ini sudah dipindah atau tidak ada. Mulai lagi dari beranda atau cari berita.", e404_home: "Kembali ke beranda", news_none: "Belum ada berita. Sekretariat akan menerbitkan kegiatan baru di sini.", act_see_news: "Lihat berita dari lapangan", members_note: "Daftar sebagian. Sekretariat akan melengkapi direktori 24 anggota.", all_activities: "Semua kegiatan", all_docs: "Semua publikasi", all_partners: "Lihat semua mitra", hero_badge: "Jaringan nasional sejak 2001", hero_title: "Tanah yang aman, masa depan yang baik bagi Timor-Leste",
+      show_all_members: "Lihat semua anggota", show_more_news: "Lihat berita lainnya", show_more_docs: "Lihat publikasi lainnya", show_less: "Tampilkan lebih sedikit", e404_title: "Halaman ini tidak ditemukan", e404_p: "Halaman ini sudah dipindah atau tidak ada. Mulai lagi dari beranda atau cari berita.", e404_home: "Kembali ke beranda", news_none: "Belum ada berita. Sekretariat akan menerbitkan kegiatan baru di sini.", act_see_news: "Lihat berita dari lapangan", show_map: "Tampilkan peta", map_note: "Peta Google dimuat setelah Anda klik.", members_note: "Daftar sebagian. Sekretariat akan melengkapi direktori 24 anggota.", all_activities: "Semua kegiatan", all_docs: "Semua publikasi", all_partners: "Lihat semua mitra", hero_badge: "Jaringan nasional sejak 2001", hero_title: "Tanah yang aman, masa depan yang baik bagi Timor-Leste",
       cta_work: "Lihat kerja kami", cta_report: "Baca laporan terbaru", cta_join: "Bergabung", nav_contact: "Kontak", nav_home: "Beranda", bb_news: "Berita",
       about_badge: "Bekerja untuk keadilan tanah", about_eyebrow: "Tentang kami", about_title: "Satu suara nasional untuk keadilan tanah",
       about_p1: "Rede ba Rai didirikan pada 12 Maret 2001 oleh organisasi masyarakat sipil yang melihat kisah yang sama terulang di seluruh negeri: keluarga tanpa sertifikat yang aman, komunitas yang digusur tanpa kompensasi adil, dan perempuan yang tidak dilibatkan dalam keputusan tentang tanah.",
@@ -339,7 +339,7 @@
       quick_links: "Tautan cepat", footer_about: "Jaringan advokasi nasional dari 24 organisasi masyarakat sipil untuk hak atas tanah, hak atas tempat tinggal dan keadilan sosial di Timor-Leste, sejak 12 Maret 2001.", rights: "Hak cipta dilindungi."
     },
     pt: {
-      show_all_members: "Ver todos os membros", show_more_news: "Ver mais notícias", show_more_docs: "Ver mais publicações", show_less: "Mostrar menos", e404_title: "Não encontrámos esta página", e404_p: "A página mudou ou não existe. Volte ao início ou procure nas notícias.", e404_home: "Voltar ao início", news_none: "Ainda não há notícias. O secretariado vai publicar novas atividades aqui.", act_see_news: "Ver notícias do terreno", members_note: "Lista parcial. O secretariado vai completar o diretório dos 24 membros.", all_activities: "Todas as atividades", all_docs: "Todas as publicações", all_partners: "Ver todos os parceiros", hero_badge: "Rede nacional desde 2001", hero_title: "Terra segura, um futuro melhor para Timor-Leste",
+      show_all_members: "Ver todos os membros", show_more_news: "Ver mais notícias", show_more_docs: "Ver mais publicações", show_less: "Mostrar menos", e404_title: "Não encontrámos esta página", e404_p: "A página mudou ou não existe. Volte ao início ou procure nas notícias.", e404_home: "Voltar ao início", news_none: "Ainda não há notícias. O secretariado vai publicar novas atividades aqui.", act_see_news: "Ver notícias do terreno", show_map: "Mostrar mapa", map_note: "O mapa do Google só carrega quando clicar.", members_note: "Lista parcial. O secretariado vai completar o diretório dos 24 membros.", all_activities: "Todas as atividades", all_docs: "Todas as publicações", all_partners: "Ver todos os parceiros", hero_badge: "Rede nacional desde 2001", hero_title: "Terra segura, um futuro melhor para Timor-Leste",
       cta_work: "Conheça o nosso trabalho", cta_report: "Ler o relatório mais recente", cta_join: "Junte-se a nós", nav_contact: "Contacto", nav_home: "Início", bb_news: "Notícias",
       about_badge: "A trabalhar pela justiça da terra", about_eyebrow: "Sobre nós", about_title: "Uma voz nacional pela justiça da terra",
       about_p1: "A Rede ba Rai foi fundada a 12 de março de 2001 por organizações da sociedade civil que viam a mesma história repetir-se em todo o país: famílias sem título seguro, comunidades despejadas sem compensação justa e mulheres excluídas das decisões sobre a terra.",
@@ -367,7 +367,7 @@
       quick_links: "Ligações rápidas", footer_about: "Rede nacional de advocacia com 24 organizações da sociedade civil pelos direitos à terra e à habitação e pela justiça social em Timor-Leste, desde 12 de março de 2001.", rights: "Todos os direitos reservados."
     },
     en: {
-      show_all_members: "See all members", show_more_news: "See more news", show_more_docs: "See more publications", show_less: "Show less", e404_title: "We couldn't find this page", e404_p: "This page has moved or no longer exists. Start again from the home page or browse the news.", e404_home: "Back to home", news_none: "No news yet. The secretariat will publish new activities here.", act_see_news: "See news from the field", members_note: "Partial list. The secretariat will complete the directory of all 24 members.", all_activities: "All activities", all_docs: "All publications", all_partners: "See all partners", hero_badge: "National network since 2001", hero_title: "Secure land, a brighter future for Timor-Leste",
+      show_all_members: "See all members", show_more_news: "See more news", show_more_docs: "See more publications", show_less: "Show less", e404_title: "We couldn't find this page", e404_p: "This page has moved or no longer exists. Start again from the home page or browse the news.", e404_home: "Back to home", news_none: "No news yet. The secretariat will publish new activities here.", act_see_news: "See news from the field", show_map: "Show map", map_note: "The Google map loads only when you click.", members_note: "Partial list. The secretariat will complete the directory of all 24 members.", all_activities: "All activities", all_docs: "All publications", all_partners: "See all partners", hero_badge: "National network since 2001", hero_title: "Secure land, a brighter future for Timor-Leste",
       cta_work: "See our work", cta_report: "Read our latest report", cta_join: "Join us", nav_contact: "Contact", nav_home: "Home", bb_news: "News",
       about_badge: "Working for land justice", about_eyebrow: "About us", about_title: "A national voice for land justice",
       about_p1: "Rede ba Rai was founded on 12 March 2001 by civil society organisations that saw the same story repeating across the country: families without secure title, communities evicted without fair compensation, and women left out of decisions about land.",
@@ -400,8 +400,7 @@
 
   var LANGS = ["tet", "id", "pt", "en"];
   var STORE = "rbr-lang";
-  var nodes = $$("[data-i18n]");
-  nodes.forEach(function (el) { el.setAttribute("data-i18n-tet", el.textContent.trim()); });
+  // Testu Tetum orijinál rai de'it bainhira troka lian (setLang) — la toka DOM iha karrega.
 
   function t(key) {
     var lang = document.documentElement.getAttribute("data-lang") || "tet";
@@ -561,47 +560,15 @@
     });
   }
 
-  /* ── Slider hero: sinkroniza pontu (iha li'ur carousel) + movimentu redusidu ── */
-  var heroSlider = document.getElementById("rbrHeroSlider");
-  if (heroSlider) {
-    var heroDots = $$(".rbr-hero__dots [data-bs-slide-to]");
-    heroSlider.addEventListener("slid.bs.carousel", function (ev) {
-      heroDots.forEach(function (d, i) {
-        var on = i === ev.to;
-        d.classList.toggle("active", on);
-        if (on) d.setAttribute("aria-current", "true"); else d.removeAttribute("aria-current");
-      });
-    });
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      heroSlider.removeAttribute("data-bs-ride");
-      heroSlider.setAttribute("data-bs-interval", "false");
-    }
-  }
-
-  /* ── 6b. Limite lista: hatudu item balun de'it, butaun "Haree hotu" ───
-     data-limit = desktop, data-limit-sm = ponsel (<768px). Bainhira filtru/buska
-     ativu (iha item hidden), limite la aplika atu rezultadu la subar. */
-  var mqSm = window.matchMedia("(max-width: 767.98px)");
+  /* ── 6b. Limite lista: CSS (:nth-child) subar item liu; JS de'it troka klase ──
+     .is-expanded = hatudu hotu; .is-filtering = filtru/buska ativu (hatudu rezultadu hotu). */
   var currentLang = function () { return document.documentElement.getAttribute("data-lang") || "tet"; };
   var refreshLimits = function () {
-    $$("[data-limit],[data-limit-sm]").forEach(function (box) {
-      var attr = mqSm.matches && box.hasAttribute("data-limit-sm") ? "data-limit-sm" : "data-limit";
-      var n = box.hasAttribute(attr) ? parseInt(box.getAttribute(attr), 10) : Infinity;
-      var kids = Array.prototype.slice.call(box.children);
-      var filtering = kids.some(function (c) { return c.hidden; });
-      var expanded = box.classList.contains("is-expanded");
-      var over = 0;
-      kids.forEach(function (c, i) {
-        var hide = !filtering && !expanded && i >= n;
-        c.classList.toggle("is-over", hide);
-        if (hide) over++;
-      });
+    $$("[data-limit]").forEach(function (box) {
+      var filtering = Array.prototype.some.call(box.children, function (c) { return c.hidden; });
+      box.classList.toggle("is-filtering", filtering);
       var btn = $('[data-limit-more="' + box.id + '"]');
-      if (btn) {
-        var wrap = btn.parentElement;
-        wrap.hidden = filtering || (over === 0 && !expanded) || kids.length <= n;
-        btn.setAttribute("aria-expanded", expanded ? "true" : "false");
-      }
+      if (btn) btn.parentElement.classList.toggle("is-hidden", filtering);
     });
   };
   $$("[data-limit-more]").forEach(function (btn) {
@@ -610,15 +577,13 @@
     var label = btn.innerHTML;
     btn.addEventListener("click", function () {
       var open = box.classList.toggle("is-expanded");
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
       btn.innerHTML = open ? '<span data-i18n="show_less">' + (DICT[currentLang()] && DICT[currentLang()].show_less || "Hatudu uitoan") + "</span>" : label;
-      refreshLimits();
       if (!open) box.scrollIntoView({ block: "start", behavior: "smooth" });
       if (window.AOS) window.AOS.refresh();
     });
   });
-  if (mqSm.addEventListener) mqSm.addEventListener("change", refreshLimits);
   window.rbrRefreshLimits = refreshLimits;
-  refreshLimits();
 
   /* ── 7. Filtru publikasaun (uma pájina) ─────────────────────────────── */
   var docBtns = $$("[data-doc-cat]");
@@ -694,31 +659,155 @@
   $$("[data-map-load]").forEach(function (btn) {
     btn.addEventListener("click", function () {
       var box = btn.closest("[data-map-src]");
-      box.innerHTML = '<iframe title="Mapa sekretariadu Rede ba Rai" src="' + box.getAttribute("data-map-src") + '" loading="lazy" referrerpolicy="no-referrer"></iframe>';
+      var f = document.createElement("iframe");
+      f.title = "Mapa sekretariadu Rede ba Rai";
+      f.src = box.getAttribute("data-map-src");
+      f.referrerPolicy = "strict-origin-when-cross-origin";
+      f.allowFullscreen = true;
+      box.classList.remove("rbr-map--facade");
+      box.replaceChildren(f);
     });
   });
 
-  /* ── Bootstrap: depende ba bundle (defer) ───────────────────────────── */
-  document.addEventListener("DOMContentLoaded", function () {
-    /* 2. AOS */
-    if (window.AOS) {
-      window.AOS.init({ duration: 750, easing: "ease-out-cubic", once: true, offset: 50, disable: reduceMotion });
-    } else {
-      document.documentElement.classList.add("aos-off");
+  /* ── Animasaun scroll (kompatível ho atributu data-aos, CSS AOS mini) ──
+     IntersectionObserver: la lee layout → la iha "forced reflow" (TBT ki'ik). */
+  window.AOS = { refresh: function () {} };
+  (function () {
+    var els = $$("[data-aos]");
+    if (!els.length) return;
+    if (reduceMotion || !("IntersectionObserver" in window)) {
+      els.forEach(function (el) { el.classList.add("aos-animate"); });
+      return;
     }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add("aos-animate"); io.unobserve(en.target); }
+      });
+    }, { rootMargin: "0px 0px -8% 0px" });
+    els.forEach(function (el) { io.observe(el); });
+  })();
 
-    if (!window.bootstrap) return;
-    var bs = window.bootstrap;
+  /* ── Slider hero (la presiza Bootstrap): fade, auto, seta, pontu, swipe ── */
+  var hero = document.getElementById("rbrHeroSlider");
+  if (hero) {
+    var slides = $$(".carousel-item", hero);
+    var dots = $$("[data-hero-to]");
+    var cur = 0, timer = null, paused = false;
+    var hydrate = function (i) {
+      var img = slides[i] && $("img[data-src]", slides[i]);
+      if (!img) return;
+      if (img.getAttribute("data-srcset")) img.srcset = img.getAttribute("data-srcset");
+      img.src = img.getAttribute("data-src");
+      img.removeAttribute("data-src");
+    };
+    var go = function (i) {
+      if (!slides.length) return;
+      i = (i + slides.length) % slides.length;
+      hydrate(i); hydrate((i + 1) % slides.length);
+      slides[cur].classList.remove("active");
+      slides[i].classList.add("active");
+      dots.forEach(function (d, k) {
+        d.classList.toggle("active", k === i);
+        if (k === i) d.setAttribute("aria-current", "true"); else d.removeAttribute("aria-current");
+      });
+      cur = i;
+    };
+    var stop = function () { clearInterval(timer); timer = null; };
+    var start = function () {
+      stop();
+      if (!reduceMotion && !paused && slides.length > 1 && !document.hidden) timer = setInterval(function () { go(cur + 1); }, 6000);
+    };
+    $$("[data-hero-prev]").forEach(function (b) { b.addEventListener("click", function () { go(cur - 1); start(); }); });
+    $$("[data-hero-next]").forEach(function (b) { b.addEventListener("click", function () { go(cur + 1); start(); }); });
+    dots.forEach(function (d) { d.addEventListener("click", function () { go(parseInt(d.getAttribute("data-hero-to"), 10)); start(); }); });
+    hero.addEventListener("mouseenter", function () { paused = true; stop(); });
+    hero.addEventListener("mouseleave", function () { paused = false; start(); });
+    document.addEventListener("visibilitychange", start);
+    var x0 = null;
+    hero.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+    hero.addEventListener("touchend", function (e) {
+      if (x0 === null) return;
+      var dx = e.changedTouches[0].clientX - x0; x0 = null;
+      if (Math.abs(dx) > 40) { go(cur + (dx < 0 ? 1 : -1)); start(); }
+    }, { passive: true });
+    window.addEventListener("load", function () { setTimeout(function () { hydrate(1); start(); }, 1200); });
+  }
+
+  /* ── Bootstrap: karrega bainhira presiza (interasaun uluk) ──────────────
+     Menu, modal, lightbox no alert uza Bootstrap. La karrega iha inísiu (TBT ki'ik);
+     karrega iha toke/tecla dahuluk. Klik ne'ebé akontese molok karrega, hala'o fali. */
+  var bsSrc = (document.querySelector('meta[name="rbr-bs"]') || {}).content;
+  var bsReady = null, pending = null;
+  var loadBootstrap = function () {
+    if (bsReady) return bsReady;
+    bsReady = new Promise(function (resolve, reject) {
+      if (window.bootstrap) return resolve(window.bootstrap);
+      var sc = document.createElement("script");
+      sc.src = bsSrc; sc.async = true;
+      sc.onload = function () { resolve(window.bootstrap); };
+      sc.onerror = reject;
+      document.head.appendChild(sc);
+    }).then(function (bs) { initBootstrap(bs); return bs; });
+    return bsReady;
+  };
+  var replay = function (bs, el) {
+    var t = el.closest("[data-bs-toggle]");
+    if (t) {
+      var target = document.querySelector(t.getAttribute("data-bs-target") || t.getAttribute("href"));
+      var kind = t.getAttribute("data-bs-toggle");
+      if (target && kind === "offcanvas") bs.Offcanvas.getOrCreateInstance(target).toggle(t);
+      if (target && kind === "modal") bs.Modal.getOrCreateInstance(target).toggle(t);
+      return;
+    }
+    var al = el.closest('[data-bs-dismiss="alert"]');
+    if (al) { bs.Alert.getOrCreateInstance(al.closest(".alert")).close(); return; }
+    var ph = el.closest("[data-lb-src]");
+    if (ph) ph.click();
+  };
+  document.addEventListener("click", function (e) {
+    if (window.bootstrap) return;
+    var el = e.target.closest('[data-bs-toggle], [data-bs-dismiss="alert"], [data-lb-src]');
+    if (!el) return;
+    e.preventDefault();
+    pending = el;
+    loadBootstrap().then(function (bs) { if (pending) { var p = pending; pending = null; replay(bs, p); } });
+  }, true);
+  ["pointerdown", "keydown", "touchstart"].forEach(function (ev) {
+    window.addEventListener(ev, function () { loadBootstrap(); }, { once: true, passive: true });
+  });
+  if ($("[data-open-case-modal]")) loadBootstrap();
+
+  /* Karrosel logo: kria kópia daruak (ba loop infinitu) depois karrega pájina */
+  window.addEventListener("load", function () {
+    $$(".rbr-marquee__track").forEach(function (tr) {
+      var ul = tr.querySelector("ul");
+      if (!ul) return;
+      var c = ul.cloneNode(true);
+      c.setAttribute("aria-hidden", "true");
+      $$("a", c).forEach(function (a) { a.tabIndex = -1; });
+      $$("img", c).forEach(function (i) { i.alt = ""; });
+      tr.appendChild(c);
+      tr.classList.add("is-ready");
+    });
+  });
+
+  /* Konteúdu menu/modal iha <template data-lazy>: tama ba DOM de'it bainhira presiza. */
+  function hydrateLazy() {
+    var tpls = $$("template[data-lazy]");
+    if (!tpls.length) return;
+    tpls.forEach(function (t) { t.replaceWith(t.content); });
+    var lang = document.documentElement.getAttribute("data-lang") || "tet";
+    if (lang !== "tet") setLang(lang, false);
+  }
+
+  function initBootstrap(bs) {
+    hydrateLazy();
 
     /* Taka offcanvas bainhira klik âncora */
     var menuEl = document.getElementById("rbrMenu");
     $$("[data-close-menu]").forEach(function (a) {
       a.addEventListener("click", function () { var m = bs.Offcanvas.getInstance(menuEl); if (m) m.hide(); });
     });
-
-    /* Hero: la book se movimentu redusidu */
-    var heroBg = document.getElementById("rbrHeroBg");
-    if (heroBg && reduceMotion) bs.Carousel.getOrCreateInstance(heroBg).pause();
 
     /* 8. Lightbox atividade */
     var lbModalEl = document.getElementById("rbrLightbox");
@@ -767,5 +856,5 @@
 
     /* Loke modal kazu se formuláriu fila ho erru */
     if ($("[data-open-case-modal]")) bs.Modal.getOrCreateInstance("#rbrCaseModal").show();
-  });
+  }
 })();

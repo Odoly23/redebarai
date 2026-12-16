@@ -1,8 +1,10 @@
-Django>=5.2,<6.2
+Django>=6.0,<6.2  # perlu Python 3.12+ (CSP bawaan Django 6)
 Pillow>=10.0
 nh3>=0.2
 whitenoise>=6.9
 gunicorn>=23.0
+argon2-cffi>=23.1  # hash password Argon2
+Brotli>=1.1       # WhiteNoise: kompresaun brotli
 # Opsionál: Django iha MySQL/MariaDB (DJANGO_DB_ENGINE=mysql)
 # mysqlclient>=2.2
 # Opsionál: importa notísia husi database WordPress uluk (manage.py import_wordpress)

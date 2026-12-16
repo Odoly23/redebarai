@@ -6,3 +6,4 @@ media/
 staticfiles/
 .env
 wordpress-theme/*.zip
+assets_src/.build/

@@ -29,15 +29,15 @@ class HomeTests(TestCase):
         r = self.client.get(reverse("core:home"))
         for marker in ['<!DOCTYPE html>', 'id="uma"', 'id="kona-ba-ami"', 'id="programa"', 'id="membru"',
                        'id="notisia"', 'id="publikasaun"', 'id="parseiru"', 'id="sekretariadu"', 'id="kontaktu"',
-                       "offcanvas-end", "rbr-bottombar", "rbrCaseModal", "rbrLightbox", "bootstrap@5.3.9",
-                       "aos@2.3.4", "data-totop", "Lei N.º 13/2017", "180", "Rai mak dignidade",
+                       "offcanvas-end", "rbr-bottombar", "rbrCaseModal", "<style nonce=",
+                       "rbr-bs", "data-totop", "Lei N.º 13/2017", "180", "Rai mak dignidade",
                        "google.com/maps/embed", "Haburas%20Foundation", "rbr-marquee", 'action="/newsletter/"']:
             self.assertContains(r, marker)
 
     def test_no_fake_examples_when_empty(self):
         r = self.client.get(reverse("core:home"))
         self.assertNotContains(r, "Suku Uma-Quic")
-        self.assertNotContains(r, "rbr-tag--sample")
+        self.assertNotContains(r, "rbr-tag rbr-tag--sample")
         self.assertContains(r, 'data-i18n="news_none"')
         self.assertNotContains(self.client.get(reverse("core:activities")), "Ezemplu")
 
@@ -66,7 +66,7 @@ class ContentTests(TestCase):
         self.assertContains(r, "Treinamentu Ermera")
         self.assertNotContains(r, "Suku Uma-Quic")
         self.assertContains(r, "rbr-ncard--feature")
-        self.assertContains(r, "/media/atividade/")
+        self.assertContains(r, "/media/_r/")  # foto atividade → WebP responsivu
         d = self.client.get(a.get_absolute_url())
         self.assertContains(d, "KSI, MDI")
         self.assertEqual(d.content.decode().count('data-lb-group="act-treinamentu-ermera"'), 1)
@@ -266,3 +266,32 @@ class DownloadImagesTests(TestCase):
 def io_sink():
     import io
     return io.StringIO()
+
+
+
+class SecurityTests(TestCase):
+    def test_security_headers_and_no_cdn(self):
+        r = self.client.get(reverse("core:home"))
+        csp = r["Content-Security-Policy"]
+        self.assertIn("script-src 'self' 'nonce-", csp)
+        self.assertIn("frame-ancestors 'none'", csp)
+        self.assertNotIn("unsafe-inline", csp)
+        nonce = csp.split("'nonce-")[1].split("'")[0]
+        self.assertContains(r, f'<script nonce="{nonce}">')
+        self.assertIn("camera=()", r["Permissions-Policy"])
+        self.assertEqual(r["X-Frame-Options"], "DENY")
+        self.assertEqual(r["Cross-Origin-Opener-Policy"], "same-origin")
+        body = r.content.decode()
+        for cdn in ("cdn.jsdelivr.net", "unpkg.com", "fonts.googleapis.com"):
+            self.assertNotIn(cdn, body)
+        self.assertNotIn("<iframe", body)  # mapa karrega de'it bainhira klik
+
+    def test_admin_login_throttle(self):
+        from django.contrib.auth.models import User
+        User.objects.create_superuser("admin", "a@example.org", "Password-forte-123!")
+        url = reverse("admin:login")
+        for _ in range(5):
+            self.assertEqual(self.client.post(url, {"username": "admin", "password": "sala"}).status_code, 200)
+        r = self.client.post(url, {"username": "admin", "password": "Password-forte-123!"})
+        self.assertEqual(r.status_code, 429)
+        self.assertTrue(User.objects.get().password.startswith("argon2"))

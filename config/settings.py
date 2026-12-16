@@ -63,6 +63,11 @@ INSTALLED_APPS = [
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
     "whitenoise.middleware.WhiteNoiseMiddleware",  # serve static iha produsaun (cPanel/gunicorn)
+    "django.middleware.gzip.GZipMiddleware",  # kompresa HTML (token CSRF Django mascarado → seguru kontra BREACH)
+    "django.middleware.http.ConditionalGetMiddleware",  # ETag / 304
+    "django.middleware.csp.ContentSecurityPolicyMiddleware",  # CSP bawaan Django 6
+    "core.middleware.SecurityHeadersMiddleware",
+    "core.middleware.AdminLoginThrottleMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "core.middleware.CookieLocaleMiddleware",
     "django.middleware.common.CommonMiddleware",
@@ -85,6 +90,7 @@ TEMPLATES = [
                 "django.template.context_processors.i18n",
                 "django.contrib.auth.context_processors.auth",
                 "django.contrib.messages.context_processors.messages",
+                "django.template.context_processors.csp",
                 "core.context_processors.site_info",
             ],
         },
@@ -117,7 +123,7 @@ else:
 
 AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator"},
-    {"NAME": "django.contrib.auth.password_validation.MinimumLengthValidator"},
+    {"NAME": "django.contrib.auth.password_validation.MinimumLengthValidator", "OPTIONS": {"min_length": 12}},
     {"NAME": "django.contrib.auth.password_validation.CommonPasswordValidator"},
     {"NAME": "django.contrib.auth.password_validation.NumericPasswordValidator"},
 ]
@@ -147,6 +153,8 @@ STATICFILES_DIRS = [BASE_DIR / "static"]
 STATIC_ROOT = BASE_DIR / "staticfiles"
 MEDIA_URL = "media/"
 MEDIA_ROOT = BASE_DIR / "media"
+# 1 = Django serve /media/ (se web server la halo). Di'ak liu: nginx/Apache serve folder media/ diretamente.
+SERVE_MEDIA = os.environ.get("DJANGO_SERVE_MEDIA", "0") == "1"
 
 STORAGES = {
     "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
@@ -171,6 +179,46 @@ EMAIL_BACKEND = os.environ.get(
 DEFAULT_FROM_EMAIL = os.environ.get("DJANGO_DEFAULT_FROM_EMAIL", "website@redebarai.org")
 
 
+# --- Seguransa (proteksaun bawaan Django) ----------------------------------
+from django.utils.csp import CSP  # noqa: E402
+
+ADMIN_URL = os.environ.get("DJANGO_ADMIN_URL", "admin/").strip("/") + "/"
+ADMIN_LOGIN_MAX_FAILS = 5
+ADMIN_LOGIN_LOCK_SECONDS = 15 * 60
+USE_X_FORWARDED_FOR = os.environ.get("DJANGO_BEHIND_PROXY", "0") == "1"
+
+# Content-Security-Policy: script de'it husi servidór rasik + nonce; la iha CDN, la iha inline.
+_IMG_EXTRA = [h for h in os.environ.get("DJANGO_CSP_IMG_HOSTS", "https://redebarai.org").split(",") if h]
+SECURE_CSP = {
+    "default-src": [CSP.SELF],
+    "script-src": [CSP.SELF, CSP.NONCE],
+    "style-src": [CSP.SELF, CSP.NONCE],
+    "img-src": [CSP.SELF, "data:", *_IMG_EXTRA],
+    "font-src": [CSP.SELF],
+    "connect-src": [CSP.SELF],
+    "frame-src": ["https://www.google.com", "https://maps.google.com", "https://www.openstreetmap.org",
+                  "https://www.facebook.com"],
+    "form-action": [CSP.SELF],
+    "frame-ancestors": [CSP.NONE],
+    "base-uri": [CSP.SELF],
+    "object-src": [CSP.NONE],
+}
+# Admin Django uza style inline balun → CSP espesiál de'it ba /admin/.
+SECURE_CSP_ADMIN = {**SECURE_CSP, "style-src": [CSP.SELF, CSP.UNSAFE_INLINE], "img-src": [CSP.SELF, "data:", *_IMG_EXTRA]}
+SECURE_CROSS_ORIGIN_OPENER_POLICY = "same-origin"
+
+# Password admin: Argon2 (forte liu), PBKDF2 hanesan reserva.
+PASSWORD_HASHERS = [
+    "django.contrib.auth.hashers.Argon2PasswordHasher",
+    "django.contrib.auth.hashers.PBKDF2PasswordHasher",
+    "django.contrib.auth.hashers.PBKDF2SHA1PasswordHasher",
+    "django.contrib.auth.hashers.ScryptPasswordHasher",
+]
+SESSION_COOKIE_AGE = 8 * 60 * 60  # sesaun admin 8 oras
+SESSION_COOKIE_SAMESITE = "Lax"
+CSRF_COOKIE_SAMESITE = "Lax"
+CSRF_COOKIE_HTTPONLY = True
+
 # --- Seguransa produsaun --------------------------------------------------
 SECURE_CONTENT_TYPE_NOSNIFF = True
 SECURE_REFERRER_POLICY = "strict-origin-when-cross-origin"
@@ -185,6 +233,9 @@ if not DEBUG:
     SECURE_HSTS_SECONDS = int(os.environ.get("DJANGO_HSTS_SECONDS", "31536000"))
     SECURE_HSTS_INCLUDE_SUBDOMAINS = os.environ.get("DJANGO_HSTS_SUBDOMAINS", "0") == "1"
     SECURE_HSTS_PRELOAD = False
+    if SECURE_SSL_REDIRECT:
+        SECURE_CSP["upgrade-insecure-requests"] = True
+        SECURE_CSP_ADMIN["upgrade-insecure-requests"] = True
     # HSTS subdomínio/preload la ativa automátiku: subdomínio hosting (mail., cpanel.) bele seidauk HTTPS.
     SILENCED_SYSTEM_CHECKS = ["security.W005", "security.W021"]
 

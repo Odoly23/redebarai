@@ -4,6 +4,8 @@
 {% block title %}{{ post.title }} — Rede ba Rai{% endblock %}
 {% block meta_description %}{{ post.excerpt|truncatewords:30 }}{% endblock %}
 {% block og_title %}{{ post.title }}{% endblock %}
+{% block og_image %}{% if post.image_src %}{% if post.image %}{{ request.scheme }}://{{ request.get_host }}{{ post.image_src|img_w:1600 }}{% else %}{{ post.image_src }}{% endif %}{% else %}{{ block.super }}{% endif %}{% endblock %}
+{% block jsonld %}<script type="application/ld+json" nonce="{{ csp_nonce }}">{"@context":"https://schema.org","@type":"NewsArticle","headline":"{{ post.title|escapejs }}","datePublished":"{{ post.published_on|date:'Y-m-d' }}","description":"{{ post.excerpt|truncatewords:40|escapejs }}","inLanguage":"tet","mainEntityOfPage":"{{ request.build_absolute_uri }}","publisher":{"@type":"NGO","name":"Rede ba Rai"}{% if post.image_src %},"image":"{% if post.image %}{{ request.scheme }}://{{ request.get_host }}{{ post.image_src|img_w:1600 }}{% else %}{{ post.image_src }}{% endif %}"{% endif %}}</script>{% endblock %}
 
 {% block content %}
 <article class="rbr-article">
@@ -20,7 +22,7 @@
       <h1 class="rbr-article__title">{{ post.title }}</h1>
       {% if not post.wp_id %}<p class="rbr-article__lede">{{ post.excerpt }}</p>{% endif %}
     </header>
-    {% if post.image_src %}<img src="{{ post.image_src }}" alt="" class="rbr-article__img">{% endif %}
+    {% if post.image_src %}<img src="{{ post.image_src|img_w:960 }}"{% with ss=post.image_src|img_srcset %}{% if ss %} srcset="{{ ss }}" sizes="(min-width: 992px) 900px, 100vw"{% endif %}{% endwith %} alt="{{ post.title }}" class="rbr-article__img" fetchpriority="high">{% endif %}
     <div class="rbr-article__body">{{ post.body|richtext }}</div>
   </div>
 </article>

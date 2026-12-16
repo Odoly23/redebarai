@@ -1,7 +1,11 @@
 # Rede ba Rai — Land Network Timor-Leste (redebarai.org)
 
 Portál informasaun & advokasia ofisiál Rede ba Rai. **Mobile-first**, **HTML5**, CSS3, Vanilla JS,
-**Bootstrap 5.3.9** (versaun estável foun liu), Bootstrap Icons 1.13.2, **AOS 2.3.4**, **Django 5.2 LTS / 6.1**.
+**Bootstrap 5.3.9** (versaun estável foun liu), Bootstrap Icons 1.13.2, animasaun scroll (atributu AOS),
+**Django 6.0 / 6.1** (Python 3.12+). Asset hotu iha servidór rasik — la iha CDN.
+
+**Lighthouse (lokál, mode produsaun):** desktop 100/100/100/100 · ponsel 97–100 performance, 100 acessibilidade,
+100 best practices, 100 SEO (variasaun ki'ik tuir CPU servidór).
 Dezeñu v3 (Dezembru 2026) hanesan tema WordPress v2 iha `wordpress-theme/`.
 
 ## Hahú
@@ -121,11 +125,38 @@ python manage.py migrate
 ```
 Database tenke `utf8mb4`. Se la define `DJANGO_DB_ENGINE`, Django uza SQLite (`db.sqlite3`).
 
+## Seguransa (proteksaun bawaan Django + ekstra)
+
+| Proteksaun | Oinsá |
+|---|---|
+| Content-Security-Policy | `ContentSecurityPolicyMiddleware` Django 6 + nonce; la iha script/style inline sein nonce, la iha CDN |
+| HTTPS, HSTS 1 tinan, cookie `Secure`/`HttpOnly`/`SameSite` | `SecurityMiddleware` bainhira `DJANGO_DEBUG=0` |
+| Clickjacking / COOP / nosniff / Referrer | `X-Frame-Options: DENY`, `frame-ancestors 'none'`, `Cross-Origin-Opener-Policy`, `nosniff` |
+| Permissions-Policy | kámara, mikrofone, lokalizasaun, pagamentu, nst. hamate (`core.middleware`) |
+| Password admin | Argon2 + validasaun (minimu 12 karakter, la komún) |
+| Brute-force login admin | bloku 15 min depois falla 5 (`AdminLoginThrottleMiddleware`) |
+| Dalan admin | troka ho `DJANGO_ADMIN_URL` (la hakerek iha robots.txt) |
+| CSRF, XSS, SQL injection | proteksaun Django (template auto-escape, ORM, token CSRF); HTML notísia hamoos ho `nh3` |
+| Formuláriu públiku | honeypot + limite 3/oras kada IP |
+| Upload / foto WordPress | Pillow verifika imajen loos; fail PHP subar rejeita |
+
+## Performance
+
+- CSS ida de'it (Bootstrap purge + ikon subset + tema), **inline ho nonce** (la iha pedidu ekstra); CSS ki'ik ba uma pájina.
+- Font Latin subset (Plus Jakarta Sans 24 KB, Open Sans 43 KB), ikon subset 5 KB.
+- Bootstrap JS karrega de'it bainhira vizitante toke/klik (menu, modal, lightbox); slider hero no animasaun scroll
+  ho JS rasik (IntersectionObserver, la iha forced reflow).
+- Foto: WebP automátiku 480/720/960/1600 px (`srcset`), slide hero tuir mai karrega bainhira presiza.
+- Mapa Google karrega de'it bainhira klik (la iha cookie terseiru). GZip + ETag; WhiteNoise (brotli, cache naruk).
+
+Bainhira muda CSS/template (klase foun) ka ikon: `python tools/build_assets.py` (presiza Node/npx + `pip install fonttools brotli`).
+Rezultadu (`static/css/*.min.css`, `static/fonts/`, `static/vendor/`) tama iha git — servidór la presiza Node.
+
 ## Deploy (produsaun)
 
 1. Kopia `.env.example` → `.env`, prenche `DJANGO_SECRET_KEY` (`python -c "import secrets;print(secrets.token_urlsafe(50))"`),
    database MySQL, email SMTP. `DJANGO_DEBUG=0`.
-2. `pip install -r requirements.txt mysqlclient`
+2. Python **3.12+**. `pip install -r requirements.txt mysqlclient`
 3. `python manage.py migrate && python manage.py collectstatic --noinput && python manage.py createsuperuser`
 4. `python manage.py check --deploy` (tenke la iha erru).
 

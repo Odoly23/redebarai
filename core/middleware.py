@@ -24,3 +24,49 @@ class CookieLocaleMiddleware:
         response = self.get_response(request)
         response.headers.setdefault("Content-Language", lang)
         return response
+
+
+class SecurityHeadersMiddleware:
+    """
+    Header seguransa ne'ebé Django la tau rasik:
+      * Permissions-Policy — hamate kámara, mikrofone, lokalizasaun, pagamentu, nst.
+      * CSP espesiál ba /admin/ (admin Django uza style inline balun).
+    Tenke iha MIDDLEWARE *depois* ContentSecurityPolicyMiddleware (process_response la'o uluk).
+    """
+
+    PERMISSIONS = ("camera=(), microphone=(), geolocation=(), payment=(), usb=(), magnetometer=(), "
+                   "gyroscope=(), accelerometer=(), browsing-topics=()")
+
+    def __init__(self, get_response):
+        self.get_response = get_response
+
+    def __call__(self, request):
+        response = self.get_response(request)
+        response.headers.setdefault("Permissions-Policy", self.PERMISSIONS)
+        admin_prefix = "/" + getattr(settings, "ADMIN_URL", "admin/")
+        if request.path.startswith(admin_prefix) and getattr(settings, "SECURE_CSP_ADMIN", None):
+            response._csp_config = settings.SECURE_CSP_ADMIN
+        return response
+
+
+class AdminLoginThrottleMiddleware:
+    """
+    Proteje login admin kontra brute-force: depois falla `ADMIN_LOGIN_MAX_FAILS` husi IP ida,
+    bloku `ADMIN_LOGIN_LOCK_SECONDS`. Kontador aumenta iha sinál user_login_failed (core/signals.py).
+    """
+
+    def __init__(self, get_response):
+        self.get_response = get_response
+
+    def __call__(self, request):
+        from django.http import HttpResponse
+
+        from .signals import is_locked
+
+        login_path = "/" + getattr(settings, "ADMIN_URL", "admin/") + "login/"
+        if request.method == "POST" and request.path == login_path and is_locked(request):
+            return HttpResponse(
+                "Tentativa barak liu. Koko fali iha minutu 15. / Too many attempts, try again in 15 minutes.",
+                status=429, content_type="text/plain; charset=utf-8",
+            )
+        return self.get_response(request)

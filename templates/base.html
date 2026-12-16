@@ -1,4 +1,4 @@
-{% load static i18n %}<!DOCTYPE html>
+{% load static i18n rbr_tags %}<!DOCTYPE html>
 {% get_current_language as LANGUAGE_CODE %}
 <html lang="tet" data-lang="tet" class="no-js">
 <head>
@@ -7,6 +7,7 @@
   <title>{% block title %}Rede ba Rai — Land Network Timor-Leste{% endblock %}</title>
   <meta name="description" content="{% block meta_description %}Rede ba Rai (Land Network Timor-Leste): koligasaun sosiedade sivíl ne'ebé dezde 12 Marsu 2001 defende direitu povu Timor-Leste ba rai no hela fatin ne'ebé justu no sustentavel.{% endblock %}">
   <meta name="theme-color" content="#1F4A2C">
+  <meta name="rbr-bs" content="{% static 'vendor/bootstrap.min.js' %}">
   <link rel="canonical" href="https://redebarai.org{{ request.path }}">
 
   <meta property="og:type" content="website">
@@ -22,25 +23,17 @@
   <link rel="apple-touch-icon" href="{% static 'img/apple-touch-icon.png' %}">
 
   {# AOS fallback: se skript tarde (>2.5s) ka falla, elementu [data-aos] sempre mosu. #}
-  <script>
+  <script nonce="{{ csp_nonce }}">
     document.documentElement.classList.replace("no-js", "js");
     setTimeout(function () { if (!window.AOS) document.documentElement.classList.add("aos-off"); }, 2500);
   </script>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-
-  {# Bootstrap 5.3.9 (versaun estável foun liu) + Bootstrap Icons 1.13.2 + AOS 2.3.4 — ho SRI #}
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet"
-        integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css" rel="stylesheet"
-        integrity="sha384-nWN3KqaaVcbEsCjLSV+2jMjh62Iny/+mN3srM8TZeM8N6aj7eDl5wwYggjAJ4/sJ" crossorigin="anonymous">
-  <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet"
-        integrity="sha384-/rJKQnzOkEo+daG0jMjU1IwwY9unxt1NBw3Ef2fmOJ3PW/TfAg2KXVoWwMZQZtw9" crossorigin="anonymous">
-
-  <link href="{% static 'css/rbr-custom.css' %}" rel="stylesheet">
-  <link href="{% static 'css/rbr-v2.css' %}" rel="stylesheet">
+  {# Asset hotu iha servidór rasik (la iha CDN): Bootstrap 5.3.9, Bootstrap Icons 1.13.2, AOS 2.3.4, font Latin. #}
+  <link rel="preload" href="{% static 'fonts/plus-jakarta-sans.woff2' %}" as="font" type="font/woff2" crossorigin>
+  {% block css %}{% inline_css "css/app.min.css" %}{% endblock %}
+  {% block preload %}{% endblock %}
+  {% jsonld jsonld_org %}
+  {% block jsonld %}{% endblock %}
   {% block extra_head %}{% endblock %}
 </head>
 <body class="{% block body_class %}{% endblock %}" data-server-lang="{{ LANGUAGE_CODE }}">
@@ -69,13 +62,9 @@
   <a href="#konteudu" class="rbr-totop" data-totop aria-label="Fila ba leten"><i class="bi bi-arrow-up" aria-hidden="true"></i></a>
   {% include "partials/bottom_bar.html" %}
   {% include "partials/case_modal.html" %}
-  {% include "partials/lightbox.html" %}
+  {% block lightbox %}{% endblock %}
   <div class="rbr-toast" role="status" aria-live="polite" data-toast hidden></div>
 
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"
-          integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"
-          integrity="sha384-n1AULnKdMJlK1oQCLNDL9qZsDgXtH6jRYFCpBtWFc+a9Yve0KSoMn575rk755NJZ" crossorigin="anonymous" defer></script>
   <script src="{% static 'js/rbr-app.js' %}" defer></script>
   {% if open_case_modal %}<span hidden data-open-case-modal></span>{% endif %}
   {% block extra_js %}{% endblock %}

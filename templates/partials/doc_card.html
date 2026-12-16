@@ -3,7 +3,7 @@
   <div class="rbr-doc__icon" aria-hidden="true"><i class="bi bi-file-earmark-pdf-fill"></i></div>
   <div class="rbr-doc__body">
     <p class="rbr-doc__cat">{{ cat_label }}{% if date %}, {{ date|date:"Y" }}{% endif %}</p>
-    <h3 class="rbr-doc__title">{{ title }}</h3>
+    <h2 class="rbr-doc__title">{{ title }}</h2>
     {% if summary %}<p class="rbr-doc__sum">{{ summary|truncatewords:26 }}</p>{% endif %}
     <div class="rbr-doc__foot">
       <ul class="rbr-doc__langs" aria-label="Lian dokumentu">

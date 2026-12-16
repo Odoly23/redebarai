@@ -1,7 +1,8 @@
+{% load rbr_tags %}
 {# Kartaun parseiru/doadór. Presiza `p`. #}
 <article class="rbr-partner">
   {% if p.logo %}
-    <img src="{{ p.logo.url }}" alt="" class="rbr-partner__logo" loading="lazy">
+    <img src="{{ p.logo.url|img_w:480 }}" alt="{{ p.name }}" class="rbr-partner__logo" loading="lazy" decoding="async">
   {% else %}
     <span class="rbr-partner__mark" aria-hidden="true">{{ p.name|slice:":1" }}</span>
   {% endif %}

@@ -750,3 +750,52 @@ section.rbr-partners { display: block; overflow: hidden; }
   .rbr-hero { min-height: max(500px, calc(100svh - 190px)); }
   .rbr-hero__inner { padding-block: 2.5rem 4.5rem; }
 }
+
+/* Mapa facade (klik atu karrega) */
+.rbr-map--facade { display: grid; place-items: center; text-align: center; padding: 1.5rem; aspect-ratio: auto; min-height: 260px;
+  background: repeating-linear-gradient(45deg, #EFE6D8 0 12px, #F2E9DC 12px 24px); }
+.rbr-map__facade > .bi { font-size: 2rem; color: var(--rbr-earth); }
+.rbr-map__addr { margin: .5rem 0 1rem; font-weight: 600; color: var(--rbr-ink); }
+.rbr-map__note { margin: .75rem 0 0; font-size: .8rem; color: var(--rbr-muted); }
+
+/* ==========================================================================
+   Aksesibilidade (WCAG AA): kontraste testu ≥ 4.5:1
+   ========================================================================== */
+:root { --rbr-accent-ink: #1F2A22; --rbr-accent-light: #F2A65A; }
+/* Butaun laranja: testu escuro (5.2:1) — laranja brand mantein moris */
+.rbr-btn-accent { --bs-btn-color: var(--rbr-accent-ink); --bs-btn-hover-color: var(--rbr-accent-ink); --bs-btn-active-color: var(--rbr-accent-ink);
+  --bs-btn-hover-bg: #F08D35; --bs-btn-hover-border-color: #F08D35; font-weight: 700; }
+.rbr-bottombar__sos, .rbr-bottombar__sos:hover { color: var(--rbr-accent-ink) !important; }
+.rbr-totop, .rbr-totop:hover { color: var(--rbr-accent-ink); }
+.rbr-icon--accent { color: var(--rbr-accent-ink); }
+/* Testu laranja iha fundu verde → laranja naroman */
+.rbr-footer__h, .rbr-footer__brand small, .rbr-eyebrow--light, .rbr-infocard__list li > .bi { color: var(--rbr-accent-light); }
+.rbr-footer__slogans, .rbr-footer__slogans li { color: #E9B96B; }
+.rbr-mcard__tags .is-ochre { background: #94621A; }
+/* Pontu slider: área klik 24×24 px (WCAG 2.5.8) */
+.rbr-hero__dots.carousel-indicators [data-bs-target] {
+  width: 24px; height: 24px; padding: 7px; background-clip: content-box; opacity: .55; border-radius: 50%;
+}
+.rbr-hero__dots.carousel-indicators .active { width: 36px; border-radius: 12px; opacity: 1; }
+.rbr-hero__dots.carousel-indicators { gap: 0; }
+
+/* Performance: seksaun okos la renderiza to'o besik ekran (estilu/layout ki'ik iha karrega) */
+.page-home #kona-ba-ami ~ section, .rbr-footer { content-visibility: auto; contain-intrinsic-size: auto 1000px; }
+
+/* Slider hero (JS rasik, la uza Bootstrap carousel) */
+.rbr-hero__slider .carousel-item { display: block; position: absolute; inset: 0; float: none; margin: 0; opacity: 0; transition: opacity 1s ease; }
+.rbr-hero__slider .carousel-item.active { opacity: 1; }
+.rbr-hero__dots { display: flex; align-items: center; }
+.rbr-hero__dots [data-hero-to] { width: 24px; height: 24px; padding: 7px; border: 0; border-radius: 50%; background: #fff; background-clip: content-box; opacity: .55; cursor: pointer; }
+.rbr-hero__dots .active { width: 36px; border-radius: 12px; opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .rbr-hero__slider .carousel-item { transition: none; } }
+
+/* Limite lista ho CSS (la presiza JS iha karrega) */
+.rbr-limit--8-6:not(.is-expanded):not(.is-filtering) > :nth-child(n+9) { display: none; }
+.rbr-more.is-hidden { display: none; }
+@media (max-width: 767.98px) {
+  .rbr-limit--8-6:not(.is-expanded):not(.is-filtering) > :nth-child(n+7),
+  .rbr-limit--sm3:not(.is-expanded):not(.is-filtering) > :nth-child(n+4) { display: none; }
+}
+@media (min-width: 768px) { .rbr-more--sm { display: none; } }
+.rbr-marquee__track:not(.is-ready) { animation: none; }

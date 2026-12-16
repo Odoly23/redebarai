@@ -1,0 +1,10 @@
+/* AOS 2.3.4 — CSS mini: animasaun ne'ebé uza de'it (fade-up/left/right, delay 100–300). Lisensa MIT. */
+[data-aos]{transition-property:opacity,transform;transition-duration:.75s;transition-timing-function:cubic-bezier(.215,.61,.355,1)}
+[data-aos^=fade]{opacity:0}
+[data-aos^=fade].aos-animate{opacity:1;transform:none}
+[data-aos=fade-up]{transform:translate3d(0,28px,0)}
+[data-aos=fade-right]{transform:translate3d(-28px,0,0)}
+[data-aos=fade-left]{transform:translate3d(28px,0,0)}
+[data-aos][data-aos-delay="100"].aos-animate{transition-delay:.1s}
+[data-aos][data-aos-delay="200"].aos-animate{transition-delay:.2s}
+[data-aos][data-aos-delay="300"].aos-animate{transition-delay:.3s}

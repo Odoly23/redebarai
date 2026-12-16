@@ -1,3 +1,4 @@
+{% load rbr_tags %}
 {% comment %}
 Kartaun atividade: kolajen foto 5 + informasaun + fahe.
 Parámetru: a (Activity). Foto asli de'it.
@@ -8,8 +9,8 @@ Desktop: foto prinsipál col-lg-6 + grid 2×2. Ponsel: foto prinsipál + thumbna
 <article class="rbr-act" data-aos="fade-up">
   <div class="rbr-act__collage" data-lb-group="{{ group }}" data-lb-title="{{ a.title }}">
       {% for p in a.photos.all|slice:":5" %}
-        <button type="button" class="rbr-act__ph{% if forloop.first %} rbr-act__ph--main{% endif %}" data-lb-src="{{ p.image.url }}" data-lb-caption="{{ p.caption }}" data-lb-index="{{ forloop.counter0 }}" aria-label="{{ p.caption|default:a.title }}">
-          <img src="{{ p.image.url }}" alt="{{ p.caption|default:a.title }}" loading="lazy" decoding="async">
+        <button type="button" class="rbr-act__ph{% if forloop.first %} rbr-act__ph--main{% endif %}" data-lb-src="{{ p.image.url|img_w:1600 }}" data-lb-caption="{{ p.caption }}" data-lb-index="{{ forloop.counter0 }}" aria-label="{{ p.caption|default:a.title }}">
+          <img src="{{ p.image.url|img_w:960 }}" alt="{{ p.caption|default:a.title }}" loading="lazy" decoding="async">
           {% if forloop.first %}<span class="rbr-act__badge"><i class="bi bi-images" aria-hidden="true"></i> {{ a.photos.all|length }} <span data-i18n="photos">Fotografia</span></span>{% endif %}
         </button>
       {% endfor %}

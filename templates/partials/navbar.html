@@ -62,6 +62,7 @@
     <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Taka"></button>
   </div>
   <div class="offcanvas-body">
+    <template data-lazy>
     <nav aria-label="Menu">
       <ul class="rbr-offcanvas__nav">
         <li><a href="{{ base }}#uma" data-close-menu><i class="bi bi-house-door" aria-hidden="true"></i><span data-i18n="nav_home">Uma</span></a></li>
@@ -83,5 +84,6 @@
         {% for label, icon, url in site.socials %}<a href="{{ url }}" target="_blank" rel="noopener" aria-label="{{ label }}"><i class="bi {{ icon }}" aria-hidden="true"></i></a>{% endfor %}
       </div>
     {% endif %}
+    </template>
   </div>
 </div>

@@ -1,18 +1,20 @@
 {% extends "base.html" %}
-{% load static %}
+{% load static rbr_tags %}
 
 {% block body_class %}page-home{% endblock %}
+{% block css %}{% inline_css "css/home.min.css" %}{% endblock %}
+{% block preload %}{% if hero_slides %}{% with first=hero_slides.0.src %}{% with ss=first|img_srcset %}<link rel="preload" as="image" href="{{ first|img_w:1600 }}"{% if ss %} imagesrcset="{{ ss }}" imagesizes="100vw"{% endif %} fetchpriority="high">{% endwith %}{% endwith %}{% endif %}{% endblock %}
 
 {% block content %}
 
 {# ═══ HERO: slider foto asli (Slide hero admin → foto perfil → foto atividade/notísia). La iha foto → fundu verde. ═══ #}
 <section id="uma" class="rbr-hero{% if not hero_slides %} rbr-hero--plain{% endif %}" aria-labelledby="hero-title">
   {% if hero_slides %}
-    <div id="rbrHeroSlider" class="carousel slide carousel-fade rbr-hero__slider" data-bs-ride="carousel" data-bs-interval="6000" data-bs-pause="hover" aria-label="Foto atividade Rede ba Rai">
+    <div id="rbrHeroSlider" class="rbr-hero__slider" role="region" aria-roledescription="carousel" aria-label="Foto atividade Rede ba Rai">
       <div class="carousel-inner">
         {% for sl in hero_slides %}
-          <div class="carousel-item{% if forloop.first %} active{% endif %}">
-            <img src="{{ sl.src }}" alt="{{ sl.caption }}" {% if forloop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %} decoding="async">
+          <div class="carousel-item{% if forloop.first %} active{% endif %}" role="group" aria-roledescription="slide" aria-label="{{ forloop.counter }} / {{ hero_slides|length }}">
+            {% if forloop.first %}<img src="{{ sl.src|img_w:1600 }}"{% with ss=sl.src|img_srcset %}{% if ss %} srcset="{{ ss }}" sizes="100vw"{% endif %}{% endwith %} alt="{{ sl.caption }}" fetchpriority="high" decoding="async">{% else %}<img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="{{ sl.src|img_w:1600 }}"{% with ss=sl.src|img_srcset %}{% if ss %} data-srcset="{{ ss }}" sizes="100vw"{% endif %}{% endwith %} alt="{{ sl.caption }}" decoding="async">{% endif %}
             {% if sl.caption %}
               <p class="rbr-hero__caption">{% if sl.url %}<a href="{{ sl.url }}">{{ sl.caption|truncatewords:14 }}</a>{% else %}{{ sl.caption|truncatewords:14 }}{% endif %}{% if sl.credit %} <span>Foto: {{ sl.credit }}</span>{% endif %}</p>
             {% endif %}
@@ -23,10 +25,10 @@
   {% endif %}
   <div class="container rbr-hero__inner">
     <div class="rbr-hero__content">
-      <p class="rbr-hero__kicker" data-aos="fade-up" data-i18n="hero_badge">Rede nasionál dezde 2001</p>
-      <h1 id="hero-title" class="rbr-hero__title" data-aos="fade-up" data-aos-delay="100" data-i18n="hero_title">Rai seguru, futuru di'ak ba Timor-Leste</h1>
-      <p class="rbr-hero__lead" data-aos="fade-up" data-aos-delay="200" data-i18n="vision">Povu Timor-Leste ne’ebé moris nafatin ho direitu no asesu ba rai no hela fatin ne’ebé maka justu no sustentavel.</p>
-      <div class="rbr-hero__cta" data-aos="fade-up" data-aos-delay="300">
+      <p class="rbr-hero__kicker" data-i18n="hero_badge">Rede nasionál dezde 2001</p>
+      <h1 id="hero-title" class="rbr-hero__title" data-i18n="hero_title">Rai seguru, futuru di'ak ba Timor-Leste</h1>
+      <p class="rbr-hero__lead" data-i18n="vision">Povu Timor-Leste ne’ebé moris nafatin ho direitu no asesu ba rai no hela fatin ne’ebé maka justu no sustentavel.</p>
+      <div class="rbr-hero__cta">
         <a class="btn rbr-btn-accent btn-lg" href="#programa"><span data-i18n="cta_work">Haree ami-nia servisu</span> <i class="bi bi-arrow-down-short" aria-hidden="true"></i></a>
         <a class="btn rbr-btn-outline-light btn-lg" href="#publikasaun"><span data-i18n="cta_report">Lee relatóriu foun</span></a>
       </div>
@@ -34,11 +36,11 @@
   </div>
   {% if hero_slides|length > 1 %}
         <div class="rbr-hero__controls">
-          <button class="rbr-hero__ctrl" type="button" data-bs-target="#rbrHeroSlider" data-bs-slide="prev" aria-label="Foto molok"><i class="bi bi-chevron-left" aria-hidden="true"></i></button>
-          <div class="carousel-indicators rbr-hero__dots">
-            {% for sl in hero_slides %}<button type="button" data-bs-target="#rbrHeroSlider" data-bs-slide-to="{{ forloop.counter0 }}"{% if forloop.first %} class="active" aria-current="true"{% endif %} aria-label="Foto {{ forloop.counter }}"></button>{% endfor %}
+          <button class="rbr-hero__ctrl" type="button" data-hero-prev aria-controls="rbrHeroSlider" aria-label="Foto molok"><i class="bi bi-chevron-left" aria-hidden="true"></i></button>
+          <div class="rbr-hero__dots">
+            {% for sl in hero_slides %}<button type="button" data-hero-to="{{ forloop.counter0 }}" aria-controls="rbrHeroSlider"{% if forloop.first %} class="active" aria-current="true"{% endif %} aria-label="Foto {{ forloop.counter }}"></button>{% endfor %}
           </div>
-          <button class="rbr-hero__ctrl" type="button" data-bs-target="#rbrHeroSlider" data-bs-slide="next" aria-label="Foto tuir mai"><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+          <button class="rbr-hero__ctrl" type="button" data-hero-next aria-controls="rbrHeroSlider" aria-label="Foto tuir mai"><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
         </div>
       {% endif %}
 </section>
@@ -64,7 +66,7 @@
       {% if about_image %}
       <div class="col-lg-6" data-aos="fade-right">
         <figure class="rbr-about__media">
-          <img src="{{ about_image }}" alt="Atividade Rede ba Rai ho komunidade" loading="lazy">
+          <img src="{{ about_image|img_w:960 }}"{% with ss=about_image|img_srcset %}{% if ss %} srcset="{{ ss }}" sizes="(min-width: 992px) 50vw, 100vw"{% endif %}{% endwith %} alt="Atividade Rede ba Rai ho komunidade" loading="lazy" decoding="async">
           <figcaption class="rbr-about__badge"><strong>2001</strong><span data-i18n="about_badge">Servisu ba justisa rai</span></figcaption>
         </figure>
       </div>
@@ -126,7 +128,7 @@
       {% for a in program_areas %}
         <article class="rbr-progcard">
           <a class="rbr-progcard__media{% if not a.image %} rbr-progcard__media--noimg{% endif %}" href="{{ act_url }}{% if a.category %}?kategoria={{ a.category }}{% endif %}" tabindex="-1" aria-hidden="true">
-            {% if a.image %}<img src="{{ a.image }}" alt="" loading="lazy">{% endif %}
+            {% if a.image %}<img src="{{ a.image|img_w:480 }}"{% with ss=a.image|img_srcset %}{% if ss %} srcset="{{ ss }}" sizes="(min-width: 992px) 33vw, (min-width: 576px) 50vw, 100vw"{% endif %}{% endwith %} alt="" loading="lazy" decoding="async">{% endif %}
             <span class="rbr-icon rbr-icon--float"><i class="bi {{ a.icon }}"></i></span>
           </a>
           <div class="rbr-progcard__body">
@@ -172,11 +174,11 @@
       </div>
       <p class="rbr-dir__count" aria-live="polite"><span data-i18n="showing">Hatudu</span> <strong data-dir-count>{{ members|length }}</strong> / {{ members|length }} <span data-i18n="members_shown">membru</span></p>
 
-      <ul class="rbr-members" data-limit="8" data-limit-sm="6" id="lista-membru">
+      <ul class="rbr-members rbr-limit rbr-limit--8-6" data-limit id="lista-membru">
         {% for m in members %}
           <li class="rbr-mcard" data-focus="{{ m.focus|join:' ' }}" data-muni="{{ m.municipality }}">
             {% if m.logo %}
-              <img class="rbr-mcard__logo" src="{{ m.logo.url }}" alt="" loading="lazy">
+              <img class="rbr-mcard__logo" src="{{ m.logo.url|img_w:480 }}" alt="" loading="lazy" decoding="async" width="64" height="64">
             {% else %}
               <span class="rbr-mcard__mark" aria-hidden="true">{{ m.mark }}</span>
             {% endif %}
@@ -188,7 +190,7 @@
           </li>
         {% endfor %}
       </ul>
-      <p class="rbr-more"><button type="button" class="btn rbr-btn-outline" data-limit-more="lista-membru" aria-controls="lista-membru" aria-expanded="false"><span data-i18n="show_all_members">Haree membru hotu</span> ({{ members|length }})</button></p>
+      <p class="rbr-more{% if members|length <= 6 %} is-hidden{% elif members|length <= 8 %} rbr-more--sm{% endif %}"><button type="button" class="btn rbr-btn-outline" data-limit-more="lista-membru" aria-controls="lista-membru" aria-expanded="false"><span data-i18n="show_all_members">Haree membru hotu</span> ({{ members|length }})</button></p>
       <p class="rbr-empty" data-dir-empty hidden data-i18n="dir_empty">La iha membru ne'ebé tuir filtru ne'e.</p>
       {% if not members_real %}<p class="rbr-note small text-center mt-3" data-i18n="members_note">Lista parsiál. Sekretariadu sei kompleta diretóriu membru 24.</p>{% endif %}
     </div>
@@ -238,11 +240,11 @@
       </div>
     </div>
 
-    <div class="rbr-newsgrid" data-news-list data-limit-sm="3" id="lista-notisia">
+    <div class="rbr-newsgrid rbr-limit rbr-limit--sm3" data-news-list data-limit id="lista-notisia">
       {% for n in news_feed %}
         <article class="rbr-ncard{% if forloop.first %} rbr-ncard--feature{% endif %}" data-cat="{{ n.cat }}" data-search="{{ n.title|lower }} {{ n.excerpt|lower|truncatewords:40 }} {{ n.place|lower }}">
           <a class="rbr-ncard__media" href="{{ n.url }}" tabindex="-1" aria-hidden="true">
-            {% if n.image %}<img src="{{ n.image }}" alt="" loading="lazy">{% else %}<span class="rbr-ncard__ph"><i class="bi bi-newspaper"></i></span>{% endif %}
+            {% if n.image %}<img src="{{ n.image|img_w:480 }}"{% with ss=n.image|img_srcset %}{% if ss %} srcset="{{ ss }}" sizes="(min-width: 992px) 40vw, (min-width: 768px) 50vw, 100vw"{% endif %}{% endwith %} alt="" loading="lazy" decoding="async">{% else %}<span class="rbr-ncard__ph"><i class="bi bi-newspaper"></i></span>{% endif %}
             <span class="rbr-ncard__cat">{{ n.cat_label }}</span>
           </a>
           <div class="rbr-ncard__body">
@@ -260,7 +262,7 @@
       {% endfor %}
     </div>
     <p class="rbr-empty text-center" data-news-empty hidden data-i18n="news_empty">La iha notísia ne'ebé tuir buska ne'e.</p>
-    <p class="rbr-more"><button type="button" class="btn rbr-btn-outline" data-limit-more="lista-notisia" aria-controls="lista-notisia" aria-expanded="false" data-i18n="show_more_news">Haree notísia barak liu</button></p>
+    <p class="rbr-more rbr-more--sm{% if news_feed|length <= 3 %} is-hidden{% endif %}"><button type="button" class="btn rbr-btn-outline" data-limit-more="lista-notisia" aria-controls="lista-notisia" aria-expanded="false" data-i18n="show_more_news">Haree notísia barak liu</button></p>
     <p class="rbr-seeall"><a href="{% url 'core:news' %}" data-i18n="archive">Haree arkivu tomak</a> <span aria-hidden="true">/</span> <a href="{% url 'core:activities' %}" data-i18n="all_activities">Atividade hotu</a></p>
   </div>
 </section>
@@ -277,7 +279,7 @@
       <button type="button" class="rbr-chip" data-doc-cat="lei" aria-pressed="false" data-i18n="doc_law">Rezumu lei</button>
       {% for key, label in document_categories %}<button type="button" class="rbr-chip" data-doc-cat="{{ key }}" aria-pressed="false">{{ label }}</button>{% endfor %}
     </div>
-    <div class="rbr-docgrid" data-doc-list data-limit-sm="3" id="lista-publikasaun">
+    <div class="rbr-docgrid rbr-limit rbr-limit--sm3" data-doc-list data-limit id="lista-publikasaun">
       <article class="rbr-dcard" data-cat="lei">
         <span class="rbr-dcard__icon" aria-hidden="true"><i class="bi bi-file-earmark-text"></i><small>PDF</small></span>
         <div class="rbr-dcard__body">
@@ -296,7 +298,7 @@
       {% endfor %}
     </div>
     <p class="rbr-empty text-center" data-doc-empty hidden data-i18n="doc_empty">Seidauk iha publikasaun iha kategoria ne'e.</p>
-    <p class="rbr-more"><button type="button" class="btn rbr-btn-outline" data-limit-more="lista-publikasaun" aria-controls="lista-publikasaun" aria-expanded="false" data-i18n="show_more_docs">Haree publikasaun barak liu</button></p>
+    <p class="rbr-more rbr-more--sm{% if documents|length <= 2 %} is-hidden{% endif %}"><button type="button" class="btn rbr-btn-outline" data-limit-more="lista-publikasaun" aria-controls="lista-publikasaun" aria-expanded="false" data-i18n="show_more_docs">Haree publikasaun barak liu</button></p>
     <p class="rbr-seeall"><a href="{% url 'core:documents' %}" data-i18n="all_docs">Publikasaun hotu</a></p>
   </div>
 </section>
@@ -311,12 +313,12 @@
   </div>
   <div class="rbr-marquee" aria-label="Logo parseiru no doadór">
     <div class="rbr-marquee__track">
-      {% for loop in "ab" %}
-        <ul{% if forloop.last %} aria-hidden="true"{% endif %}>
+      {% for loop in "a" %}
+        <ul>
           {% for p in partner_logos %}
             <li>
               {% if p.website and forloop.parentloop.first %}<a href="{{ p.website }}" target="_blank" rel="noopener" title="{{ p.name }}">{% endif %}
-              {% if p.logo %}<img src="{{ p.logo.url }}" alt="{% if forloop.parentloop.first %}{{ p.name }}{% endif %}" loading="lazy">{% else %}<span class="rbr-wordmark">{{ p.name }}</span>{% endif %}
+              {% if p.logo %}<img src="{{ p.logo.url|img_w:480 }}" alt="{% if forloop.parentloop.first %}{{ p.name }}{% endif %}" loading="lazy" decoding="async">{% else %}<span class="rbr-wordmark">{{ p.name }}</span>{% endif %}
               {% if p.website and forloop.parentloop.first %}</a>{% endif %}
             </li>
           {% empty %}
@@ -334,7 +336,7 @@
           {% for p in items %}
             <li>
               {% if p.website %}<a href="{{ p.website }}" target="_blank" rel="noopener" title="{{ p.name }}">{% else %}<span title="{{ p.name }}">{% endif %}
-                {% if p.logo %}<img src="{{ p.logo.url }}" alt="{{ p.name }}" loading="lazy">{% else %}<span class="rbr-wordmark">{{ p.name }}</span>{% endif %}
+                {% if p.logo %}<img src="{{ p.logo.url|img_w:480 }}" alt="{{ p.name }}" loading="lazy" decoding="async">{% else %}<span class="rbr-wordmark">{{ p.name }}</span>{% endif %}
               {% if p.website %}</a>{% else %}</span>{% endif %}
             </li>
           {% endfor %}
@@ -361,7 +363,7 @@
       </div>
       <div class="col-lg-6" data-aos="fade-left">
         <figure class="rbr-impact__media{% if not impact_photo %} rbr-impact__media--noimg{% endif %}">
-          {% if impact_photo %}<img src="{{ impact_photo }}" alt="{{ impact.title }}" loading="lazy">{% endif %}
+          {% if impact_photo %}<img src="{{ impact_photo|img_w:960 }}"{% with ss=impact_photo|img_srcset %}{% if ss %} srcset="{{ ss }}" sizes="(min-width: 992px) 50vw, 100vw"{% endif %}{% endwith %} alt="{{ impact.title }}" loading="lazy" decoding="async">{% endif %}
           {% if site.impact_quote %}
             <figcaption class="rbr-impact__quote">
               <i class="bi bi-quote" aria-hidden="true"></i>
@@ -469,10 +471,7 @@
       </div>
     </div>
 
-    <div class="rbr-map">
-      <a class="rbr-map__open" href="{{ site.map_link }}" target="_blank" rel="noopener"><span data-i18n="open_maps">Loke iha Google Maps</span> <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a>
-      <iframe src="{{ site.map_embed_url }}" title="Mapa: Sekretariadu Rede ba Rai iha Fundasaun Haburas, Farol, Díli" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-    </div>
+    {% include "partials/map_facade.html" %}
   </div>
 </section>
 
