@@ -83,6 +83,22 @@ function rbr_data( $key ) {
 				array( 'Jornal da República', 'https://www.jornal.gov.tl/' ),
 				array( 'Fundasaun Haburas', 'https://haburas.org/' ),
 			),
+			// Área servisu (kartaun ho foto iha seksaun "Programa"). 'q' = liafuan buska ba post relasionadu.
+			'program_areas'  => array(
+				array( 'bi-megaphone', 'Disemina Lei Rai iha Suku', 'Workshop, radiu no treinamentu mediasaun ne\'ebé lori Lei N.º 13/2017 ba komunidade ne\'ebé hetan impaktu boot liu.', 'treinamentu' ),
+				array( 'bi-gender-female', 'Direitu Feto ba Rai', 'Promove títulu hamutuk, direitu ba heransa no lideransa feto iha desizaun kona-ba rai.', 'feto' ),
+				array( 'bi-house-exclamation', 'Monitoriza Despeju', 'Dokumenta kazu, apoia família afetadu no ezije prosesu justu, konsulta no kompensasaun.', 'despeju' ),
+				array( 'bi-map', 'Monitoriza Sistema Kadastru Nasionál', 'Akompaña rejistu rai atu levantamentu kadastrál transparente, asesivel no la husik ema kiak.', 'kadastru' ),
+				array( 'bi-bar-chart-line', 'Peskiza no Polítika', 'Estudu no info sheet ho evidénsia ba deputadu, média no parseiru sira.', 'peskiza' ),
+			),
+			'focus_labels'   => array(
+				'kazu'        => array( 'focus_kazu', 'Kazu', 'is-earth' ),
+				'lei'         => array( 'focus_lei', 'Lei & polítika', 'is-green' ),
+				'edukasaun'   => array( 'focus_edu', 'Edukasaun', 'is-ochre' ),
+				'feto'        => array( 'focus_feto', 'Feto', 'is-rose' ),
+				'agrikultura' => array( 'focus_agri', 'Agrikultura', 'is-brown' ),
+				'ambiente'    => array( 'focus_env', 'Ambiente', 'is-teal' ),
+			),
 			'case_types'     => array(
 				'despeju' => 'Despeju / hasai husi uma',
 				'disputa' => 'Disputa rai',
@@ -116,6 +132,7 @@ function rbr_known_members() {
 			'focus' => isset( $focus[ $name ] ) ? array_keys( $focus[ $name ] ) : array(),
 			'url'   => '',
 			'logo'  => '',
+			'short' => '',
 		);
 	}
 	return $out;

@@ -46,9 +46,10 @@ function rbr_member_meta_render( $post ) {
 		<input type="text" name="rbr_muni" value="<?php echo esc_attr( $muni ); ?>" class="regular-text" list="rbr-munis"></label>
 		<datalist id="rbr-munis"><option value="Nasionál"><?php foreach ( rbr_data( 'municipalities' ) as $m ) { echo '<option value="' . esc_attr( $m ) . '">'; } ?></datalist></p>
 	<p><strong>Fokus servisu</strong><br>
-		<?php foreach ( array( 'kazu' => 'Akompañamentu kazu', 'lei' => 'Lei & polítika', 'edukasaun' => 'Edukasaun & mobilizasaun' ) as $k => $label ) : ?>
+		<?php foreach ( rbr_data( 'focus_labels' ) as $k => $fl ) : $label = $fl[1]; ?>
 			<label style="margin-right:1em"><input type="checkbox" name="rbr_focus[]" value="<?php echo esc_attr( $k ); ?>" <?php checked( in_array( $k, $focus, true ) ); ?>> <?php echo esc_html( $label ); ?></label>
 		<?php endforeach; ?></p>
+	<p><label><strong>Sigla</strong> (ezemplu HAK, KSI)<br><input type="text" name="rbr_short" value="<?php echo esc_attr( get_post_meta( $post->ID, 'rbr_short', true ) ); ?>" class="small-text" style="width:8em"></label></p>
 	<p><label><strong>Website</strong><br><input type="url" name="rbr_url" value="<?php echo esc_attr( $url ); ?>" class="regular-text"></label></p>
 	<p class="description">Logo: uza "Imajen destakada".</p>
 	<?php
@@ -66,8 +67,9 @@ function rbr_member_save( $post_id ) {
 	}
 	update_post_meta( $post_id, 'rbr_kind', sanitize_key( wp_unslash( $_POST['rbr_kind'] ?? 'permanente' ) ) );
 	update_post_meta( $post_id, 'rbr_muni', sanitize_text_field( wp_unslash( $_POST['rbr_muni'] ?? '' ) ) );
+	update_post_meta( $post_id, 'rbr_short', sanitize_text_field( wp_unslash( $_POST['rbr_short'] ?? '' ) ) );
 	update_post_meta( $post_id, 'rbr_url', esc_url_raw( wp_unslash( $_POST['rbr_url'] ?? '' ) ) );
-	$focus = array_intersect( array_map( 'sanitize_key', (array) wp_unslash( $_POST['rbr_focus'] ?? array() ) ), array( 'kazu', 'lei', 'edukasaun' ) );
+	$focus = array_intersect( array_map( 'sanitize_key', (array) wp_unslash( $_POST['rbr_focus'] ?? array() ) ), array_keys( rbr_data( 'focus_labels' ) ) );
 	update_post_meta( $post_id, 'rbr_focus', array_values( $focus ) );
 }
 add_action( 'save_post_rbr_membru', 'rbr_member_save' );
@@ -92,6 +94,7 @@ function rbr_members() {
 			'focus' => (array) get_post_meta( $p->ID, 'rbr_focus', true ),
 			'url'   => get_post_meta( $p->ID, 'rbr_url', true ),
 			'logo'  => get_the_post_thumbnail_url( $p, 'thumbnail' ),
+			'short' => get_post_meta( $p->ID, 'rbr_short', true ),
 		);
 	}
 	return array( $out, true );

@@ -7,7 +7,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'RBR_VERSION', '1.0.0' );
+define( 'RBR_VERSION', '2.0.0' );
 define( 'RBR_URI', get_template_directory_uri() );
 define( 'RBR_DIR', get_template_directory() );
 
@@ -16,6 +16,8 @@ require RBR_DIR . '/inc/helpers.php';
 require RBR_DIR . '/inc/customizer.php';
 require RBR_DIR . '/inc/members.php';
 require RBR_DIR . '/inc/case-report.php';
+require RBR_DIR . '/inc/partners.php';
+require RBR_DIR . '/inc/contact.php';
 
 /* ── Setup ─────────────────────────────────────────────────────────── */
 function rbr_setup() {
@@ -45,12 +47,13 @@ add_action( 'after_setup_theme', 'rbr_content_width', 0 );
 
 /* ── CSS & JS (CDN ho SRI) ─────────────────────────────────────────── */
 function rbr_assets() {
-	wp_enqueue_style( 'rbr-fonts', 'https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,800&family=Plus+Jakarta+Sans:wght@400;600;800&display=swap', array(), null );
+	wp_enqueue_style( 'rbr-fonts', 'https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap', array(), null );
 	wp_enqueue_style( 'bootstrap', 'https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css', array(), null );
 	wp_enqueue_style( 'bootstrap-icons', 'https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css', array(), null );
 	wp_enqueue_style( 'aos', 'https://unpkg.com/aos@2.3.1/dist/aos.css', array(), null );
 	wp_enqueue_style( 'rbr-custom', RBR_URI . '/assets/css/rbr-custom.css', array( 'bootstrap' ), RBR_VERSION );
 	wp_enqueue_style( 'rbr-wp', RBR_URI . '/assets/css/rbr-wp.css', array( 'rbr-custom' ), RBR_VERSION );
+	wp_enqueue_style( 'rbr-v2', RBR_URI . '/assets/css/rbr-v2.css', array( 'rbr-wp' ), RBR_VERSION );
 
 	wp_enqueue_script( 'bootstrap', 'https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js', array(), null, array( 'strategy' => 'defer', 'in_footer' => true ) );
 	wp_enqueue_script( 'aos', 'https://unpkg.com/aos@2.3.1/dist/aos.js', array(), null, array( 'strategy' => 'defer', 'in_footer' => true ) );
@@ -87,7 +90,7 @@ add_filter( 'script_loader_tag', 'rbr_sri_scripts', 10, 2 );
 /** Klase "js" + fallback AOS (se skript la karrega iha 2.5s, elementu sempre mosu). */
 function rbr_head_inline() {
 	echo "<script>document.documentElement.classList.replace('no-js','js');setTimeout(function(){if(!window.AOS)document.documentElement.classList.add('aos-off')},2500);</script>\n";
-	echo '<meta name="theme-color" content="#1A4D2E">' . "\n";
+	echo '<meta name="theme-color" content="#1F4A2C">' . "\n";
 	echo '<link rel="apple-touch-icon" href="' . esc_url( RBR_URI . '/assets/img/apple-touch-icon.png' ) . '">' . "\n";
 	if ( ! has_site_icon() ) {
 		echo '<link rel="icon" type="image/png" href="' . esc_url( RBR_URI . '/assets/img/logo-rbr-96.png' ) . '">' . "\n";

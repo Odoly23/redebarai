@@ -41,6 +41,18 @@ function rbr_socials() {
 	return $out;
 }
 
+/** URL embed mapa: Google Maps husi Customizer, ka OpenStreetMap husi koordenada. */
+function rbr_map_src() {
+	$g = rbr_opt( 'map_embed' );
+	return $g ? $g : rbr_map_embed();
+}
+
+/** URL imajen husi ID Customizer. */
+function rbr_opt_image( $key, $size = 'large' ) {
+	$id = absint( rbr_opt( $key ) );
+	return $id ? wp_get_attachment_image_url( $id, $size ) : '';
+}
+
 /** URL embed OpenStreetMap husi koordenada. */
 function rbr_map_embed() {
 	$lat = (float) rbr_opt( 'lat' );
